@@ -3,6 +3,8 @@ import { requireUser } from "@/lib/auth";
 import { sql } from "@/lib/db";
 import { money, shortDate, statusColor } from "@/lib/format";
 import { ProfileForm, PasswordForm, KycForm } from "@/components/app/ProfileForms";
+import { EmailChangeForm } from "@/components/app/EmailChangeForm";
+import { getPendingEmail } from "@/lib/email-change";
 import { StatTile } from "@/components/ui/DashboardUI";
 
 export const metadata = { title: "Profile" };
@@ -10,6 +12,7 @@ export const dynamic = "force-dynamic";
 
 export default async function ProfilePage() {
   const user = await requireUser();
+  const pendingEmail = await getPendingEmail(user.id);
   const statsRes = await sql<{ deposits: string; withdrawals: string; bots: string }>(
     `SELECT
        (SELECT COALESCE(SUM(amount),0)::text FROM deposits WHERE user_id = $1 AND status = 'completed') AS deposits,
@@ -28,7 +31,14 @@ export default async function ProfilePage() {
             <UserRound className="h-4 w-4 text-neon-violet" /> Personal information
           </h2>
           <div className="mt-4">
-            <ProfileForm name={user.name} username={user.username} email={user.email} phone={user.phone ?? ""} country={user.country ?? ""} whatsapp={user.whatsapp ?? ""} telegram={user.telegram ?? ""} zangi={user.zangi ?? ""} />
+            <EmailChangeForm
+              currentEmail={user.email}
+              verified={Boolean(user.email_verified)}
+              pendingEmail={pendingEmail}
+            />
+          </div>
+          <div className="mt-4">
+            <ProfileForm name={user.name} username={user.username} phone={user.phone ?? ""} country={user.country ?? ""} whatsapp={user.whatsapp ?? ""} telegram={user.telegram ?? ""} zangi={user.zangi ?? ""} />
           </div>
         </div>
 

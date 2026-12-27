@@ -29,6 +29,7 @@ import { ThemeSwitcher } from "@/components/site/ThemeSwitcher";
 import { AvatarUpload } from "@/components/app/AvatarUpload";
 import { WalletManager } from "@/components/app/WalletManager";
 import { TwoFactorPanel } from "@/components/app/TwoFactorPanel";
+import { EmailChangeForm } from "@/components/app/EmailChangeForm";
 import type { SavedWallet } from "@/app/actions/wallets";
 import type { UserPrefs } from "@/lib/prefs";
 
@@ -126,6 +127,7 @@ export function SettingsPanel({
   kycInstructions = "",
   wallets = [],
   twoFactor = { enabled: false, confirmedAt: null, recoveryCodesRemaining: 0 },
+  pendingEmail = "",
 }: {
   tab: string;
   prefs: UserPrefs;
@@ -134,6 +136,7 @@ export function SettingsPanel({
   kycInstructions?: string;
   wallets?: SavedWallet[];
   twoFactor?: { enabled: boolean; confirmedAt: string | null; recoveryCodesRemaining: number };
+  pendingEmail?: string;
 }) {
   const active = TABS.some((t) => t.id === tab) ? tab : "profile";
   const activeTab = TABS.find((t) => t.id === active) ?? TABS[0];
@@ -224,10 +227,18 @@ export function SettingsPanel({
             <ResendVerificationButton verified={Boolean(user.email_verified)} />
           </div>
           <div className="mt-5">
+            <div className="rounded-2xl border border-white/10 bg-black/20 p-4 sm:p-5">
+              <EmailChangeForm
+                currentEmail={user.email}
+                verified={Boolean(user.email_verified)}
+                pendingEmail={pendingEmail}
+              />
+            </div>
+          </div>
+          <div className="mt-5">
             <ProfileForm
               name={user.name}
               username={user.username}
-              email={user.email}
               phone={user.phone ?? ""}
               country={user.country ?? ""}
               whatsapp={user.whatsapp ?? ""}

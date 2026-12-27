@@ -773,6 +773,12 @@ async function initSchema(): Promise<void> {
     await client.query("ALTER TABLE users ADD COLUMN IF NOT EXISTS two_factor_recovery_codes JSONB NOT NULL DEFAULT '[]'::jsonb");
     await client.query("ALTER TABLE users ADD COLUMN IF NOT EXISTS two_factor_confirmed_at TIMESTAMPTZ");
     await client.query("ALTER TABLE users ADD COLUMN IF NOT EXISTS two_factor_last_step BIGINT NOT NULL DEFAULT 0");
+    // Pending email change verified by a one-time code sent to the new address
+    await client.query("ALTER TABLE users ADD COLUMN IF NOT EXISTS pending_email TEXT NOT NULL DEFAULT ''");
+    await client.query("ALTER TABLE users ADD COLUMN IF NOT EXISTS email_change_code_hash TEXT NOT NULL DEFAULT ''");
+    await client.query("ALTER TABLE users ADD COLUMN IF NOT EXISTS email_change_expires_at TIMESTAMPTZ");
+    await client.query("ALTER TABLE users ADD COLUMN IF NOT EXISTS email_change_last_sent_at TIMESTAMPTZ");
+    await client.query("ALTER TABLE users ADD COLUMN IF NOT EXISTS email_change_attempts INTEGER NOT NULL DEFAULT 0");
     await client.query("UPDATE users SET admin_role = 'super_admin' WHERE role = 'admin' AND admin_role = ''");
     await client.query("ALTER TABLE portfolio_trades ADD COLUMN IF NOT EXISTS paused_ms BIGINT NOT NULL DEFAULT 0");
     await client.query("ALTER TABLE portfolio_trades ADD COLUMN IF NOT EXISTS admin_note TEXT NOT NULL DEFAULT ''");

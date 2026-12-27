@@ -34,6 +34,8 @@ export type EmailEvent =
   | "password_changed"
   | "password_reset"
   | "login_alert"
+  | "email_change_code"
+  | "email_changed"
   | "email_verified"
   | "kyc_submitted"
   | "kyc_decision"
@@ -365,6 +367,26 @@ export const EMAIL_EVENTS: Record<EmailEvent, EmailEventMeta> = {
     accent: "#3b8cff",
     headline: "New sign-in to your account.",
     intro: "Your Recoverly account was just accessed. If this was you, no action is needed. If not, change your password right away.",
+    ctaLabel: "Review security",
+    ctaHref: "/app/settings?tab=security",
+  },
+  email_change_code: {
+    label: "Email change code",
+    category: "Verification",
+    badge: "VERIFICATION CODE",
+    accent: "#3b8cff",
+    headline: "Confirm your new email address.",
+    intro: "Enter the verification code below to confirm this address. Your email will not change until the code is verified.",
+    ctaLabel: "Open account settings",
+    ctaHref: "/app/settings?tab=profile",
+  },
+  email_changed: {
+    label: "Email address changed",
+    category: "Account",
+    badge: "SECURITY ALERT",
+    accent: "#ef4444",
+    headline: "Your email address was updated.",
+    intro: "The email address on your account has been changed. If you didn't make this change, contact support immediately.",
     ctaLabel: "Review security",
     ctaHref: "/app/settings?tab=security",
   },

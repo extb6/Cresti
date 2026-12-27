@@ -18,6 +18,7 @@ import {
   LifeBuoy,
   LockKeyhole,
   LogOut,
+  Mail,
   Megaphone,
   Menu,
   ShieldCheck,
@@ -322,6 +323,7 @@ export function DashboardShell({
     { href: "/app/settings?tab=profile", label: "Profile & settings", icon: UserRound },
     { href: "/app/settings?tab=security", label: "Security", icon: ShieldCheck },
     { href: "/app/settings?tab=two-factor", label: "Two-step authentication", icon: LockKeyhole },
+    ...(isAdminMode ? [{ href: "/admin/settings#admin-email", label: "Account email", icon: Mail }] : []),
     ...(isAdminMode ? [{ href: "/app/notifications", label: "Notifications", icon: Bell }] : []),
     { href: "/app/help", label: "Help & support", icon: LifeBuoy },
   ];

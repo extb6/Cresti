@@ -33,7 +33,6 @@ function Alert({ state }: { state: ActionState }) {
 export function ProfileForm({
   name,
   username,
-  email,
   phone = "",
   country = "",
   whatsapp = "",
@@ -42,7 +41,6 @@ export function ProfileForm({
 }: {
   name: string;
   username: string;
-  email: string;
   phone?: string;
   country?: string;
   whatsapp?: string;
@@ -61,10 +59,6 @@ export function ProfileForm({
           <label className="label" htmlFor="profile-username">Username</label>
           <input id="profile-username" name="username" defaultValue={username} required className="input" />
         </div>
-      </div>
-      <div>
-        <label className="label">Email</label>
-        <input value={email} disabled className="input cursor-not-allowed opacity-60" />
       </div>
       <div className="grid gap-4 sm:grid-cols-2">
         <div>

@@ -1,15 +1,34 @@
 import { getSettings, numSetting } from "@/lib/settings";
 import { SettingsForm } from "@/components/admin/SettingsForm";
 import { AdminPasswordForm } from "@/components/auth/AdminAuthForms";
+import { requireAdmin } from "@/lib/auth";
+import { getPendingEmail } from "@/lib/email-change";
+import { EmailChangeForm } from "@/components/app/EmailChangeForm";
 
 export const metadata = { title: "Admin · Settings" };
 export const dynamic = "force-dynamic";
 
 export default async function AdminSettingsPage() {
-  const settings = await getSettings();
+  const admin = await requireAdmin();
+  const [settings, pendingEmail] = await Promise.all([getSettings(), getPendingEmail(admin.id)]);
 
   return (
     <div className="space-y-6">
+
+      <section id="admin-email" className="neon-card max-w-3xl p-5 sm:p-6">
+        <h2 className="text-sm font-semibold text-white">Admin email</h2>
+        <p className="mt-1 text-xs text-slate-500">
+          Used to sign in to the admin console and receive security alerts. Changing it requires a verification code
+          sent to the new address.
+        </p>
+        <div className="mt-5">
+          <EmailChangeForm
+            currentEmail={admin.email}
+            verified={Boolean(admin.email_verified)}
+            pendingEmail={pendingEmail}
+          />
+        </div>
+      </section>
 
       <section className="neon-card max-w-3xl p-5 sm:p-6">
         <SettingsForm
