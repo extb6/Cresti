@@ -68,6 +68,7 @@ export async function saveWalletAction(_prev: WalletState, formData: FormData): 
     link: "/app/wallets",
   });
   revalidatePath("/app/wallets");
+  revalidatePath("/app/settings");
   revalidatePath("/app/withdrawals");
   return { success: `Wallet "${label}" saved.` };
 }
@@ -78,6 +79,7 @@ export async function deleteWalletAction(formData: FormData): Promise<void> {
   if (!Number.isFinite(id)) return;
   await sql("DELETE FROM user_wallets WHERE id = $1 AND user_id = $2", [id, user.id]);
   revalidatePath("/app/wallets");
+  revalidatePath("/app/settings");
   revalidatePath("/app/withdrawals");
 }
 
@@ -90,5 +92,6 @@ export async function setDefaultWalletAction(formData: FormData): Promise<void> 
     await client.query("UPDATE user_wallets SET is_default = TRUE WHERE id = $1 AND user_id = $2", [id, user.id]);
   });
   revalidatePath("/app/wallets");
+  revalidatePath("/app/settings");
   revalidatePath("/app/withdrawals");
 }

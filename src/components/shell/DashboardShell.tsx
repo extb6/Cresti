@@ -587,19 +587,11 @@ export function DashboardShell({
               {nav.map((item) => renderNavItem(item))}
             </nav>
 
-            <div className="relative border-t border-white/[0.07] p-3">
-              <form action={logoutAction}>
-                <button
-                  type="submit"
-                  className="flex w-full items-center justify-center gap-2.5 rounded-2xl border border-white/[0.07] bg-white/[0.05] px-3 py-3 text-sm font-semibold text-slate-200 transition hover:border-neon-red/30 hover:bg-neon-red/10 hover:text-neon-red"
-                >
-                  <LogOut className="h-4 w-4" /> Log out
-                </button>
-              </form>
-              {!isAdminMode && (
+            {!isAdminMode && (
+              <div className="relative border-t border-white/[0.07] p-3">
                 <Link
                   href="/app/referrals"
-                  className="group mt-2.5 block overflow-hidden rounded-2xl border border-neon-lime/25 bg-gradient-to-br from-neon-lime/[0.14] via-ink-900/80 to-ink-900/80 p-3.5 transition hover:border-neon-lime/50"
+                  className="group block overflow-hidden rounded-2xl border border-neon-lime/25 bg-gradient-to-br from-neon-lime/[0.14] via-ink-900/80 to-ink-900/80 p-3.5 transition hover:border-neon-lime/50"
                 >
                   <div className="flex items-center gap-2">
                     <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-neon-lime/30 bg-neon-lime/10 text-neon-lime">
@@ -614,8 +606,8 @@ export function DashboardShell({
                     Invite &amp; earn <ArrowRight className="h-3.5 w-3.5" />
                   </span>
                 </Link>
-              )}
-            </div>
+              </div>
+            )}
           </aside>
         </div>
       )}

@@ -11,6 +11,7 @@ import {
   CheckCircle2,
   ChevronDown,
   Clock,
+  CreditCard,
   Crown,
   KeyRound,
   Monitor,
@@ -25,6 +26,8 @@ import { saveUserPrefsAction, type ActionState } from "@/app/actions/notificatio
 import { KycForm, PasswordForm, ProfileForm, ResendVerificationButton } from "@/components/app/ProfileForms";
 import { ThemeSwitcher } from "@/components/site/ThemeSwitcher";
 import { AvatarUpload } from "@/components/app/AvatarUpload";
+import { WalletManager } from "@/components/app/WalletManager";
+import type { SavedWallet } from "@/app/actions/wallets";
 import type { UserPrefs } from "@/lib/prefs";
 
 const TABS = [
@@ -33,6 +36,7 @@ const TABS = [
   { id: "notifications", label: "Notifications", icon: Bell },
   { id: "preferences", label: "Trading preferences", icon: SlidersHorizontal },
   { id: "appearance", label: "Appearance", icon: Palette },
+  { id: "wallets", label: "Set withdrawal wallet", icon: CreditCard },
   { id: "kyc", label: "KYC verification", icon: KeyRound },
 ] as const;
 
@@ -117,12 +121,14 @@ export function SettingsPanel({
   user,
   submissions = [],
   kycInstructions = "",
+  wallets = [],
 }: {
   tab: string;
   prefs: UserPrefs;
   user: SettingsUser;
   submissions?: KycSubmissionRow[];
   kycInstructions?: string;
+  wallets?: SavedWallet[];
 }) {
   const active = TABS.some((t) => t.id === tab) ? tab : "profile";
   const activeTab = TABS.find((t) => t.id === active) ?? TABS[0];
@@ -371,6 +377,8 @@ export function SettingsPanel({
           </section>
         </div>
       )}
+
+      {active === "wallets" && <WalletManager wallets={wallets} />}
 
       {active === "kyc" && (
         <div className="grid gap-6 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)]">

@@ -3,6 +3,7 @@ import { sql } from "@/lib/db";
 import { getSettings } from "@/lib/settings";
 import { getUserPrefs } from "@/lib/prefs";
 import { SettingsPanel, type KycSubmissionRow } from "@/components/app/SettingsPanel";
+import { getSavedWallets } from "@/app/actions/wallets";
 
 export const metadata = { title: "Settings" };
 export const dynamic = "force-dynamic";
@@ -13,7 +14,7 @@ export default async function SettingsPage({
   searchParams: Promise<{ tab?: string }>;
 }) {
   const user = await requireUser();
-  const [{ tab }, prefs, subsRes, settings] = await Promise.all([
+  const [{ tab }, prefs, subsRes, settings, wallets] = await Promise.all([
     searchParams,
     getUserPrefs(user.id),
     sql<KycSubmissionRow>(
@@ -22,6 +23,7 @@ export default async function SettingsPage({
       [user.id],
     ),
     getSettings(),
+    getSavedWallets(user.id),
   ]);
   return (
     <SettingsPanel
@@ -29,6 +31,7 @@ export default async function SettingsPage({
       prefs={prefs}
       submissions={subsRes.rows}
       kycInstructions={settings.kyc_instructions || ""}
+      wallets={wallets}
       user={{
         name: user.name,
         username: user.username,

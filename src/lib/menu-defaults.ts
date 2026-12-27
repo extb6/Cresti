@@ -129,7 +129,6 @@ export const DEFAULT_USER_MENU: MenuNode[] = [
   { id: "user-ambassador", label: "Ambassador", href: "/app/ambassador", icon: "Handshake", visible: true },
   { id: "user-deposits", label: "Deposits", href: "/app/deposits", icon: "CreditCard", visible: true },
   { id: "user-withdrawals", label: "Withdrawals", href: "/app/withdrawals", icon: "Wallet", visible: true },
-  { id: "user-wallets", label: "Set withdrawal wallet", href: "/app/wallets", icon: "CreditCard", visible: true },
   { id: "user-transactions", label: "Transactions", href: "/app/transactions", icon: "Receipt", visible: true },
   { id: "user-transfers", label: "Transfers", href: "/app/transfers", icon: "ArrowLeftRight", visible: true },
   { id: "user-referrals", label: "Referrals", href: "/app/referrals", icon: "Share2", visible: true },

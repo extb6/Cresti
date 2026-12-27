@@ -858,10 +858,10 @@ async function initSchema(): Promise<void> {
 
     // Refresh stored menus once so the new dashboard/frontend structure is visible.
     const menuVersion = await client.query<{ value: string }>("SELECT value FROM settings WHERE key = 'menu_schema_version'");
-    if (menuVersion.rows[0]?.value !== "2026-12-28") {
+    if (menuVersion.rows[0]?.value !== "2026-12-29") {
       await client.query("DELETE FROM settings WHERE key IN ('menu_user','menu_frontend','menu_admin')");
       await client.query(
-        "INSERT INTO settings (key, value) VALUES ('menu_schema_version','2026-12-28') ON CONFLICT (key) DO UPDATE SET value = '2026-12-28'",
+        "INSERT INTO settings (key, value) VALUES ('menu_schema_version','2026-12-29') ON CONFLICT (key) DO UPDATE SET value = '2026-12-29'",
       );
     }
     await client.query(`

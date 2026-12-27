@@ -116,7 +116,7 @@ export function WithdrawAmountForm({
         />
         <p className="mt-1.5 flex items-center justify-between gap-2 text-[11px] text-slate-500">
           <span>Double-check the address — payouts cannot be reversed.</span>
-          <Link href="/app/wallets" className="shrink-0 font-semibold text-brand-bright hover:underline">
+          <Link href="/app/settings?tab=wallets" className="shrink-0 font-semibold text-brand-bright hover:underline">
             Set withdrawal wallet
           </Link>
         </p>

@@ -25,7 +25,7 @@ export default async function Page() {
       <div className="mt-10 flex flex-wrap gap-3">
           <Link href="/app/settings?tab=kyc" className="btn-ghost px-5 py-2.5 text-xs">Identity Verification <ArrowRight className="h-3.5 w-3.5" /></Link>
           <Link href="/app/deposits" className="btn-ghost px-5 py-2.5 text-xs">Deposit Proof <ArrowRight className="h-3.5 w-3.5" /></Link>
-          <Link href="/app/wallets" className="btn-ghost px-5 py-2.5 text-xs">Saved Payout Wallets <ArrowRight className="h-3.5 w-3.5" /></Link>
+          <Link href="/app/settings?tab=wallets" className="btn-ghost px-5 py-2.5 text-xs">Saved Payout Wallets <ArrowRight className="h-3.5 w-3.5" /></Link>
           <Link href="/app/settings?tab=security" className="btn-ghost px-5 py-2.5 text-xs">Session Protection <ArrowRight className="h-3.5 w-3.5" /></Link>
       </div>
     </ExchangePage>
