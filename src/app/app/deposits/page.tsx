@@ -38,6 +38,11 @@ export default async function DepositsPage() {
     <div className="space-y-6">
       {!controls.deposits_enabled && <PausedNotice feature="New deposits" />}
 
+      <div className="rounded-2xl border border-brand/25 bg-brand/[0.06] px-4 py-3.5">
+        <p className="text-[10px] uppercase tracking-widest text-slate-400">Available balance</p>
+        <p className="mt-1 font-mono text-2xl font-bold text-brand-bright">{money(user.balance)}</p>
+      </div>
+
       {awaitingProof && (
         <Link
           href={`/app/deposits/confirm/${awaitingProof.id}`}

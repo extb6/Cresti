@@ -38,7 +38,7 @@ export default async function WithdrawalsPage() {
       {!controls.withdrawals_enabled && <PausedNotice feature="New withdrawals" />}
 
       <div className="rounded-2xl border border-neon-lime/20 bg-neon-lime/[0.06] px-4 py-3.5">
-        <p className="text-[10px] uppercase tracking-widest text-slate-400">Available to withdraw</p>
+        <p className="text-[10px] uppercase tracking-widest text-slate-400">Available balance</p>
         <p className="mt-1 font-mono text-2xl font-bold text-neon-lime">{money(user.balance)}</p>
       </div>
 

@@ -583,29 +583,6 @@ export function DashboardShell({
               </button>
             </div>
 
-            {/* Balance / quick summary card — user dashboard only (admin follows the reference sidebar) */}
-            {!isAdminMode && (
-              <div className="relative mx-3 mt-3 rounded-2xl border border-brand/25 bg-gradient-to-br from-brand/15 via-ink-900/90 to-ink-900/90 p-4 backdrop-blur">
-                <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-slate-400">Available balance</p>
-                <p className="mt-1 font-mono text-2xl font-bold text-white num">{money(balance)}</p>
-                <div className="mt-3 flex gap-2">
-                  <Link href="/app/deposits" className="btn-primary flex-1 px-2 py-1.5 text-[11px]">
-                    Deposit
-                  </Link>
-                  <Link href="/app/withdrawals" className="btn-ghost flex-1 px-2 py-1.5 text-[11px]">
-                    Withdraw
-                  </Link>
-                </div>
-                <div className="mt-3 flex items-center gap-2 border-t border-white/10 pt-3 text-xs text-slate-400">
-                  <span className="flex h-6 w-6 items-center justify-center overflow-hidden rounded-full bg-brand/25 text-[10px] font-bold text-white">
-                    {avatar ? <img src={avatar} alt="" className="h-full w-full object-cover" /> : name.slice(0, 1).toUpperCase()}
-                  </span>
-                  <span className="truncate">@{username}</span>
-                  {role === "admin" && <ShieldCheck className="ml-auto h-3.5 w-3.5 text-neon-amber" />}
-                </div>
-              </div>
-            )}
-
             <nav className={`relative flex-1 space-y-0.5 overflow-y-auto px-3 pb-4 ${isAdminMode ? "mt-4" : "mt-3"}`}>
               {nav.map((item) => renderNavItem(item))}
             </nav>

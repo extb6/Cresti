@@ -41,7 +41,7 @@ export default async function TransfersPage() {
             <ArrowLeftRight className="h-4 w-4 text-neon-cyan" /> New transfer
           </h2>
           <div className="mt-2 rounded-xl border border-white/10 bg-white/[0.02] px-4 py-3">
-            <p className="text-[10px] uppercase tracking-widest text-slate-400">Your balance</p>
+            <p className="text-[10px] uppercase tracking-widest text-slate-400">Available balance</p>
             <p className="font-mono text-2xl font-bold text-white">{money(user.balance)}</p>
           </div>
           <div className="mt-4">
