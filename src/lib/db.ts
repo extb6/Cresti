@@ -148,6 +148,12 @@ export const DEFAULT_SETTINGS: Record<string, string> = {
   live_chat_enabled: "false",
   live_chat_provider: "none",
   live_chat_smartsupp_key: "",
+  live_chat_tawk_property: "",
+  live_chat_tawk_widget: "",
+  live_chat_crisp_id: "",
+  live_chat_intercom_id: "",
+  live_chat_tidio_id: "",
+  live_chat_livechat_license: "",
   live_chat_widget_code: "",
   live_chat_show_public: "true",
   live_chat_show_app: "true",
@@ -786,6 +792,27 @@ async function initSchema(): Promise<void> {
     await client.query("ALTER TABLE plans ADD COLUMN IF NOT EXISTS kyc_required BOOLEAN NOT NULL DEFAULT FALSE");
     await client.query("ALTER TABLE payment_methods ADD COLUMN IF NOT EXISTS rate_label TEXT NOT NULL DEFAULT ''");
     await client.query("ALTER TABLE payment_methods ADD COLUMN IF NOT EXISTS secure_label TEXT NOT NULL DEFAULT ''");
+    await client.query("ALTER TABLE payment_methods ADD COLUMN IF NOT EXISTS gateway TEXT NOT NULL DEFAULT ''");
+
+    // Automatic payment gateways (NowPayments, PayGate.to, Bcon, Paymento)
+    await client.query(`
+      CREATE TABLE IF NOT EXISTS payment_gateways (
+        provider TEXT PRIMARY KEY,
+        enabled BOOLEAN NOT NULL DEFAULT FALSE,
+        config JSONB NOT NULL DEFAULT '{}'::jsonb,
+        last_check TIMESTAMPTZ,
+        last_error TEXT NOT NULL DEFAULT '',
+        updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+      );
+    `);
+    for (const provider of ["nowpayments", "paygate", "bcon", "paymento"]) {
+      await client.query("INSERT INTO payment_gateways (provider) VALUES ($1) ON CONFLICT (provider) DO NOTHING", [provider]);
+    }
+    await client.query("ALTER TABLE deposits ADD COLUMN IF NOT EXISTS gateway_ref TEXT NOT NULL DEFAULT ''");
+    await client.query("ALTER TABLE deposits ADD COLUMN IF NOT EXISTS pay_url TEXT NOT NULL DEFAULT ''");
+    await client.query("ALTER TABLE deposits ADD COLUMN IF NOT EXISTS pay_currency TEXT NOT NULL DEFAULT ''");
+    await client.query("ALTER TABLE deposits ADD COLUMN IF NOT EXISTS pay_amount TEXT NOT NULL DEFAULT ''");
+    await client.query("ALTER TABLE deposits ADD COLUMN IF NOT EXISTS gateway_txid TEXT NOT NULL DEFAULT ''");
 
     // Joint accounts: shared wallet, contributions, shared plans and member chat.
     await client.query(`
@@ -858,10 +885,10 @@ async function initSchema(): Promise<void> {
 
     // Refresh stored menus once so the new dashboard/frontend structure is visible.
     const menuVersion = await client.query<{ value: string }>("SELECT value FROM settings WHERE key = 'menu_schema_version'");
-    if (menuVersion.rows[0]?.value !== "2026-12-29") {
+    if (menuVersion.rows[0]?.value !== "2026-12-30") {
       await client.query("DELETE FROM settings WHERE key IN ('menu_user','menu_frontend','menu_admin')");
       await client.query(
-        "INSERT INTO settings (key, value) VALUES ('menu_schema_version','2026-12-29') ON CONFLICT (key) DO UPDATE SET value = '2026-12-29'",
+        "INSERT INTO settings (key, value) VALUES ('menu_schema_version','2026-12-30') ON CONFLICT (key) DO UPDATE SET value = '2026-12-30'",
       );
     }
     await client.query(`
@@ -1045,6 +1072,46 @@ async function initSchema(): Promise<void> {
             ],
           );
         }
+      }
+    }
+
+    // Automatic gateway methods — shown to users only when their gateway is connected.
+    const gatewayMethods = [
+      { provider: "nowpayments", name: "NowPayments", network: "Crypto · auto", fee: 0 },
+      { provider: "paygate", name: "PayGate.to", network: "Crypto · auto", fee: 1 },
+      { provider: "bcon", name: "Bcon", network: "Crypto · auto", fee: 1 },
+      { provider: "paymento", name: "Paymento", network: "Crypto · hosted checkout", fee: 0 },
+    ];
+    for (const direction of ["deposit", "withdrawal"] as const) {
+      for (let i = 0; i < gatewayMethods.length; i += 1) {
+        const gm = gatewayMethods[i];
+        const exists = await client.query<{ count: string }>(
+          "SELECT COUNT(*)::text AS count FROM payment_methods WHERE direction = $1 AND gateway = $2",
+          [direction, gm.provider],
+        );
+        if (Number(exists.rows[0].count) > 0) continue;
+        await client.query(
+          `INSERT INTO payment_methods
+             (direction, category, processing, gateway, name, slug, currency, network, details, instructions,
+              min_amount, max_amount, fee_pct, icon, auto_approve, status, sort, rate_label, secure_label)
+           VALUES ($1,'crypto','automatic',$2,$3,$4,'USD',$5,'',$6,$7,50000,$8,'', $9,TRUE,$10,$11,'Instant · gateway verified')
+           ON CONFLICT (direction, slug) DO NOTHING`,
+          [
+            direction,
+            gm.provider,
+            direction === "deposit" ? `${gm.name} — Instant` : `${gm.name} Payout`,
+            `auto_${gm.provider}`,
+            gm.network,
+            direction === "deposit"
+              ? `Pay automatically through ${gm.name}. Your balance is credited as soon as the payment is confirmed on-chain.`
+              : `Payouts through ${gm.name} are reviewed and sent to your destination address.`,
+            direction === "deposit" ? 20 : 20,
+            gm.fee,
+            direction === "deposit",
+            100 + i,
+            direction === "deposit" ? "Automatic" : "Gateway payout",
+          ],
+        );
       }
     }
 

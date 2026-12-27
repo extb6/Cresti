@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowUpRight, Check, Clock, Wallet, X } from "lucide-react";
+import { ArrowUpRight, Check, Clock, Wallet, X, Zap } from "lucide-react";
 import { requireAdmin } from "@/lib/auth";
 import { sql } from "@/lib/db";
 import { money, statusColor, statusLabel } from "@/lib/format";
@@ -47,9 +47,14 @@ export default async function AdminWithdrawalsPage() {
         title="Withdrawals"
         description="Configure crypto, bank withdrawal and bank transfer payout options, then review pending requests. Users only see the clean withdrawal method name."
         actions={
-          <Link href="/admin/deposits" className="btn-ghost px-4 py-2.5 text-xs">
-            Deposit methods <ArrowUpRight className="h-3.5 w-3.5" />
-          </Link>
+          <>
+            <Link href="/admin/gateways" className="btn-primary px-4 py-2.5 text-xs">
+              <Zap className="h-3.5 w-3.5" /> Payment gateways
+            </Link>
+            <Link href="/admin/deposits" className="btn-ghost px-4 py-2.5 text-xs">
+              Deposit methods <ArrowUpRight className="h-3.5 w-3.5" />
+            </Link>
+          </>
         }
       />
 

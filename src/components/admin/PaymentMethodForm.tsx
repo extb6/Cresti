@@ -4,6 +4,7 @@ import { useActionState, useEffect, useState } from "react";
 import { Check, Loader2, Plus, Save, X } from "lucide-react";
 import { savePaymentMethodAction, type ActionState } from "@/app/actions/payment-methods";
 import type { PaymentCategory, PaymentDirection, PaymentMethod, PaymentProcessing } from "@/lib/payment-method-types";
+import { GATEWAY_PROVIDERS } from "@/lib/gateway-providers";
 
 export function PaymentMethodForm({
   direction,
@@ -17,13 +18,14 @@ export function PaymentMethodForm({
   const [state, formAction, pending] = useActionState<ActionState, FormData>(savePaymentMethodAction, {});
   const [category, setCategory] = useState<PaymentCategory>(editing?.category ?? "crypto");
   const [processing, setProcessing] = useState<PaymentProcessing>(editing?.processing ?? "manual");
+  const [gateway, setGateway] = useState(editing?.gateway ?? "");
   const [autoApprove, setAutoApprove] = useState(Boolean(editing?.auto_approve));
   const [details, setDetails] = useState(editing?.details ?? "");
   const [qrPreview, setQrPreview] = useState(direction === "deposit" ? editing?.qr ?? "" : "");
 
   // Automatically regenerate the wallet QR code whenever the address changes.
   useEffect(() => {
-    if (direction !== "deposit" || category !== "crypto" || !details.trim()) {
+    if (direction !== "deposit" || category !== "crypto" || gateway || !details.trim()) {
       setQrPreview("");
       return;
     }
@@ -46,7 +48,7 @@ export function PaymentMethodForm({
       cancelled = true;
       clearTimeout(timer);
     };
-  }, [direction, category, details]);
+  }, [direction, category, details, gateway]);
 
   const categories: { value: PaymentCategory; label: string }[] =
     direction === "deposit"
@@ -90,6 +92,30 @@ export function PaymentMethodForm({
         </label>
       </div>
 
+      {processing === "automatic" && (
+        <div className="rounded-xl border border-neon-cyan/25 bg-neon-cyan/[0.04] p-4">
+          <label className="block">
+            <span className="label">Payment gateway</span>
+            <select
+              name="gateway"
+              value={gateway}
+              onChange={(e) => setGateway(e.target.value)}
+              className="input"
+            >
+              <option value="" className="bg-ink-900">None — custom automatic method</option>
+              {GATEWAY_PROVIDERS.map((g) => (
+                <option key={g.id} value={g.id} className="bg-ink-900">{g.name}</option>
+              ))}
+            </select>
+          </label>
+          <p className="mt-2 text-[11px] leading-relaxed text-slate-400">
+            {gateway
+              ? `Deposits are created and verified automatically through ${GATEWAY_PROVIDERS.find((g) => g.id === gateway)?.name}. This method is shown to users only while the gateway is connected in Payment Gateways.`
+              : "Automatic without a gateway behaves like the legacy instant method: users upload proof and the deposit is credited immediately."}
+          </p>
+        </div>
+      )}
+
       <div className="grid gap-4 sm:grid-cols-3">
         <label className="block sm:col-span-2">
           <span className="label">Display name (shown to users)</span>
@@ -120,22 +146,30 @@ export function PaymentMethodForm({
 
       <label className="block">
         <span className="label">
-          {direction === "deposit"
-            ? category === "crypto" ? "Deposit wallet address" : "Bank account details"
-            : category === "crypto" ? "Payout wallet address" : "Bank account / transfer details"}
+          {gateway
+            ? "Fallback details / notes (optional)"
+            : direction === "deposit"
+              ? category === "crypto" ? "Deposit wallet address" : "Bank account details"
+              : category === "crypto" ? "Payout wallet address" : "Bank account / transfer details"}
         </span>
         <textarea
           name="details"
-          required
+          required={!gateway}
           rows={2}
           value={details}
           onChange={(e) => setDetails(e.target.value)}
-          placeholder={category === "crypto" ? "Paste the wallet address…" : "Account name, number, routing / SWIFT…"}
+          placeholder={
+            gateway
+              ? "Optional notes — the gateway supplies the payment address for each deposit."
+              : category === "crypto"
+                ? "Paste the wallet address…"
+                : "Account name, number, routing / SWIFT…"
+          }
           className="input font-mono text-xs"
         />
       </label>
 
-      {direction === "deposit" && category === "crypto" && qrPreview && (
+      {direction === "deposit" && category === "crypto" && !gateway && qrPreview && (
         <div className="flex flex-col items-center gap-3 rounded-xl border border-white/10 bg-black/30 p-3.5 sm:flex-row sm:gap-4">
           <img
             src={qrPreview}

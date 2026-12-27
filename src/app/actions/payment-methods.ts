@@ -4,6 +4,7 @@ import { revalidatePath } from "next/cache";
 import { requireAdmin } from "@/lib/auth";
 import { sql } from "@/lib/db";
 import { slugifyMethod, type PaymentCategory, type PaymentDirection, type PaymentProcessing } from "@/lib/payment-methods";
+import { isGatewayProvider } from "@/lib/payment-gateways";
 
 export type ActionState = { error?: string; success?: string };
 
@@ -37,6 +38,8 @@ export async function savePaymentMethodAction(_prev: ActionState, formData: Form
   const direction = String(formData.get("direction") || "");
   const category = String(formData.get("category") || "");
   const processing = String(formData.get("processing") || "");
+  const gatewayRaw = String(formData.get("gateway") || "").trim().toLowerCase();
+  const gateway = processing === "automatic" && isGatewayProvider(gatewayRaw) ? gatewayRaw : "";
   const name = String(formData.get("name") || "").trim().slice(0, 80);
   const currency = String(formData.get("currency") || "USD").trim().slice(0, 20);
   const network = String(formData.get("network") || "").trim().slice(0, 60);
@@ -55,7 +58,7 @@ export async function savePaymentMethodAction(_prev: ActionState, formData: Form
   if (!validCategory(category)) return { error: "Choose a valid method category." };
   if (!validProcessing(processing)) return { error: "Choose a valid processing type." };
   if (name.length < 2) return { error: "Enter a display name for this method." };
-  if (details.length < 4) {
+  if (!gateway && details.length < 4) {
     return { error: direction === "deposit" ? "Enter the deposit address or bank details." : "Enter the payout destination or bank details." };
   }
   if (!Number.isFinite(minAmount) || !Number.isFinite(maxAmount) || !Number.isFinite(feePct)) {
@@ -80,12 +83,12 @@ export async function savePaymentMethodAction(_prev: ActionState, formData: Form
         `UPDATE payment_methods
          SET category = $1, processing = $2, name = $3, currency = $4, network = $5, details = $6,
              instructions = $7, min_amount = $8, max_amount = $9, fee_pct = $10, icon = $11,
-             auto_approve = $12, status = $13, rate_label = $14, secure_label = $15, updated_at = NOW()
-         WHERE id = $16`,
+             auto_approve = $12, status = $13, rate_label = $14, secure_label = $15, gateway = $16, updated_at = NOW()
+         WHERE id = $17`,
         [
           category, processing, name, currency, network, details, instructions,
           minAmount.toFixed(2), maxAmount.toFixed(2), feePct.toFixed(2), validIcon(icon),
-          processing === "automatic" && autoApprove, status, rateLabel, secureLabel, id,
+          processing === "automatic" && autoApprove, status, rateLabel, secureLabel, gateway, id,
         ],
       );
     } else {
@@ -93,12 +96,12 @@ export async function savePaymentMethodAction(_prev: ActionState, formData: Form
       await sql(
         `INSERT INTO payment_methods
            (direction, category, processing, name, slug, currency, network, details, instructions,
-            min_amount, max_amount, fee_pct, icon, auto_approve, status, sort, rate_label, secure_label)
-         VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18)`,
+            min_amount, max_amount, fee_pct, icon, auto_approve, status, sort, rate_label, secure_label, gateway)
+         VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18,$19)`,
         [
           direction, category, processing, name, slug, currency, network, details, instructions,
           minAmount.toFixed(2), maxAmount.toFixed(2), feePct.toFixed(2), validIcon(icon),
-          processing === "automatic" && autoApprove, status, nextSort, rateLabel, secureLabel,
+          processing === "automatic" && autoApprove, status, nextSort, rateLabel, secureLabel, gateway,
         ],
       );
     }
@@ -108,6 +111,7 @@ export async function savePaymentMethodAction(_prev: ActionState, formData: Form
 
   revalidatePath("/admin/deposits");
   revalidatePath("/admin/withdrawals");
+  revalidatePath("/admin/gateways");
   revalidatePath("/app/deposits");
   revalidatePath("/app/withdrawals");
   return { success: id > 0 ? "Payment method updated." : "Payment method created." };

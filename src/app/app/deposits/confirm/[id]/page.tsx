@@ -9,19 +9,23 @@ import {
   CheckCircle2,
   Clock,
   Copy as CopyIcon,
+  ExternalLink,
   QrCode,
   ShieldCheck,
+  Zap,
   XCircle,
 } from "lucide-react";
 import { requireUser } from "@/lib/auth";
 import { sql } from "@/lib/db";
-import { getPaymentMethod } from "@/lib/payment-methods";
+import { getPaymentMethods } from "@/lib/payment-methods";
 import { money } from "@/lib/format";
 import { qrDataUrl } from "@/lib/qr";
 import { PageHeader, Panel } from "@/components/ui/DashboardUI";
 import { CopyButton } from "@/components/app/CopyButton";
 import { MethodIcon } from "@/components/app/MethodIcon";
 import { DepositConfirmForm } from "@/components/app/DepositConfirmForm";
+import { GatewayVerifyButton } from "@/components/app/GatewayVerifyButton";
+import { GATEWAY_BY_ID, type GatewayProvider } from "@/lib/payment-gateways";
 
 export const metadata = { title: "Complete Deposit" };
 export const dynamic = "force-dynamic";
@@ -37,6 +41,11 @@ type DepositRow = {
   network: string;
   proof_url: string;
   created_at: string;
+  pay_url: string;
+  pay_currency: string;
+  pay_amount: string;
+  gateway_ref: string;
+  gateway_txid: string;
 };
 
 export default async function DepositConfirmPage({ params }: { params: Promise<{ id: string }> }) {
@@ -46,14 +55,18 @@ export default async function DepositConfirmPage({ params }: { params: Promise<{
   if (!Number.isFinite(depositId)) notFound();
 
   const res = await sql<DepositRow>(
-    `SELECT id, ref, method, amount::float8 AS amount, fee::float8 AS fee, status, address, network, proof_url, created_at
+    `SELECT id, ref, method, amount::float8 AS amount, fee::float8 AS fee, status, address, network, proof_url, created_at,
+            pay_url, pay_currency, pay_amount, gateway_ref, gateway_txid
      FROM deposits WHERE id = $1 AND user_id = $2`,
     [depositId, user.id],
   );
   const dep = res.rows[0];
   if (!dep) notFound();
 
-  const method = await getPaymentMethod("deposit", dep.method);
+  // Include inactive/gateway methods so an in-progress deposit still renders correctly.
+  const method = (await getPaymentMethods("deposit", true)).find((m) => m.slug === dep.method);
+  const gatewayMeta = method?.gateway && method.processing === "automatic" ? GATEWAY_BY_ID[method.gateway as GatewayProvider] : null;
+  const isGateway = Boolean(gatewayMeta);
   const isBank = method?.category === "bank" || method?.category === "bank_transfer";
   const isCrypto = !isBank;
   const payAddress = dep.address || method?.details || "";
@@ -129,6 +142,83 @@ export default async function DepositConfirmPage({ params }: { params: Promise<{
           </Panel>
 
           {dep.status === "awaiting_proof" && (
+            isGateway && gatewayMeta ? (
+              <>
+                {dep.pay_url ? (
+                  <Panel title={`Complete payment on ${gatewayMeta.name}`} subtitle="You will be redirected to the secure hosted checkout." icon={ExternalLink}>
+                    <div className="rounded-2xl border border-brand/20 bg-brand/[0.05] p-4">
+                      <div className="flex flex-wrap items-center justify-between gap-3">
+                        <div>
+                          <p className="text-[10px] uppercase tracking-widest text-slate-500">Amount due</p>
+                          <p className="mt-1 font-mono text-2xl font-bold text-white">{money(dep.amount)}</p>
+                          <p className="mt-1 text-[11px] text-slate-400">
+                            Reference <span className="font-mono">{dep.ref}</span> · {gatewayMeta.name}
+                          </p>
+                        </div>
+                        <a href={dep.pay_url} target="_blank" rel="noopener noreferrer" className="btn-primary px-4 py-2.5 text-xs">
+                          Open {gatewayMeta.name} checkout <ExternalLink className="h-3.5 w-3.5" />
+                        </a>
+                      </div>
+                    </div>
+                    <p className="mt-3 text-[11px] leading-relaxed text-slate-400">
+                      {method?.instructions || gatewayMeta.description}
+                    </p>
+                    <div className="mt-4">
+                      <GatewayVerifyButton depositId={dep.id} />
+                    </div>
+                  </Panel>
+                ) : (
+                  <Panel title={`Pay with ${gatewayMeta.name}`} subtitle="Send the exact crypto amount below — the gateway confirms it automatically." icon={Zap}>
+                    <div className="flex flex-col items-center gap-5 sm:flex-row sm:items-start">
+                      <div className="shrink-0 rounded-2xl border border-white/10 bg-white p-3">
+                        {qr ? (
+                          <img src={qr} alt="Payment QR code" className="h-44 w-44" />
+                        ) : (
+                          <span className="flex h-44 w-44 items-center justify-center text-xs text-slate-400">QR unavailable</span>
+                        )}
+                      </div>
+                      <div className="min-w-0 flex-1 space-y-3">
+                        <div>
+                          <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-slate-500">Wallet address</p>
+                          <div className="mt-1.5 flex items-start gap-2 rounded-xl border border-white/10 bg-black/30 p-2.5">
+                            <p className="min-w-0 flex-1 break-all font-mono text-[11px] leading-relaxed text-slate-200">{payAddress}</p>
+                            <CopyButton value={payAddress} label="Copy" />
+                          </div>
+                        </div>
+                        <div className="flex flex-wrap gap-2">
+                          <span className="inline-flex items-center gap-1.5 rounded-lg border border-brand/25 bg-brand/10 px-2.5 py-1.5 font-mono text-[11px] font-semibold text-brand-bright">
+                            <CopyIcon className="h-3 w-3" /> Send exactly {money(dep.amount)}
+                          </span>
+                          {dep.pay_amount && (
+                            <span className="inline-flex items-center gap-1.5 rounded-lg border border-neon-cyan/25 bg-neon-cyan/10 px-2.5 py-1.5 font-mono text-[11px] font-semibold text-neon-cyan">
+                              ≈ {dep.pay_amount} {dep.pay_currency}
+                            </span>
+                          )}
+                          {(dep.network || dep.pay_currency) && (
+                            <span className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 bg-white/[0.03] px-2.5 py-1.5 text-[11px] text-slate-300">
+                              Network: {dep.network || dep.pay_currency}
+                            </span>
+                          )}
+                        </div>
+                        <p className="text-[11px] leading-relaxed text-slate-400">
+                          {method?.instructions || gatewayMeta.description}
+                        </p>
+                      </div>
+                    </div>
+                    <div className="mt-4">
+                      <GatewayVerifyButton depositId={dep.id} />
+                    </div>
+                  </Panel>
+                )}
+                <div className="neon-card border-neon-cyan/20">
+                  <p className="flex items-start gap-2 text-[11px] leading-relaxed text-slate-400">
+                    <ShieldCheck className="mt-0.5 h-3.5 w-3.5 shrink-0 text-neon-cyan" />
+                    This deposit is processed automatically by {gatewayMeta.name}. No receipt upload or manual review is needed —
+                    once the payment confirms, the amount is credited to your balance instantly.
+                  </p>
+                </div>
+              </>
+            ) : (
             <>
               {isCrypto ? (
                 <Panel title="Send crypto payment" subtitle="Scan the QR code or copy the wallet address, then send the exact amount." icon={QrCode}>
@@ -200,6 +290,7 @@ export default async function DepositConfirmPage({ params }: { params: Promise<{
                 <DepositConfirmForm depositId={dep.id} />
               </Panel>
             </>
+            )
           )}
 
           {dep.status === "pending" && (
@@ -262,19 +353,42 @@ export default async function DepositConfirmPage({ params }: { params: Promise<{
           <div className="neon-card">
             <h2 className="text-sm font-semibold text-white">How this works</h2>
             <ol className="mt-3 space-y-3 text-xs leading-relaxed text-slate-400">
-              <li className="flex gap-2.5">
-                <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-brand/20 font-mono text-[10px] font-bold text-brand-bright">1</span>
-                Send exactly {money(dep.amount)} using the {isCrypto ? "wallet address or QR code" : "bank details"} shown.
-              </li>
-              <li className="flex gap-2.5">
-                <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-brand/20 font-mono text-[10px] font-bold text-brand-bright">2</span>
-                Upload a screenshot of your completed payment receipt below the details.
-              </li>
-              <li className="flex gap-2.5">
-                <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-brand/20 font-mono text-[10px] font-bold text-brand-bright">3</span>
-                Click <span className="font-semibold text-slate-200">Confirm deposit</span>. Our team reviews it and the
-                balance reflects in your dashboard once approved.
-              </li>
+              {isGateway && gatewayMeta ? (
+                <>
+                  <li className="flex gap-2.5">
+                    <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-brand/20 font-mono text-[10px] font-bold text-brand-bright">1</span>
+                    {dep.pay_url ? (
+                      <>Open the {gatewayMeta.name} checkout and pay {money(dep.amount)}.</>
+                    ) : (
+                      <>Send exactly {money(dep.amount)} in {dep.pay_currency || "crypto"} to the address shown.</>
+                    )}
+                  </li>
+                  <li className="flex gap-2.5">
+                    <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-brand/20 font-mono text-[10px] font-bold text-brand-bright">2</span>
+                    The gateway confirms the payment on-chain automatically.
+                  </li>
+                  <li className="flex gap-2.5">
+                    <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-brand/20 font-mono text-[10px] font-bold text-brand-bright">3</span>
+                    Your balance is credited instantly — no receipt or admin approval required.
+                  </li>
+                </>
+              ) : (
+                <>
+                  <li className="flex gap-2.5">
+                    <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-brand/20 font-mono text-[10px] font-bold text-brand-bright">1</span>
+                    Send exactly {money(dep.amount)} using the {isCrypto ? "wallet address or QR code" : "bank details"} shown.
+                  </li>
+                  <li className="flex gap-2.5">
+                    <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-brand/20 font-mono text-[10px] font-bold text-brand-bright">2</span>
+                    Upload a screenshot of your completed payment receipt below the details.
+                  </li>
+                  <li className="flex gap-2.5">
+                    <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-brand/20 font-mono text-[10px] font-bold text-brand-bright">3</span>
+                    Click <span className="font-semibold text-slate-200">Confirm deposit</span>. Our team reviews it and the
+                    balance reflects in your dashboard once approved.
+                  </li>
+                </>
+              )}
             </ol>
           </div>
           <div className="neon-card border-neon-amber/20">

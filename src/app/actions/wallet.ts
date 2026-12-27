@@ -41,8 +41,59 @@ export async function createDepositAction(_prev: ActionState, formData: FormData
      VALUES ($1,$2,$3,$4,$5,'awaiting_proof',$6,$7) RETURNING id`,
     [user.id, reference, slug, amount.toFixed(2), fee.toFixed(2), method.details, network || method.network],
   );
+  const depositId = ins.rows[0].id;
+
+  if (method.processing === "automatic" && method.gateway) {
+    const {
+      getGatewayRow,
+      createGatewayCharge,
+      recordGatewayCheck,
+      siteBaseUrl,
+      isGatewayProvider,
+    } = await import("@/lib/payment-gateways");
+    if (!isGatewayProvider(method.gateway)) {
+      await sql("DELETE FROM deposits WHERE id = $1", [depositId]).catch(() => {});
+      return { error: "This automatic payment method is misconfigured. Choose another method." };
+    }
+    try {
+      const gw = await getGatewayRow(method.gateway);
+      if (!gw.enabled) {
+        await sql("DELETE FROM deposits WHERE id = $1", [depositId]).catch(() => {});
+        return { error: `${method.name} is currently unavailable. Choose another method.` };
+      }
+      const charge = await createGatewayCharge(method.gateway, gw.config, {
+        ref: reference,
+        amount,
+        email: user.email,
+        name: user.name,
+        returnUrl: `${siteBaseUrl()}/app/deposits/confirm/${depositId}?return=1`,
+      });
+      await sql(
+        `UPDATE deposits
+         SET address = $1, gateway_ref = $2, pay_url = $3, pay_currency = $4, pay_amount = $5, network = $6
+         WHERE id = $7`,
+        [
+          charge.address,
+          charge.gatewayRef,
+          charge.payUrl,
+          charge.payCurrency,
+          charge.payAmount,
+          charge.payCurrency || network || method.network,
+          depositId,
+        ],
+      );
+      revalidatePath("/app/deposits");
+      return { success: "Deposit created. Complete the payment to get credited automatically.", id: depositId };
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : "Gateway request failed.";
+      await sql("DELETE FROM deposits WHERE id = $1", [depositId]).catch(() => {});
+      await recordGatewayCheck(method.gateway, msg).catch(() => {});
+      return { error: `Could not start the automatic payment: ${msg}` };
+    }
+  }
+
   revalidatePath("/app/deposits");
-  return { success: "Deposit started. Complete the payment and confirm below.", id: ins.rows[0].id };
+  return { success: "Deposit started. Complete the payment and confirm below.", id: depositId };
 }
 
 export async function confirmDepositAction(_prev: ActionState, formData: FormData): Promise<ActionState> {
@@ -50,6 +101,18 @@ export async function confirmDepositAction(_prev: ActionState, formData: FormDat
   const id = Number(formData.get("id"));
   const proofUrl = String(formData.get("proof_url") || "").trim();
   if (!Number.isFinite(id)) return { error: "Deposit not found." };
+
+  const preRes = await sql<{ id: number; ref: string; method: string; amount: string; fee: string; address: string; network: string; status: string }>(
+    "SELECT id, ref, method, amount::text, fee::text, address, network, status FROM deposits WHERE id = $1 AND user_id = $2",
+    [id, user.id],
+  );
+  const pre = preRes.rows[0];
+  if (!pre) return { error: "Deposit not found." };
+  const preMethod = (await getPaymentMethods("deposit", true)).find((m) => m.slug === pre.method);
+  if (preMethod?.gateway) {
+    return verifyGatewayDepositAction({}, formData);
+  }
+
   if (!/^data:image\/(png|jpeg|webp|gif);base64,[A-Za-z0-9+/=]+$/.test(proofUrl) && !/^https?:\/\//.test(proofUrl)) {
     return { error: "Upload a payment proof screenshot before confirming your deposit." };
   }
@@ -114,6 +177,51 @@ export async function confirmDepositAction(_prev: ActionState, formData: FormDat
   revalidatePath("/app/deposits");
   revalidatePath("/app");
   return { success: `Deposit ${dep.ref} submitted for review.` };
+}
+
+/** Ask the payment gateway whether an automatic deposit has been paid, and credit it if so. */
+export async function verifyGatewayDepositAction(_prev: ActionState, formData: FormData): Promise<ActionState> {
+  const user = await requireUser();
+  const id = Number(formData.get("id"));
+  if (!Number.isFinite(id)) return { error: "Deposit not found." };
+  const res = await sql<{
+    id: number; ref: string; method: string; amount: string; status: string;
+    gateway_ref: string; pay_currency: string; gateway_txid: string;
+  }>(
+    `SELECT id, ref, method, amount::text, status, gateway_ref, pay_currency, gateway_txid
+     FROM deposits WHERE id = $1 AND user_id = $2`,
+    [id, user.id],
+  );
+  const dep = res.rows[0];
+  if (!dep) return { error: "Deposit not found." };
+  if (dep.status === "completed") return { success: "This deposit is already completed." };
+  if (dep.status !== "awaiting_proof") return { error: "This deposit is no longer awaiting payment." };
+
+  const method = (await getPaymentMethods("deposit", true)).find((m) => m.slug === dep.method);
+  if (!method?.gateway) return { error: "This deposit is not an automatic payment." };
+
+  const { getGatewayRow, verifyGatewayPayment, recordGatewayCheck, isGatewayProvider } = await import("@/lib/payment-gateways");
+  if (!isGatewayProvider(method.gateway)) return { error: "Unknown payment gateway." };
+  const gw = await getGatewayRow(method.gateway);
+  try {
+    const result = await verifyGatewayPayment(method.gateway, gw.config, {
+      gateway_ref: dep.gateway_ref,
+      pay_currency: dep.pay_currency,
+      gateway_txid: dep.gateway_txid,
+    });
+    if (result.paid) {
+      await sql("UPDATE deposits SET status = 'pending' WHERE id = $1 AND status = 'awaiting_proof'", [id]);
+      await finalizeDeposit(id, `Automatic deposit — ${methodDisplayName(method, dep.method)}`);
+      revalidatePath("/app/deposits");
+      revalidatePath("/app");
+      return { success: `${money(Number(dep.amount))} received and credited to your balance.` };
+    }
+    return { error: `Payment not confirmed yet (gateway status: ${result.status}). If you just paid, wait a moment and verify again.` };
+  } catch (err) {
+    const msg = err instanceof Error ? err.message : "Gateway check failed.";
+    await recordGatewayCheck(method.gateway, msg).catch(() => {});
+    return { error: `Could not verify the payment right now: ${msg}` };
+  }
 }
 
 export async function cancelDepositAction(formData: FormData): Promise<void> {

@@ -121,6 +121,11 @@ export default async function DepositsPage() {
                   <span className="inline-flex items-center gap-1 text-slate-400">
                     <Lock className="h-3 w-3 text-neon-lime" /> {m.secure_label || "Secure & encrypted"}
                   </span>
+                  {m.processing === "automatic" && (
+                    <span className="inline-flex items-center gap-1 text-neon-cyan">
+                      <Sparkles className="h-3 w-3" /> Instant · auto-verified
+                    </span>
+                  )}
                 </div>
 
                 <div className="mt-4 flex items-end justify-between gap-2 border-t border-white/[0.06] pt-3">

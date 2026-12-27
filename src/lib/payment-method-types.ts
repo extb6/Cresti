@@ -9,6 +9,8 @@ export type PaymentMethod = {
   direction: PaymentDirection;
   category: PaymentCategory;
   processing: PaymentProcessing;
+  /** Automatic gateway provider (nowpayments | paygate | bcon | paymento), empty for manual methods. */
+  gateway: string;
   name: string;
   slug: string;
   currency: string;

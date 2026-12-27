@@ -3,11 +3,13 @@ import { DEPOSIT_METHODS } from "./market";
 
 export * from "./payment-method-types";
 import { methodDisplayName, type PaymentCategory, type PaymentDirection, type PaymentMethod, type PaymentProcessing } from "./payment-method-types";
+import { getConnectedGateways } from "./payment-gateways";
 
 export const DEFAULT_DEPOSIT_METHODS = DEPOSIT_METHODS.map((m, i) => ({
   direction: "deposit" as const,
   category: "crypto" as const,
   processing: "manual" as const,
+  gateway: "",
   name: m.label,
   slug: m.id,
   currency: m.label.split(" ")[0],
@@ -28,6 +30,7 @@ export const DEFAULT_WITHDRAWAL_METHODS = DEPOSIT_METHODS.map((m, i) => ({
   direction: "withdrawal" as const,
   category: "crypto" as const,
   processing: "manual" as const,
+  gateway: "",
   name: m.label,
   slug: m.id,
   currency: m.label.split(" ")[0],
@@ -48,7 +51,7 @@ export const DEFAULT_WITHDRAWAL_METHODS = DEPOSIT_METHODS.map((m, i) => ({
 export async function getPaymentMethods(direction: PaymentDirection, includeInactive = false): Promise<PaymentMethod[]> {
   try {
     const res = await sql<PaymentMethod>(
-      `SELECT id, direction, category, processing, name, slug, currency, network, details, instructions,
+      `SELECT id, direction, category, processing, gateway, name, slug, currency, network, details, instructions,
               min_amount::float8 AS min_amount, max_amount::float8 AS max_amount,
               fee_pct::float8 AS fee_pct, rate_label, secure_label, icon, auto_approve, status, sort
        FROM payment_methods
@@ -56,7 +59,12 @@ export async function getPaymentMethods(direction: PaymentDirection, includeInac
        ORDER BY sort ASC, id ASC`,
       [direction],
     );
-    if (res.rows.length > 0) return res.rows;
+    if (res.rows.length > 0) {
+      if (includeInactive) return res.rows;
+      // Gateway-powered methods are only visible once their provider is connected.
+      const connected: Set<string> = await getConnectedGateways().catch(() => new Set<string>());
+      return res.rows.filter((m) => !m.gateway || connected.has(m.gateway));
+    }
   } catch {
     /* fall through to defaults */
   }

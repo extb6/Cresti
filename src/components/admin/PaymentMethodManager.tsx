@@ -7,6 +7,13 @@ import { CATEGORY_LABELS, type PaymentDirection, type PaymentMethod } from "@/li
 import { money } from "@/lib/format";
 import { PaymentMethodForm } from "./PaymentMethodForm";
 
+const GATEWAY_NAMES: Record<string, string> = {
+  nowpayments: "NowPayments",
+  paygate: "PayGate.to",
+  bcon: "Bcon",
+  paymento: "Paymento",
+};
+
 export function PaymentMethodManager({
   direction,
   methods,
@@ -24,6 +31,7 @@ export function PaymentMethodManager({
           <h2 className="text-sm font-semibold text-white">Configured methods</h2>
           <p className="mt-1 text-xs text-slate-500">
             Configure crypto, bank and bank-transfer options. Users see only the display name — never the internal processing type.
+            Gateway-powered methods stay hidden from users until their provider is connected under Payment Gateways.
           </p>
         </div>
         {!creating && !editing && (
@@ -95,6 +103,11 @@ export function PaymentMethodManager({
                   <span className={`badge ${m.processing === "automatic" ? "border-neon-cyan/30 bg-neon-cyan/10 text-neon-cyan" : "border-white/10 bg-white/5 text-slate-300"}`}>
                     {m.processing}
                   </span>
+                  {m.gateway && (
+                    <span className="mt-1 block font-mono text-[9px] uppercase tracking-wider text-neon-cyan">
+                      {GATEWAY_NAMES[m.gateway] || m.gateway}
+                    </span>
+                  )}
                   {m.auto_approve && (
                     <span className="mt-1 block font-mono text-[9px] uppercase tracking-wider text-neon-lime">
                       instant

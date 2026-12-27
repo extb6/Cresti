@@ -6,6 +6,7 @@ import { Preloader } from "@/components/site/Preloader";
 import { ThemeProvider, ThemeScript } from "@/components/site/ThemeProvider";
 import { TranslatorProvider } from "@/components/site/TranslatorProvider";
 import { MaintenanceGate } from "@/components/site/MaintenanceGate";
+import { LiveChatWidget } from "@/components/site/LiveChatWidget";
 import { getPublicConfig } from "@/lib/site-config";
 import { getSettings } from "@/lib/settings";
 import { LANGUAGES } from "@/lib/languages";
@@ -120,6 +121,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
               companyName={config?.companyName || "Recoverly"}
               logo={config?.favicon || "/brand/recoverly-favicon.png"}
             />
+            <LiveChatWidget settings={settings} />
           </TranslatorProvider>
         </ThemeProvider>
       </body>

@@ -163,6 +163,7 @@ export const DEFAULT_ADMIN_MENU: MenuNode[] = [
     children: [
       { id: "admin-finance-deposits", label: "Deposit Methods", href: "/admin/deposits", icon: "CreditCard", visible: true },
       { id: "admin-finance-withdrawals", label: "Withdrawal Methods", href: "/admin/withdrawals", icon: "Banknote", visible: true },
+      { id: "admin-finance-gateways", label: "Payment Gateways", href: "/admin/gateways", icon: "Zap", visible: true },
       { id: "admin-finance-transactions", label: "Transactions", href: "/admin/transactions", icon: "Receipt", visible: true },
       { id: "admin-finance-transfers", label: "Transfers", href: "/admin/transfers", icon: "ArrowLeftRight", visible: true },
       { id: "admin-finance-recovery", label: "Fund Recovery", href: "/admin/recovery", icon: "RotateCcw", visible: true },
@@ -209,6 +210,7 @@ export const DEFAULT_ADMIN_MENU: MenuNode[] = [
       { id: "admin-settings-general", label: "General Settings", href: "/admin/general", icon: "SlidersHorizontal", visible: true },
       { id: "admin-settings-fees", label: "Fees & Limits", href: "/admin/settings", icon: "Settings", visible: true },
       { id: "admin-settings-controls", label: "User-End Controls", href: "/admin/controls", icon: "ShieldCheck", visible: true },
+      { id: "admin-settings-live-chat", label: "Live Chat", href: "/admin/live-chat", icon: "MessageSquare", visible: true },
       { id: "admin-settings-menus", label: "Menu Settings", href: "/admin/menus", icon: "ListTree", visible: true },
     ],
   },
