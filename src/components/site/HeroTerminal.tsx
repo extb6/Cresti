@@ -4,11 +4,11 @@ import { useEffect, useState } from "react";
 import { ArrowDownRight, ArrowUpRight, Cpu, Sparkles, TrendingUp } from "lucide-react";
 
 const SIGNALS = [
-  { asset: "BTC/USD", name: "Bitcoin", action: "LONG", conf: 94, move: "+3.42%", color: "#3b8cff" },
+  { asset: "BTC/USD", name: "Bitcoin", action: "LONG", conf: 94, move: "+3.42%", color: "#10d98c" },
   { asset: "NVDA", name: "NVIDIA", action: "LONG", conf: 91, move: "+2.18%", color: "#8bc53f" },
   { asset: "EUR/USD", name: "Euro / Dollar", action: "SHORT", conf: 87, move: "+0.64%", color: "#2dd4a7" },
   { asset: "XAU/USD", name: "Gold Spot", action: "LONG", conf: 90, move: "+1.35%", color: "#f5c451" },
-  { asset: "ES=F", name: "E-mini S&P", action: "LONG", conf: 88, move: "+0.82%", color: "#5ba8ff" },
+  { asset: "ES=F", name: "E-mini S&P", action: "LONG", conf: 88, move: "+0.82%", color: "#34f0a8" },
 ];
 
 const CHART = [32, 36, 33, 40, 38, 46, 43, 52, 49, 58, 54, 63, 60, 70, 66, 74, 71, 80, 78, 86, 83, 92];
@@ -74,12 +74,12 @@ export function HeroTerminal() {
             <svg viewBox="0 0 300 100" className="mt-3 h-[86px] w-full" preserveAspectRatio="none" aria-hidden="true">
               <defs>
                 <linearGradient id="hero-area" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stopColor="#3b8cff" stopOpacity="0.32" />
-                  <stop offset="100%" stopColor="#3b8cff" stopOpacity="0" />
+                  <stop offset="0%" stopColor="#10d98c" stopOpacity="0.32" />
+                  <stop offset="100%" stopColor="#10d98c" stopOpacity="0" />
                 </linearGradient>
               </defs>
               <path d={`${path} L300,100 L0,100 Z`} fill="url(#hero-area)" />
-              <path d={path} fill="none" stroke="#5ba8ff" strokeWidth="2" vectorEffect="non-scaling-stroke" strokeLinejoin="round" />
+              <path d={path} fill="none" stroke="#34f0a8" strokeWidth="2" vectorEffect="non-scaling-stroke" strokeLinejoin="round" />
               <circle cx="300" cy={100 - CHART[CHART.length - 1]} r="3.5" fill="#5be7ff" />
             </svg>
           </div>
@@ -125,7 +125,7 @@ export function HeroTerminal() {
             <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-white/[0.06]">
               <div
                 className="h-full rounded-full transition-all duration-700"
-                style={{ width: `${s.conf}%`, background: "linear-gradient(90deg,#3b8cff,#5be7ff)" }}
+                style={{ width: `${s.conf}%`, background: "linear-gradient(90deg,#10d98c,#22d3ee)" }}
               />
             </div>
           </div>

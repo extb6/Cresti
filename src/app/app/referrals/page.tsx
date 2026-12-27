@@ -30,8 +30,18 @@ export default async function ReferralsPage() {
 
   // Auto-unlock any loyalty level whose missions are complete.
   await syncTaskUnlocks(user.id).catch(() => {});
-  const [allUsers, rewardsRes, levelInfo, summary, taskBoard] = await Promise.all([
-    sql<Member>("SELECT id, name, username, referral_code, referred_by FROM users ORDER BY id ASC"),
+  const [downline, rewardsRes, levelInfo, summary, taskBoard] = await Promise.all([
+    sql<Member>(
+      `WITH RECURSIVE tree AS (
+         SELECT id, 1 AS depth FROM users WHERE referred_by = $1
+         UNION ALL
+         SELECT u.id, t.depth + 1 FROM users u JOIN tree t ON u.referred_by = t.id WHERE t.depth < 3
+       )
+       SELECT u.id, u.name, u.username, u.referral_code, u.referred_by
+       FROM users u JOIN tree t ON t.id = u.id
+       ORDER BY t.depth, u.id`,
+      [user.id],
+    ),
     sql<Reward>(
       `SELECT id, title, description, amount::float8 AS amount, status
        FROM bonus_rewards WHERE user_id = $1 AND category IN ('referral','level')
@@ -43,10 +53,10 @@ export default async function ReferralsPage() {
     getTaskBoard(user.id),
   ]);
 
-  const direct = allUsers.rows.filter((u) => u.referred_by === user.id);
+  const direct = downline.rows.filter((u) => u.referred_by === user.id);
   const directIds = new Set(direct.map((u) => u.id));
-  const secondLevel = allUsers.rows.filter((u) => u.referred_by && directIds.has(u.referred_by));
-  const thirdLevel = allUsers.rows.filter((u) => u.referred_by && secondLevel.some((s) => s.id === u.referred_by));
+  const secondLevel = downline.rows.filter((u) => u.referred_by && directIds.has(u.referred_by));
+  const thirdLevel = downline.rows.filter((u) => u.referred_by && secondLevel.some((s) => s.id === u.referred_by));
   const rewards = rewardsRes.rows;
   const availableReferral = rewards.filter((r) => r.status === "available");
   const totalAvailable = availableReferral.reduce((s, r) => s + r.amount, 0);

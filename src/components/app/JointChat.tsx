@@ -125,7 +125,7 @@ export function JointChat({
                   <div
                     className={`rounded-2xl px-3.5 py-2.5 text-[13px] leading-relaxed ${
                       mine
-                        ? "rounded-br-md bg-gradient-to-br from-brand to-[#5b7cff] text-white"
+                        ? "rounded-br-md bg-gradient-to-br from-brand to-brand-cyan text-white"
                         : "rounded-bl-md border border-white/[0.07] bg-white/[0.04] text-slate-200"
                     }`}
                   >

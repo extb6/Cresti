@@ -363,7 +363,7 @@ export function TradeTerminal({
                   onClick={() => setCategory(c)}
                   className={`shrink-0 rounded-lg px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider transition ${
                     category === c
-                      ? "bg-brand/20 text-white shadow-[inset_0_0_0_1px_rgba(91,168,255,0.4)]"
+                      ? "bg-brand/20 text-white shadow-[inset_0_0_0_1px_rgba(52,240,168,0.4)]"
                       : "text-slate-500 hover:bg-white/5 hover:text-slate-200"
                   }`}
                 >
@@ -480,7 +480,7 @@ export function TradeTerminal({
                   step={1}
                   value={leverage}
                   onChange={(e) => setLeverage(Number(e.target.value))}
-                  className="h-1.5 flex-1 cursor-pointer appearance-none rounded-full bg-white/10 accent-[#5ba8ff]"
+                  className="h-1.5 flex-1 cursor-pointer appearance-none rounded-full bg-white/10 accent-[#10d98c]"
                 />
                 <button
                   type="button"

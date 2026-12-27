@@ -87,7 +87,7 @@ export const EMAIL_EVENTS: Record<EmailEvent, EmailEventMeta> = {
     label: "Welcome aboard",
     category: "Account",
     badge: "ACCOUNT READY",
-    accent: "#3b8cff",
+    accent: "#10d98c",
     headline: "Your edge starts here.",
     intro:
       "Welcome to Recoverly — an all-in-one financial ecosystem for trading, managed auto-trading plans and portfolio tools. Your account is live, and you can start earning with as little as $50.",
@@ -98,7 +98,7 @@ export const EMAIL_EVENTS: Record<EmailEvent, EmailEventMeta> = {
     label: "Referral joined",
     category: "Referrals",
     badge: "NEW INVITEE",
-    accent: "#a855f7",
+    accent: "#22d3ee",
     headline: "Your network just grew.",
     intro:
       "Someone used your invitation link to join Recoverly. Keep sharing to climb the referral levels and unlock bigger cash rewards — you earn commission when they fund their account.",
@@ -109,7 +109,7 @@ export const EMAIL_EVENTS: Record<EmailEvent, EmailEventMeta> = {
     label: "Referral bonus earned",
     category: "Referrals",
     badge: "BONUS EARNED",
-    accent: "#a855f7",
+    accent: "#22d3ee",
     headline: "Your network is paying off.",
     intro: "A referral reward has been added to your bonus balance. Move it to your available balance whenever you like.",
     ctaLabel: "View referral rewards",
@@ -171,7 +171,7 @@ export const EMAIL_EVENTS: Record<EmailEvent, EmailEventMeta> = {
     label: "Deposit cancelled",
     category: "Wallet",
     badge: "CANCELLED",
-    accent: "#94a3b8",
+    accent: "#9fc4b8",
     headline: "Deposit request cancelled.",
     intro: "You cancelled this deposit request. No funds were credited. You can submit a new request at any time.",
     ctaLabel: "Start a new deposit",
@@ -223,7 +223,7 @@ export const EMAIL_EVENTS: Record<EmailEvent, EmailEventMeta> = {
     label: "Withdrawal cancelled",
     category: "Wallet",
     badge: "CANCELLED",
-    accent: "#94a3b8",
+    accent: "#9fc4b8",
     headline: "Withdrawal request cancelled.",
     intro: "You cancelled your pending withdrawal. The reserved amount has been restored to your available balance.",
     ctaLabel: "View withdrawals",
@@ -233,7 +233,7 @@ export const EMAIL_EVENTS: Record<EmailEvent, EmailEventMeta> = {
     label: "Transfer sent",
     category: "Wallet",
     badge: "TRANSFER SENT",
-    accent: "#3b8cff",
+    accent: "#10d98c",
     headline: "Your transfer is complete.",
     intro: "Funds have been delivered instantly to the recipient's Recoverly account.",
     ctaLabel: "View transactions",
@@ -253,7 +253,7 @@ export const EMAIL_EVENTS: Record<EmailEvent, EmailEventMeta> = {
     label: "Plan activated",
     category: "Plans",
     badge: "PLAN ACTIVE",
-    accent: "#3b8cff",
+    accent: "#10d98c",
     headline: "Your plan is live.",
     intro: "Your allocation is active and earning. Returns will be credited automatically on the plan's payout schedule until your cycle ends.",
     ctaLabel: "View your plans",
@@ -273,7 +273,7 @@ export const EMAIL_EVENTS: Record<EmailEvent, EmailEventMeta> = {
     label: "Plan ended",
     category: "Plans",
     badge: "CYCLE COMPLETE",
-    accent: "#a855f7",
+    accent: "#22d3ee",
     headline: "Your cycle is complete.",
     intro: "Your plan has finished. All earned returns and your full capital have been returned to your available balance.",
     ctaLabel: "Explore next plan",
@@ -283,7 +283,7 @@ export const EMAIL_EVENTS: Record<EmailEvent, EmailEventMeta> = {
     label: "Recoverly Bot activated",
     category: "Plans",
     badge: "RECOVERLY BOT LIVE",
-    accent: "#a855f7",
+    accent: "#22d3ee",
     headline: "Your AI engine is running.",
     intro: "Capital is deployed and the strategy is working for you around the clock.",
     ctaLabel: "View Recoverly Bots",
@@ -303,7 +303,7 @@ export const EMAIL_EVENTS: Record<EmailEvent, EmailEventMeta> = {
     label: "Recoverly Bot cycle ended",
     category: "Plans",
     badge: "CYCLE COMPLETE",
-    accent: "#a855f7",
+    accent: "#22d3ee",
     headline: "Another cycle, completed.",
     intro: "Your Recoverly Bot finished its run. Total returns and capital are back in your available balance.",
     ctaLabel: "Activate another portfolio",
@@ -333,7 +333,7 @@ export const EMAIL_EVENTS: Record<EmailEvent, EmailEventMeta> = {
     label: "Balance update",
     category: "Wallet",
     badge: "BALANCE UPDATE",
-    accent: "#3b8cff",
+    accent: "#10d98c",
     headline: "Your balance was updated.",
     intro: "An update to your account balance has been recorded below.",
     ctaLabel: "View transactions",
@@ -364,7 +364,7 @@ export const EMAIL_EVENTS: Record<EmailEvent, EmailEventMeta> = {
     label: "New sign-in",
     category: "Account",
     badge: "SECURITY ALERT",
-    accent: "#3b8cff",
+    accent: "#10d98c",
     headline: "New sign-in to your account.",
     intro: "Your Recoverly account was just accessed. If this was you, no action is needed. If not, change your password right away.",
     ctaLabel: "Review security",
@@ -374,7 +374,7 @@ export const EMAIL_EVENTS: Record<EmailEvent, EmailEventMeta> = {
     label: "Email change code",
     category: "Verification",
     badge: "VERIFICATION CODE",
-    accent: "#3b8cff",
+    accent: "#10d98c",
     headline: "Confirm your new email address.",
     intro: "Enter the verification code below to confirm this address. Your email will not change until the code is verified.",
     ctaLabel: "Open account settings",
@@ -404,7 +404,7 @@ export const EMAIL_EVENTS: Record<EmailEvent, EmailEventMeta> = {
     label: "KYC submitted",
     category: "Account",
     badge: "VERIFICATION",
-    accent: "#3b8cff",
+    accent: "#10d98c",
     headline: "We received your documents.",
     intro: "Your identity verification request is in the queue. We'll let you know as soon as a decision is made.",
     ctaLabel: "View verification status",
@@ -434,7 +434,7 @@ export const EMAIL_EVENTS: Record<EmailEvent, EmailEventMeta> = {
     label: "Ticket received",
     category: "Support",
     badge: "TICKET OPENED",
-    accent: "#3b8cff",
+    accent: "#10d98c",
     headline: "We're on it.",
     intro: "Your support request is in our queue. Our team will follow up by email and in your notification center.",
     ctaLabel: "View help center",
@@ -444,7 +444,7 @@ export const EMAIL_EVENTS: Record<EmailEvent, EmailEventMeta> = {
     label: "Support reply",
     category: "Support",
     badge: "NEW REPLY",
-    accent: "#3b8cff",
+    accent: "#10d98c",
     headline: "Our team replied.",
     intro: "There is a new response on your support ticket.",
     ctaLabel: "Read the reply",
@@ -454,7 +454,7 @@ export const EMAIL_EVENTS: Record<EmailEvent, EmailEventMeta> = {
     label: "Announcement",
     category: "Operations",
     badge: "PLATFORM UPDATE",
-    accent: "#3b8cff",
+    accent: "#10d98c",
     headline: "Something new from Recoverly.",
     intro: "We have an update to share with you.",
     ctaLabel: "Open dashboard",
@@ -464,7 +464,7 @@ export const EMAIL_EVENTS: Record<EmailEvent, EmailEventMeta> = {
     label: "Message from Recoverly",
     category: "Support",
     badge: "DIRECT MESSAGE",
-    accent: "#3b8cff",
+    accent: "#10d98c",
     headline: "A message from our team.",
     intro: "Our operations team sent you a direct message about your account.",
     ctaLabel: "Open dashboard",
@@ -474,7 +474,7 @@ export const EMAIL_EVENTS: Record<EmailEvent, EmailEventMeta> = {
     label: "Verify your email",
     category: "Verification",
     badge: "VERIFY EMAIL",
-    accent: "#3b8cff",
+    accent: "#10d98c",
     headline: "Confirm your email address.",
     intro: "Click the button below to verify your email and keep your contact details up to date.",
     ctaLabel: "Verify email",
@@ -674,7 +674,7 @@ export const EMAIL_EVENTS: Record<EmailEvent, EmailEventMeta> = {
     label: "Ambassador status updated",
     category: "Ambassador",
     badge: "ACCOUNT UPDATE",
-    accent: "#3b8cff",
+    accent: "#10d98c",
     headline: "Your Ambassador status has changed.",
     intro: "Your account has been returned to a standard trader account. Thank you for representing Recoverly.",
     ctaLabel: "Open dashboard",
@@ -705,7 +705,7 @@ export const EMAIL_EVENTS: Record<EmailEvent, EmailEventMeta> = {
     label: "Weekly feature spotlight",
     category: "Earnings",
     badge: "FEATURE SPOTLIGHT",
-    accent: "#3b8cff",
+    accent: "#10d98c",
     headline: "This week's feature on Recoverly.",
     intro:
       "Every week we spotlight one Recoverly feature so you can get more from your account. Here is how this week's feature works and how it can benefit you.",
@@ -786,12 +786,12 @@ function absoluteUrl(baseUrl: string, href: string): string {
 
 function renderDetails(details: { label: string; value: string }[]): string {
   return `<tr><td style="padding:0 0 20px;">
-    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border:1px solid #1e2b45;border-radius:14px;background-color:#0a1020;border-collapse:separate;">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border:1px solid #16483c;border-radius:14px;background-color:#07201b;border-collapse:separate;">
       ${details
         .map(
           (d, i) => `<tr>
-        <td style="padding:12px 16px;border-bottom:${i === details.length - 1 ? "0" : "1px solid #16223a"};font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:#7c8da8;font-family:${MONO};vertical-align:top;width:38%;">${escapeHtml(d.label)}</td>
-        <td style="padding:12px 16px;border-bottom:${i === details.length - 1 ? "0" : "1px solid #16223a"};font-size:13px;font-weight:600;color:#f8fafc;text-align:right;font-family:${MONO};word-break:break-word;vertical-align:top;">${escapeHtml(d.value)}</td>
+        <td style="padding:12px 16px;border-bottom:${i === details.length - 1 ? "0" : "1px solid #16483c"};font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:#86b5a8;font-family:${MONO};vertical-align:top;width:38%;">${escapeHtml(d.label)}</td>
+        <td style="padding:12px 16px;border-bottom:${i === details.length - 1 ? "0" : "1px solid #16483c"};font-size:13px;font-weight:600;color:#f8fafc;text-align:right;font-family:${MONO};word-break:break-word;vertical-align:top;">${escapeHtml(d.value)}</td>
       </tr>`,
         )
         .join("")}
@@ -801,10 +801,10 @@ function renderDetails(details: { label: string; value: string }[]): string {
 
 function renderAbout(about: string): string {
   return `<tr><td style="padding:0 0 22px;">
-    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border:1px solid #1b2a46;border-radius:16px;background-color:#0a1224;">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border:1px solid #16483c;border-radius:16px;background-color:#051915;">
       <tr><td style="padding:20px 22px;">
-        <p style="margin:0 0 8px;font-size:10px;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;color:#7db7ff;font-family:${MONO};">ABOUT RECOVERLY</p>
-        <p style="margin:0;font-size:14px;line-height:1.7;color:#cbd5e1;">${escapeHtml(about)}</p>
+        <p style="margin:0 0 8px;font-size:10px;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;color:#a7f3d0;font-family:${MONO};">ABOUT RECOVERLY</p>
+        <p style="margin:0;font-size:14px;line-height:1.7;color:#d6e9e2;">${escapeHtml(about)}</p>
       </td></tr>
     </table>
   </td></tr>`;
@@ -818,10 +818,10 @@ function renderFeatures(features: EmailFeature[]): string {
     const cell = (f?: EmailFeature) =>
       f
         ? `<td width="50%" valign="top" style="padding:0 5px 10px;${right ? "" : "width:100%;"}">
-            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border:1px solid #1b2a46;border-radius:14px;background-color:#0a1224;">
+            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border:1px solid #16483c;border-radius:14px;background-color:#051915;">
               <tr><td style="padding:14px 15px;">
                 <p style="margin:0 0 5px;font-size:13px;font-weight:700;color:#f8fafc;">${escapeHtml(f.title)}</p>
-                <p style="margin:0;font-size:11.5px;line-height:1.6;color:#93a4bd;">${escapeHtml(f.body)}</p>
+                <p style="margin:0;font-size:11.5px;line-height:1.6;color:#9fc4b8;">${escapeHtml(f.body)}</p>
               </td></tr>
             </table>
           </td>`
@@ -829,24 +829,24 @@ function renderFeatures(features: EmailFeature[]): string {
     rows.push(`<tr>${cell(left)}${right ? cell(right) : cell(undefined)}</tr>`);
   }
   return `<tr><td style="padding:0 0 18px;">
-    <p style="margin:0 0 10px;font-size:10px;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;color:#7db7ff;font-family:${MONO};">WHAT YOU CAN DO</p>
+    <p style="margin:0 0 10px;font-size:10px;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;color:#a7f3d0;font-family:${MONO};">WHAT YOU CAN DO</p>
     <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:separate;margin:0 -5px;">${rows.join("")}</table>
   </td></tr>`;
 }
 
 function renderSteps(steps: EmailStep[]): string {
   return `<tr><td style="padding:0 0 18px;">
-    <p style="margin:0 0 10px;font-size:10px;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;color:#7db7ff;font-family:${MONO};">START EARNING WITH LITTLE CAPITAL</p>
-    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border:1px solid #1b2a46;border-radius:14px;background-color:#0a1224;">
+    <p style="margin:0 0 10px;font-size:10px;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;color:#a7f3d0;font-family:${MONO};">START EARNING WITH LITTLE CAPITAL</p>
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border:1px solid #16483c;border-radius:14px;background-color:#051915;">
       ${steps
         .map(
           (s, i) => `<tr>
         <td width="46" valign="top" style="padding:${i === 0 ? "16px" : "8px"} 0 ${i === steps.length - 1 ? "16px" : "8px"} 18px;">
-          <div style="width:28px;height:28px;line-height:28px;text-align:center;border-radius:8px;background-color:#14243f;border:1px solid #2b4a7a;color:#7db7ff;font-size:11px;font-weight:700;font-family:${MONO};">0${i + 1}</div>
+          <div style="width:28px;height:28px;line-height:28px;text-align:center;border-radius:8px;background-color:#0a2b24;border:1px solid #1d5c4a;color:#a7f3d0;font-size:11px;font-weight:700;font-family:${MONO};">0${i + 1}</div>
         </td>
         <td valign="top" style="padding:${i === 0 ? "15px" : "7px"} 18px ${i === steps.length - 1 ? "15px" : "7px"} 4px;">
           <p style="margin:0 0 3px;font-size:13px;font-weight:700;color:#f8fafc;">${escapeHtml(s.title)}</p>
-          <p style="margin:0;font-size:12px;line-height:1.6;color:#93a4bd;">${escapeHtml(s.body)}</p>
+          <p style="margin:0;font-size:12px;line-height:1.6;color:#9fc4b8;">${escapeHtml(s.body)}</p>
         </td>
       </tr>`,
         )
@@ -859,17 +859,17 @@ function renderPlans(plans: EmailPlanCard[], baseUrl: string): string {
   const cards = plans
     .map(
       (p) => `<tr><td style="padding:0 0 10px;">
-      <a href="${escapeHtml(absoluteUrl(baseUrl, p.href))}" target="_blank" style="display:block;text-decoration:none;border:1px solid #1e2b45;border-radius:14px;background-color:#0a1020;">
+      <a href="${escapeHtml(absoluteUrl(baseUrl, p.href))}" target="_blank" style="display:block;text-decoration:none;border:1px solid #16483c;border-radius:14px;background-color:#07201b;">
         <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
           <tr>
             <td valign="top" style="padding:14px 16px;">
-              <p style="margin:0;font-size:9px;font-weight:700;letter-spacing:0.16em;text-transform:uppercase;color:#7c8da8;font-family:${MONO};">${escapeHtml(p.sector)}</p>
+              <p style="margin:0;font-size:9px;font-weight:700;letter-spacing:0.16em;text-transform:uppercase;color:#86b5a8;font-family:${MONO};">${escapeHtml(p.sector)}</p>
               <p style="margin:4px 0 0;font-size:15px;font-weight:700;color:#ffffff;">${escapeHtml(p.name)}</p>
-              <p style="margin:4px 0 0;font-size:11.5px;line-height:1.5;color:#93a4bd;">${escapeHtml(p.amount)} · ${p.duration}-day cycle · ${escapeHtml(p.payout)}</p>
+              <p style="margin:4px 0 0;font-size:11.5px;line-height:1.5;color:#9fc4b8;">${escapeHtml(p.amount)} · ${p.duration}-day cycle · ${escapeHtml(p.payout)}</p>
             </td>
             <td valign="top" align="right" style="padding:14px 16px;white-space:nowrap;">
-              <p style="margin:0;font-size:19px;font-weight:700;color:#5ba8ff;font-family:${MONO};white-space:nowrap;">${escapeHtml(p.daily)}</p>
-              <p style="margin:2px 0 0;font-size:8.5px;letter-spacing:0.12em;text-transform:uppercase;color:#7c8da8;font-family:${MONO};">DAILY RETURN</p>
+              <p style="margin:0;font-size:19px;font-weight:700;color:#34f0a8;font-family:${MONO};white-space:nowrap;">${escapeHtml(p.daily)}</p>
+              <p style="margin:2px 0 0;font-size:8.5px;letter-spacing:0.12em;text-transform:uppercase;color:#86b5a8;font-family:${MONO};">DAILY RETURN</p>
               <p style="margin:8px 0 0;font-size:11px;font-weight:700;color:#e2e8f0;">View plan &rarr;</p>
             </td>
           </tr>
@@ -880,11 +880,11 @@ function renderPlans(plans: EmailPlanCard[], baseUrl: string): string {
     .join("");
 
   return `<tr><td style="padding:0 0 14px;">
-    <p style="margin:0 0 10px;font-size:10px;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;color:#7db7ff;font-family:${MONO};">PLANS YOU CAN START WITH</p>
+    <p style="margin:0 0 10px;font-size:10px;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;color:#a7f3d0;font-family:${MONO};">PLANS YOU CAN START WITH</p>
     <table role="presentation" width="100%" cellpadding="0" cellspacing="0">${cards}</table>
-    <p style="margin:2px 0 0;font-size:12px;line-height:1.6;color:#93a4bd;">
+    <p style="margin:2px 0 0;font-size:12px;line-height:1.6;color:#9fc4b8;">
       Tap any plan to open it on the plans page, or
-      <a href="${escapeHtml(baseUrl)}/plans" target="_blank" style="color:#7db7ff;font-weight:700;text-decoration:underline;">explore all plans &rarr;</a>
+      <a href="${escapeHtml(baseUrl)}/plans" target="_blank" style="color:#a7f3d0;font-weight:700;text-decoration:underline;">explore all plans &rarr;</a>
     </p>
   </td></tr>`;
 }
@@ -894,16 +894,16 @@ function renderReferralPromo(promo: EmailReferralPromo, baseUrl: string, accent:
   const levels = promo.levels
     .map(
       (l) => `<tr>
-      <td style="padding:7px 10px;border-bottom:1px solid #16223a;font-size:12px;font-weight:700;color:#f8fafc;font-family:${MONO};white-space:nowrap;">${l.minReferrals} ${l.minReferrals === 1 ? "invite" : "invites"}</td>
-      <td style="padding:7px 10px;border-bottom:1px solid #16223a;font-size:12px;color:#93a4bd;">${escapeHtml(l.name)}</td>
-      <td align="right" style="padding:7px 10px;border-bottom:1px solid #16223a;font-size:12px;font-weight:700;color:#7cf5c0;font-family:${MONO};white-space:nowrap;">+${escapeHtml(money(l.bonus))}</td>
+      <td style="padding:7px 10px;border-bottom:1px solid #16483c;font-size:12px;font-weight:700;color:#f8fafc;font-family:${MONO};white-space:nowrap;">${l.minReferrals} ${l.minReferrals === 1 ? "invite" : "invites"}</td>
+      <td style="padding:7px 10px;border-bottom:1px solid #16483c;font-size:12px;color:#9fc4b8;">${escapeHtml(l.name)}</td>
+      <td align="right" style="padding:7px 10px;border-bottom:1px solid #16483c;font-size:12px;font-weight:700;color:#7cf5c0;font-family:${MONO};white-space:nowrap;">+${escapeHtml(money(l.bonus))}</td>
     </tr>`,
     )
     .join("");
 
   const progress = promo.progress
     ? `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:0 0 12px;">
-        <tr><td style="padding:10px 12px;border-radius:10px;background-color:#101d36;border:1px solid #22375c;font-size:12px;line-height:1.6;color:#cbd5e1;">
+        <tr><td style="padding:10px 12px;border-radius:10px;background-color:#0a2b24;border:1px solid #16483c;font-size:12px;line-height:1.6;color:#d6e9e2;">
           You have invited <strong style="color:#ffffff;">${promo.progress.invites}</strong> ${promo.progress.invites === 1 ? "member" : "members"} and earned
           <strong style="color:#7cf5c0;">${escapeHtml(money(promo.progress.earned))}</strong> so far.
           ${
@@ -916,18 +916,18 @@ function renderReferralPromo(promo: EmailReferralPromo, baseUrl: string, accent:
     : "";
 
   const ladder = promo.levels.length
-    ? `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border:1px solid #1e2b45;border-radius:12px;background-color:#080e1c;border-collapse:separate;margin:0 0 12px;">
+    ? `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border:1px solid #16483c;border-radius:12px;background-color:#051915;border-collapse:separate;margin:0 0 12px;">
         <tr>
-          <td style="padding:8px 10px;border-bottom:1px solid #1e2b45;font-size:9px;letter-spacing:0.14em;text-transform:uppercase;color:#7c8da8;font-family:${MONO};">INVITES</td>
-          <td style="padding:8px 10px;border-bottom:1px solid #1e2b45;font-size:9px;letter-spacing:0.14em;text-transform:uppercase;color:#7c8da8;font-family:${MONO};">LEVEL</td>
-          <td align="right" style="padding:8px 10px;border-bottom:1px solid #1e2b45;font-size:9px;letter-spacing:0.14em;text-transform:uppercase;color:#7c8da8;font-family:${MONO};">CASH BONUS</td>
+          <td style="padding:8px 10px;border-bottom:1px solid #16483c;font-size:9px;letter-spacing:0.14em;text-transform:uppercase;color:#86b5a8;font-family:${MONO};">INVITES</td>
+          <td style="padding:8px 10px;border-bottom:1px solid #16483c;font-size:9px;letter-spacing:0.14em;text-transform:uppercase;color:#86b5a8;font-family:${MONO};">LEVEL</td>
+          <td align="right" style="padding:8px 10px;border-bottom:1px solid #16483c;font-size:9px;letter-spacing:0.14em;text-transform:uppercase;color:#86b5a8;font-family:${MONO};">CASH BONUS</td>
         </tr>
         ${levels}
       </table>`
     : "";
 
   return `<tr><td style="padding:8px 36px 0;">
-    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border:1px solid #24365a;border-radius:18px;background-color:#0a1224;overflow:hidden;border-collapse:separate;">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border:1px solid #16483c;border-radius:18px;background-color:#051915;overflow:hidden;border-collapse:separate;">
       <tr><td style="padding:0;">
         <a href="${escapeHtml(href)}" target="_blank" style="display:block;text-decoration:none;">
           <img src="${escapeHtml(promo.bannerUrl)}" alt="Recoverly referral programme — invite friends and earn more" width="528" style="display:block;width:100%;max-width:528px;height:auto;border:0;outline:none;text-decoration:none;">
@@ -936,20 +936,20 @@ function renderReferralPromo(promo: EmailReferralPromo, baseUrl: string, accent:
       <tr><td style="padding:18px 22px 22px;">
         <p style="margin:0 0 6px;font-size:10px;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;color:${accent};font-family:${MONO};">REFERRAL PROGRAMME</p>
         <p style="margin:0 0 8px;font-size:19px;line-height:1.3;font-weight:700;color:#ffffff;">Earn more by inviting new members.</p>
-        <p style="margin:0 0 14px;font-size:13px;line-height:1.65;color:#cbd5e1;">
+        <p style="margin:0 0 14px;font-size:13px;line-height:1.65;color:#d6e9e2;">
           Earn <strong style="color:#ffffff;">${promo.pct}% commission</strong> every time someone you invite makes their first deposit — paid straight to your bonus balance with no cap${promo.maxBonus > 0 ? `, plus up to <strong style="color:#7cf5c0;">${escapeHtml(money(promo.maxBonus))}</strong> in level cash bonuses` : ""}.
         </p>
         ${progress}
         ${ladder}
         <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:0 0 14px;">
-          <tr><td style="padding:10px 12px;border-radius:10px;background-color:#0c1a2e;border:1px solid #1d3557;font-size:12px;line-height:1.6;color:#cbd5e1;">
-            <strong style="color:#7db7ff;">Example:</strong> invite ${promo.example.invites} friends who each deposit ${escapeHtml(money(promo.example.deposit))} &rarr;
+          <tr><td style="padding:10px 12px;border-radius:10px;background-color:#07201b;border:1px solid #16483c;font-size:12px;line-height:1.6;color:#d6e9e2;">
+            <strong style="color:#a7f3d0;">Example:</strong> invite ${promo.example.invites} friends who each deposit ${escapeHtml(money(promo.example.deposit))} &rarr;
             ${escapeHtml(money(promo.example.commission))} commission${promo.example.bonus > 0 ? ` + ${escapeHtml(money(promo.example.bonus))} level bonus` : ""} =
             <strong style="color:#7cf5c0;">${escapeHtml(money(promo.example.total))}</strong>.
           </td></tr>
         </table>
         <table role="presentation" cellpadding="0" cellspacing="0"><tr>
-          <td align="center" style="border-radius:10px;background-color:#2563eb;background-image:linear-gradient(135deg,#3b8cff,#7c3aed);">
+          <td align="center" style="border-radius:10px;background-color:#058f61;background-image:linear-gradient(135deg,#10d98c,#058f61);">
             <a href="${escapeHtml(href)}" target="_blank" style="display:inline-block;padding:12px 22px;font-size:13px;font-weight:700;color:#ffffff;text-decoration:none;border-radius:10px;">Start inviting &nbsp;&rarr;</a>
           </td>
         </tr></table>
@@ -974,7 +974,7 @@ export function renderEmailHtml(input: RenderEmailInput): string {
 
   const messageBlock = input.message
     ? `<tr><td style="padding:0 0 18px;">
-         <div style="font-size:14px;line-height:1.7;color:#cbd5e1;">${escapeHtml(input.message).replace(/\n/g, "<br>")}</div>
+         <div style="font-size:14px;line-height:1.7;color:#d6e9e2;">${escapeHtml(input.message).replace(/\n/g, "<br>")}</div>
        </td></tr>`
     : "";
 
@@ -986,7 +986,7 @@ export function renderEmailHtml(input: RenderEmailInput): string {
   const promoBlock = showPromo && input.referral ? renderReferralPromo(input.referral, input.baseUrl, accent) : "";
 
   const footerLink = (href: string, label: string) =>
-    `<a href="${escapeHtml(absoluteUrl(input.baseUrl, href))}" target="_blank" style="color:#7c8da8;text-decoration:none;font-size:11px;font-weight:600;">${label}</a>`;
+    `<a href="${escapeHtml(absoluteUrl(input.baseUrl, href))}" target="_blank" style="color:#86b5a8;text-decoration:none;font-size:11px;font-weight:600;">${label}</a>`;
   const footerLinks = meta.internal
     ? `${footerLink("/admin", "Admin console")} &nbsp;·&nbsp; ${footerLink("/admin/emails", "Email flow")}`
     : `${footerLink("/app", "Dashboard")} &nbsp;·&nbsp; ${footerLink("/plans", "Plans")} &nbsp;·&nbsp; ${footerLink("/app/referrals", "Referrals")} &nbsp;·&nbsp; ${footerLink("/app/help", "Support")}`;
@@ -1002,15 +1002,15 @@ export function renderEmailHtml(input: RenderEmailInput): string {
 <title>${escapeHtml(meta.label)} · Recoverly</title>
 <!--[if mso]><xml><o:OfficeDocumentSettings><o:PixelsPerInch>96</o:PixelsPerInch></o:OfficeDocumentSettings></xml><![endif]-->
 </head>
-<body style="margin:0;padding:0;width:100%;background-color:#050812;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased;">
-  <div style="display:none;font-size:1px;line-height:1px;max-height:0;max-width:0;opacity:0;overflow:hidden;mso-hide:all;color:#050812;">${preheader}</div>
-  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#050812;">
+<body style="margin:0;padding:0;width:100%;background-color:#03110f;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased;">
+  <div style="display:none;font-size:1px;line-height:1px;max-height:0;max-width:0;opacity:0;overflow:hidden;mso-hide:all;color:#03110f;">${preheader}</div>
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#03110f;">
     <tr><td align="center" style="padding:28px 12px 40px;">
-      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:600px;width:100%;border:1px solid #1b2842;border-radius:22px;background-color:#0b1120;overflow:hidden;">
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:600px;width:100%;border:1px solid #16483c;border-radius:22px;background-color:#051915;overflow:hidden;">
         <!-- Accent bar -->
-        <tr><td height="4" style="height:4px;background-color:${accent};background-image:linear-gradient(90deg,#3b8cff 0%,${accent} 55%,#a855f7 100%);font-size:0;line-height:0;">&nbsp;</td></tr>
+        <tr><td height="4" style="height:4px;background-color:${accent};background-image:linear-gradient(90deg,#10d98c 0%,${accent} 55%,#22d3ee 100%);font-size:0;line-height:0;">&nbsp;</td></tr>
         <!-- Header: centered brand logo -->
-        <tr><td align="center" style="padding:26px 32px 20px;border-bottom:1px solid #16223a;background-color:#0a1020;background-image:radial-gradient(ellipse at 50% 0%,rgba(59,140,255,0.16),rgba(10,16,32,0) 72%);">
+        <tr><td align="center" style="padding:26px 32px 20px;border-bottom:1px solid #16483c;background-color:#07201b;background-image:radial-gradient(ellipse at 50% 0%,rgba(16,217,140,0.16),rgba(7,32,27,0) 72%);">
           <a href="${escapeHtml(input.baseUrl)}" target="_blank" style="display:inline-block;text-decoration:none;">
             <img src="${escapeHtml(logoUrl)}" alt="Recoverly" width="176" height="37" style="display:block;width:176px;height:37px;object-fit:contain;margin:0 auto;border:0;outline:none;text-decoration:none;">
           </a>
@@ -1021,8 +1021,8 @@ export function renderEmailHtml(input: RenderEmailInput): string {
             <td style="background-color:${accent}22;border:1px solid ${accent}55;border-radius:999px;padding:6px 13px;font-size:10px;font-weight:700;letter-spacing:0.16em;color:${accent};font-family:${MONO};">${escapeHtml(meta.badge)}</td>
           </tr></table>
           <h1 style="margin:20px 0 12px;font-size:30px;line-height:1.2;letter-spacing:-0.025em;font-weight:700;color:#ffffff;">${headline}</h1>
-          <p style="margin:0;font-size:15px;line-height:1.65;color:#94a3b8;">${greeting}</p>
-          <p style="margin:12px 0 0;font-size:15px;line-height:1.7;color:#cbd5e1;">${intro}</p>
+          <p style="margin:0;font-size:15px;line-height:1.65;color:#9fc4b8;">${greeting}</p>
+          <p style="margin:12px 0 0;font-size:15px;line-height:1.7;color:#d6e9e2;">${intro}</p>
         </td></tr>
         <!-- Body -->
         <tr><td style="padding:20px 36px 4px;">
@@ -1038,27 +1038,27 @@ export function renderEmailHtml(input: RenderEmailInput): string {
         <!-- CTA -->
         <tr><td align="center" style="padding:6px 36px 30px;">
           <table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>
-            <td align="center" style="border-radius:12px;background-color:#2563eb;background-image:linear-gradient(135deg,#3b8cff 0%,#2563eb 100%);">
+            <td align="center" style="border-radius:12px;background-color:#058f61;background-image:linear-gradient(135deg,#10d98c 0%,#058f61 100%);">
               <a href="${ctaHref}" target="_blank" style="display:inline-block;padding:14px 30px;font-size:14px;font-weight:700;color:#ffffff;text-decoration:none;border-radius:12px;">${ctaLabel} &nbsp;&rarr;</a>
             </td>
           </tr></table>
         </td></tr>
         ${promoBlock}
         <!-- Footer -->
-        <tr><td style="padding:22px 32px 26px;border-top:1px solid #16223a;background-color:#080d19;">
+        <tr><td style="padding:22px 32px 26px;border-top:1px solid #16483c;background-color:#051915;">
           <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
             <td align="center">
               <img src="${escapeHtml(markUrl)}" alt="Recoverly" width="26" height="23" style="display:block;width:26px;height:23px;object-fit:contain;margin:0 auto 12px;border:0;outline:none;">
-              <p style="margin:0 0 12px;font-size:12px;line-height:1.6;color:#64748b;max-width:420px;">${footnote}</p>
-              <p style="margin:0 0 12px;font-size:11px;line-height:1.6;color:#7c8da8;">
+              <p style="margin:0 0 12px;font-size:12px;line-height:1.6;color:#5f8a7d;max-width:420px;">${footnote}</p>
+              <p style="margin:0 0 12px;font-size:11px;line-height:1.6;color:#86b5a8;">
                 ${footerLinks}
               </p>
-              <p style="margin:0;font-size:11px;color:#475569;">&copy; ${new Date().getFullYear()} Recoverly · Precision in every move.</p>
+              <p style="margin:0;font-size:11px;color:#3f6b5e;">&copy; ${new Date().getFullYear()} Recoverly · Precision in every move.</p>
             </td>
           </tr></table>
         </td></tr>
       </table>
-      <p style="margin:18px 0 0;font-size:11px;color:#475569;text-align:center;">Recoverly · ${escapeHtml(meta.category)} notification</p>
+      <p style="margin:18px 0 0;font-size:11px;color:#3f6b5e;text-align:center;">Recoverly · ${escapeHtml(meta.category)} notification</p>
     </td></tr>
   </table>
 </body>

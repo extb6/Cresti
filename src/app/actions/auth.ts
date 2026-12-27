@@ -73,7 +73,7 @@ export async function registerAction(_prev: ActionState, formData: FormData): Pr
   await notifyUser(user.id, {
     kind: "account",
     title: "Welcome to Recoverly",
-    body: "Your account is ready. Explore 40+ markets, activate an Recoverly Bot or make your first deposit.",
+    body: "Your account is ready. Explore 40+ markets, activate a Recoverly Bot or make your first deposit.",
     link: "/app",
     email: {
       event: "welcome",

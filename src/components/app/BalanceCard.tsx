@@ -114,13 +114,13 @@ export function BalanceCard({
           >
             <defs>
               <linearGradient id="balanceArea" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stopColor="#bfdbfe" stopOpacity="0.34" />
-                <stop offset="55%" stopColor="#60a5fa" stopOpacity="0.12" />
+                <stop offset="0%" stopColor="#34f0a8" stopOpacity="0.32" />
+                <stop offset="55%" stopColor="#2dd4bf" stopOpacity="0.12" />
                 <stop offset="100%" stopColor="#22d3ee" stopOpacity="0" />
               </linearGradient>
               <linearGradient id="balanceLine" x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0%" stopColor="#5be7ff" />
-                <stop offset="55%" stopColor="#a8d0ff" />
+                <stop offset="0%" stopColor="#5eead4" />
+                <stop offset="55%" stopColor="#34f0a8" />
                 <stop offset="100%" stopColor="#ffffff" />
               </linearGradient>
             </defs>

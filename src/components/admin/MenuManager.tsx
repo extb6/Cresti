@@ -186,7 +186,7 @@ export function MenuManager({ initial }: { initial: Record<MenuLocation, MenuNod
               onClick={() => setLocation(loc.id)}
               className={`inline-flex items-center gap-2 rounded-2xl border px-4 py-2.5 text-xs font-semibold transition ${
                 on
-                  ? "border-brand/50 bg-gradient-to-r from-brand/25 to-neon-violet/15 text-white shadow-[inset_0_0_0_1px_rgba(91,168,255,0.25)]"
+                  ? "border-brand/50 bg-gradient-to-r from-brand/25 to-neon-violet/15 text-white shadow-[inset_0_0_0_1px_rgba(52,240,168,0.25)]"
                   : "border-white/10 bg-white/[0.03] text-slate-400 hover:border-white/20 hover:text-white"
               }`}
             >

@@ -14,7 +14,7 @@ export const metadata = { title: "New Deposit" };
 export const dynamic = "force-dynamic";
 
 export default async function DepositMethodPage({ params }: { params: Promise<{ slug: string }> }) {
-  const user = await requireUser();
+  await requireUser();
   const { slug } = await params;
   const method = await getPaymentMethod("deposit", slug);
   if (!method) notFound();

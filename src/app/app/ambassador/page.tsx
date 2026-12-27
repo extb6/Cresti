@@ -15,7 +15,6 @@ import {
   XCircle,
 } from "lucide-react";
 import { requireUser } from "@/lib/auth";
-import { money } from "@/lib/format";
 import { kycStatusLabel } from "@/lib/kyc";
 import {
   ambassadorTaskProgress,

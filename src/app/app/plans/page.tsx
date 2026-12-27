@@ -112,7 +112,7 @@ export default async function PlansPage({
               <div
                 key={p.id}
                 id={`plan-${p.id}`}
-                className={`neon-card flex h-full min-w-0 scroll-mt-24 flex-col overflow-hidden !p-4 sm:!p-6 ${focused ? "border-brand/60 shadow-[0_0_50px_-18px_rgba(59,140,255,0.7)]" : recommended ? "border-vx-primary/40" : ""}`}
+                className={`neon-card flex h-full min-w-0 scroll-mt-24 flex-col overflow-hidden !p-4 sm:!p-6 ${focused ? "border-brand/60 shadow-[0_0_50px_-18px_rgba(16,217,140,0.7)]" : recommended ? "border-vx-primary/40" : ""}`}
               >
                 <div className="flex items-start justify-between gap-3">
                   <div className="flex min-w-0 items-center gap-2.5 sm:gap-3">
@@ -120,7 +120,7 @@ export default async function PlansPage({
                       {p.icon ? (
                         <img src={p.icon} alt="" className="h-7 w-7 object-contain sm:h-9 sm:w-9" />
                       ) : (
-                        <SectorIcon className="h-4 w-4 sm:h-5 sm:w-5" style={{ color: sector?.accent ?? "#8ab4ff" }} />
+                        <SectorIcon className="h-4 w-4 sm:h-5 sm:w-5" style={{ color: sector?.accent ?? "#34f0a8" }} />
                       )}
                     </div>
                     <div className="min-w-0">

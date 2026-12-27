@@ -75,7 +75,7 @@ export function LiveChatForm({ settings }: { settings: Record<string, string> })
             name="live_chat_enabled"
             checked={enabled}
             onChange={(e) => setEnabled(e.target.checked)}
-            className="h-4 w-4 accent-[#3b8cff]"
+            className="h-4 w-4 accent-[#10d98c]"
           />
           <span className="font-semibold">Enable live chat widget</span>
         </label>
@@ -139,7 +139,7 @@ export function LiveChatForm({ settings }: { settings: Record<string, string> })
             type="checkbox"
             name="live_chat_show_public"
             defaultChecked={settings.live_chat_show_public !== "false"}
-            className="h-4 w-4 accent-[#3b8cff]"
+            className="h-4 w-4 accent-[#10d98c]"
           />
           Show on the public website
         </label>
@@ -148,7 +148,7 @@ export function LiveChatForm({ settings }: { settings: Record<string, string> })
             type="checkbox"
             name="live_chat_show_app"
             defaultChecked={settings.live_chat_show_app !== "false"}
-            className="h-4 w-4 accent-[#3b8cff]"
+            className="h-4 w-4 accent-[#10d98c]"
           />
           Show on the user dashboard
         </label>

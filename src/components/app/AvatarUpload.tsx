@@ -27,7 +27,7 @@ function toSquareDataUrl(file: File): Promise<string> {
           reject(new Error("Your browser could not process the image."));
           return;
         }
-        ctx.fillStyle = "#0a101b";
+        ctx.fillStyle = "#07201b";
         ctx.fillRect(0, 0, SIZE, SIZE);
         ctx.drawImage(img, sx, sy, side, side, 0, 0, SIZE, SIZE);
         resolve(canvas.toDataURL("image/jpeg", 0.86));
@@ -90,7 +90,7 @@ export function AvatarUpload({ avatar = "", name = "" }: { avatar?: string; name
   return (
     <div className="flex flex-col gap-4 rounded-2xl border border-white/10 bg-black/25 p-4 sm:flex-row sm:items-center">
       <div className="relative shrink-0">
-        <span className="flex h-20 w-20 items-center justify-center overflow-hidden rounded-full border border-violet-300/30 bg-gradient-to-br from-violet-500 to-brand text-2xl font-bold text-white shadow-[0_0_28px_-8px_rgba(139,92,246,0.9)]">
+        <span className="flex h-20 w-20 items-center justify-center overflow-hidden rounded-full border border-brand/30 bg-gradient-to-br from-brand to-brand-cyan text-2xl font-bold text-white shadow-[0_0_28px_-8px_rgba(16,217,140,0.9)]">
           {preview ? (
             <img src={preview} alt="Profile photo" className="h-full w-full object-cover" />
           ) : (

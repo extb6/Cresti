@@ -1154,7 +1154,7 @@ async function initSchema(): Promise<void> {
         { level: 2, title: "Put a Plan to Work", description: "Activate any feature plan.", task_type: "plan_count", target_value: 1, sort: 0 },
         { level: 2, title: "Triple Threat", description: "Open 3 market positions.", task_type: "trade_count", target_value: 3, sort: 1 },
         { level: 3, title: "Half-K Stack", description: "Fund $500 in completed deposits.", task_type: "deposit_total", target_value: 500, sort: 0 },
-        { level: 3, title: "Wake the Portfolio", description: "Activate an Recoverly Bot.", task_type: "bot_count", target_value: 1, sort: 1 },
+        { level: 3, title: "Wake the Portfolio", description: "Activate a Recoverly Bot.", task_type: "bot_count", target_value: 1, sort: 1 },
         { level: 3, title: "Market Reps", description: "Open 8 market positions.", task_type: "trade_count", target_value: 8, sort: 2 },
         { level: 4, title: "Two-K War Chest", description: "Fund $2,000 in completed deposits.", task_type: "deposit_total", target_value: 2000, sort: 0 },
         { level: 4, title: "Double Down", description: "Activate 2 feature plans.", task_type: "plan_count", target_value: 2, sort: 1 },

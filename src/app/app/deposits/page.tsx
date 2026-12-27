@@ -94,7 +94,7 @@ export default async function DepositsPage() {
               <Link
                 key={m.id}
                 href={`/app/deposits/${m.slug}`}
-                className="group relative flex flex-col overflow-hidden rounded-2xl border border-white/[0.08] bg-gradient-to-br from-white/[0.045] via-white/[0.015] to-transparent p-4 transition hover:border-brand/45 hover:shadow-[0_18px_50px_-24px_rgba(91,140,255,0.75)]"
+                className="group relative flex flex-col overflow-hidden rounded-2xl border border-white/[0.08] bg-gradient-to-br from-white/[0.045] via-white/[0.015] to-transparent p-4 transition hover:border-brand/45 hover:shadow-[0_18px_50px_-24px_rgba(16,217,140,0.75)]"
               >
                 <div className="flex items-start justify-between gap-3">
                   <div className="flex min-w-0 items-center gap-3">

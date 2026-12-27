@@ -33,12 +33,12 @@ export function ProfitChart({ data }: { data: { label: string; value: number }[]
         <svg viewBox={`0 0 ${width} ${height}`} preserveAspectRatio="none" className="h-full w-full overflow-visible">
           <defs>
             <linearGradient id="profitFill" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="#3b8cff" stopOpacity="0.45" />
+              <stop offset="0%" stopColor="#10d98c" stopOpacity="0.45" />
               <stop offset="60%" stopColor="#22d3ee" stopOpacity="0.12" />
               <stop offset="100%" stopColor="#22d3ee" stopOpacity="0" />
             </linearGradient>
             <linearGradient id="profitLine" x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0%" stopColor="#3b8cff" />
+              <stop offset="0%" stopColor="#34f0a8" />
               <stop offset="55%" stopColor="#22d3ee" />
               <stop offset="100%" stopColor="#a3e635" />
             </linearGradient>
@@ -51,7 +51,7 @@ export function ProfitChart({ data }: { data: { label: string; value: number }[]
               <path d={area} fill="url(#profitFill)" />
               <path d={line} fill="none" stroke="url(#profitLine)" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
               {pts.map((p, i) => (
-                <circle key={i} cx={p.x} cy={p.y} r="3" fill="#04050a" stroke="#22d3ee" strokeWidth="1.8" />
+                <circle key={i} cx={p.x} cy={p.y} r="3" fill="#03110f" stroke="#22d3ee" strokeWidth="1.8" />
               ))}
             </>
           )}

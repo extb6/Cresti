@@ -24,7 +24,7 @@ export function ThemeSwitcher({ variant = "compact" }: { variant?: "compact" | "
               onClick={() => setTheme(opt.value)}
               className={`flex flex-col items-center gap-2 rounded-xl border px-3 py-4 text-xs font-semibold transition ${
                 active
-                  ? "border-brand/50 bg-brand/15 text-white shadow-[0_0_24px_-10px_rgba(59,140,255,0.8)]"
+                  ? "border-brand/50 bg-brand/15 text-white shadow-[0_0_24px_-10px_rgba(16,217,140,0.8)]"
                   : "border-white/10 bg-white/[0.02] text-slate-400 hover:border-white/25 hover:text-white"
               }`}
             >

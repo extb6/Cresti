@@ -281,7 +281,7 @@ export function DashboardShell({
                       <span
                         className={`h-1.5 w-1.5 shrink-0 rounded-full transition-all duration-200 ${
                           subActive
-                            ? "bg-brand-bright shadow-[0_0_8px_rgba(91,168,255,0.9)]"
+                            ? "bg-brand-bright shadow-[0_0_8px_rgba(52,240,168,0.9)]"
                             : "bg-slate-600 group-hover/sub:bg-slate-300"
                         }`}
                       />
@@ -303,7 +303,7 @@ export function DashboardShell({
         aria-current={active ? "page" : undefined}
         className={`group flex items-center gap-3 rounded-2xl px-3 py-2.5 text-[13.5px] font-medium transition-all duration-200 ${
           active
-            ? "bg-gradient-to-r from-brand via-[#5b7cff] to-neon-violet text-white shadow-[0_16px_38px_-16px_rgba(91,140,255,0.9)]"
+            ? "bg-gradient-to-r from-brand via-brand-bright to-brand-cyan text-white shadow-[0_16px_38px_-16px_rgba(16,217,140,0.9)]"
             : "text-slate-300 hover:bg-white/[0.05] hover:text-white"
         }`}
       >
@@ -362,7 +362,7 @@ export function DashboardShell({
                 >
                   <Bell className="h-4 w-4" />
                   {unread > 0 && (
-                    <span className="absolute -right-1 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-brand px-1 font-mono text-[10px] font-bold text-white shadow-[0_0_12px_rgba(59,140,255,0.8)]">
+                    <span className="absolute -right-1 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-brand px-1 font-mono text-[10px] font-bold text-white shadow-[0_0_12px_rgba(16,217,140,0.8)]">
                       {unread > 9 ? "9+" : unread}
                     </span>
                   )}
@@ -379,7 +379,7 @@ export function DashboardShell({
                   setProfileOpen((v) => !v);
                   setNotifOpen(false);
                 }}
-                className="flex h-9 w-9 items-center justify-center overflow-hidden rounded-full border border-violet-300/30 bg-gradient-to-br from-violet-500 to-brand text-xs font-bold text-white shadow-[0_0_18px_-4px_rgba(139,92,246,0.8)] transition hover:border-violet-300/60"
+                className="flex h-9 w-9 items-center justify-center overflow-hidden rounded-full border border-brand/30 bg-gradient-to-br from-brand to-brand-cyan text-xs font-bold text-white shadow-[0_0_18px_-4px_rgba(16,217,140,0.8)] transition hover:border-brand-bright/60"
               >
                 {avatar ? (
                   <img src={avatar} alt="" className="h-full w-full object-cover" />
@@ -392,7 +392,7 @@ export function DashboardShell({
                 <div className="absolute right-0 top-full z-50 mt-2 w-64 overflow-hidden rounded-2xl border border-white/10 bg-ink-900 shadow-panel">
                   <div className="border-b border-white/[0.07] px-4 py-3.5">
                     <div className="flex items-center gap-3">
-                      <span className="flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-full border border-violet-300/30 bg-gradient-to-br from-violet-500 to-brand text-sm font-bold text-white">
+                      <span className="flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-full border border-brand/30 bg-gradient-to-br from-brand to-brand-cyan text-sm font-bold text-white">
                         {avatar ? (
                           <img src={avatar} alt="" className="h-full w-full object-cover" />
                         ) : (
@@ -471,7 +471,7 @@ export function DashboardShell({
         {isAdminMode && notifOpen && (
           <div
             ref={notifPanelRef}
-            className="absolute left-1/2 top-full z-[70] mt-2 w-[380px] max-w-[calc(100vw-20px)] -translate-x-1/2 overflow-hidden rounded-2xl border border-white/15 bg-ink-900/95 shadow-[0_28px_80px_-20px_rgba(0,0,0,0.95),0_0_40px_-16px_rgba(59,140,255,0.45)] backdrop-blur-xl"
+            className="absolute left-1/2 top-full z-[70] mt-2 w-[380px] max-w-[calc(100vw-20px)] -translate-x-1/2 overflow-hidden rounded-2xl border border-white/15 bg-ink-900/95 shadow-[0_28px_80px_-20px_rgba(0,0,0,0.95),0_0_40px_-16px_rgba(16,217,140,0.45)] backdrop-blur-xl"
           >
             <span className="pointer-events-none absolute right-6 top-[-6px] h-3 w-3 rotate-45 border-l border-t border-white/15 bg-ink-900" />
             <div className="flex items-center justify-between border-b border-white/[0.07] bg-gradient-to-r from-brand/10 via-transparent to-transparent px-4 py-3">

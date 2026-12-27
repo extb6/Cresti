@@ -31,7 +31,8 @@ const config: Config = {
           accent: "#22d3ee",
         },
         neon: {
-          violet: "#0ea5e9",
+          // Secondary accent kept in the emerald → teal → cyan family of the brand.
+          violet: "#2dd4bf",
           cyan: "#22d3ee",
           lime: "#34f0a8",
           pink: "#f472b6",

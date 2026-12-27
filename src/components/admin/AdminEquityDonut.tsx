@@ -56,7 +56,7 @@ export function AdminEquityDonut({
               offset += len;
               return el;
             })}
-          <circle cx="116" cy="116" r="66" fill="rgba(5,8,15,0.55)" />
+          <circle cx="116" cy="116" r="66" fill="rgba(3,17,15,0.55)" />
           <text
             x="116"
             y="112"

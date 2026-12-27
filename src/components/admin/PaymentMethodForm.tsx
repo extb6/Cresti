@@ -231,7 +231,7 @@ export function PaymentMethodForm({
             name="status"
             value="false"
             defaultChecked={editing ? !editing.status : false}
-            className="h-4 w-4 accent-[#3b8cff]"
+            className="h-4 w-4 accent-[#10d98c]"
           />
           <span className="text-[11px] text-slate-400">Hide from users</span>
         </label>
@@ -243,7 +243,7 @@ export function PaymentMethodForm({
               value="true"
               checked={autoApprove}
               onChange={(e) => setAutoApprove(e.target.checked)}
-              className="h-4 w-4 accent-[#3b8cff]"
+              className="h-4 w-4 accent-[#10d98c]"
             />
             Instant processing (skip review queue)
           </label>

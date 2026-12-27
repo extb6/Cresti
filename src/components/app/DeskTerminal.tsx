@@ -9,7 +9,7 @@ export const DESKS = [
   { slug: "margin", label: "Margin", category: "Crypto", accent: "#22d3ee" },
   { slug: "forex", label: "Forex", category: "Forex", accent: "#10d98c" },
   { slug: "bonds", label: "Bonds", category: "Bonds", accent: "#fbbf24" },
-  { slug: "etf", label: "ETFs", category: "ETFs", accent: "#0ea5e9" },
+  { slug: "etf", label: "ETFs", category: "ETFs", accent: "#2dd4bf" },
 ] as const;
 
 export async function DeskTerminal({

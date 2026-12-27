@@ -73,7 +73,7 @@ export function NotificationsCenter({ initial }: { initial: AppNotification[] })
               onClick={() => setFilter(f)}
               className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
                 filter === f
-                  ? "bg-brand/20 text-brand-bright shadow-[inset_0_0_0_1px_rgba(91,168,255,0.3)]"
+                  ? "bg-brand/20 text-brand-bright shadow-[inset_0_0_0_1px_rgba(52,240,168,0.3)]"
                   : "text-slate-500 hover:bg-white/5 hover:text-slate-200"
               }`}
             >

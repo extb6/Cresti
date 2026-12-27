@@ -22,7 +22,7 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
       <div className="absolute -left-32 top-10 h-96 w-96 rounded-full bg-neon-violet/25 blur-[130px]" />
       <div className="absolute -right-24 bottom-0 h-96 w-96 rounded-full bg-neon-cyan/20 blur-[130px]" />
 
-      <div className="relative grid w-full max-w-4xl overflow-hidden rounded-3xl border border-white/10 bg-ink-900/80 shadow-[0_0_100px_-30px_rgba(59,140,255,0.6)] backdrop-blur-xl lg:grid-cols-2">
+      <div className="relative grid w-full max-w-4xl overflow-hidden rounded-3xl border border-white/10 bg-ink-900/80 shadow-[0_0_100px_-30px_rgba(16,217,140,0.6)] backdrop-blur-xl lg:grid-cols-2">
         <div className="relative hidden flex-col justify-between border-r border-white/5 bg-gradient-to-br from-neon-violet/20 via-transparent to-neon-cyan/10 p-8 lg:flex">
           <Logo />
           <div>

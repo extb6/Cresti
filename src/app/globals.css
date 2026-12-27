@@ -14,7 +14,7 @@
   --brand: #10d98c;
   --brand-bright: #34f0a8;
   --cyan: #22d3ee;
-  --violet: #0ea5e9;
+  --violet: #2dd4bf;
   --neon-cyan: #22d3ee;
   --lime: #34f0a8;
   --up: #10d98c;
@@ -151,16 +151,16 @@ body {
     box-shadow: inset 0 -1px 0 rgba(52, 240, 168, 0.12), 0 10px 40px -28px rgba(16, 217, 140, 0.35);
   }
 
-  /* Hero balance card — blended brand blue / violet / cyan glass surface */
+  /* Hero balance card — blended emerald / teal / cyan glass surface */
   .balance-hero {
     position: relative;
     overflow: hidden;
     border-radius: 26px;
     border: 1px solid rgba(52, 240, 168, 0.22);
     background:
-      radial-gradient(115% 95% at 88% -12%, rgba(14, 165, 233, 0.38) 0%, rgba(14, 165, 233, 0.1) 42%, transparent 68%),
+      radial-gradient(115% 95% at 88% -12%, rgba(45, 212, 191, 0.34) 0%, rgba(45, 212, 191, 0.09) 42%, transparent 68%),
       radial-gradient(90% 90% at 4% 0%, rgba(16, 217, 140, 0.42) 0%, transparent 58%),
-      radial-gradient(95% 100% at 100% 112%, rgba(34, 211, 238, 0.36) 0%, transparent 62%),
+      radial-gradient(95% 100% at 100% 112%, rgba(34, 211, 238, 0.32) 0%, transparent 62%),
       linear-gradient(152deg, #0b4f40 0%, #073b38 34%, #062b36 66%, #041923 100%);
     box-shadow:
       inset 0 1px 0 rgba(255, 255, 255, 0.16),
@@ -181,7 +181,7 @@ body {
     -webkit-mask-image: linear-gradient(135deg, #000, transparent 62%);
   }
   .balance-dot {
-    box-shadow: 0 0 0 3px rgba(91, 231, 255, 0.18), 0 0 14px 3px rgba(91, 231, 255, 0.85);
+    box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.18), 0 0 14px 3px rgba(34, 211, 238, 0.85);
     animation: balanceDot 2.6s ease-in-out infinite;
   }
   .balance-line {
@@ -220,7 +220,7 @@ body {
       0 18px 40px -24px rgba(0, 0, 0, 0.6);
   }
   .balance-action-icon {
-    @apply flex h-10 w-10 items-center justify-center rounded-[14px] border border-white/15 bg-white/[0.08] text-sky-50 transition sm:h-12 sm:w-12 sm:rounded-2xl;
+    @apply flex h-10 w-10 items-center justify-center rounded-[14px] border border-white/15 bg-white/[0.08] text-brand-bright transition sm:h-12 sm:w-12 sm:rounded-2xl;
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
   }
   .balance-action:hover .balance-action-icon {
@@ -263,29 +263,29 @@ body {
   }
 
   .neon-text {
-    background: linear-gradient(100deg, #ffffff 8%, #a7f3d0 46%, #5be7ff 100%);
+    background: linear-gradient(100deg, #ffffff 8%, #a7f3d0 46%, #22d3ee 100%);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
   }
 
   .text-gradient {
-    background: linear-gradient(100deg, #ffffff 10%, #a7f3d0 48%, #5be7ff 100%);
+    background: linear-gradient(100deg, #ffffff 10%, #a7f3d0 48%, #22d3ee 100%);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
   }
 
   .text-brand-gradient {
-    background: linear-gradient(100deg, #34f0a8 0%, #10d98c 45%, #5be7ff 100%);
+    background: linear-gradient(100deg, #34f0a8 0%, #10d98c 45%, #22d3ee 100%);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
   }
 
   .neon-text-violet {
-    color: #c084fc;
-    text-shadow: 0 0 18px rgba(14, 165, 233, 0.55), 0 0 46px rgba(14, 165, 233, 0.22);
+    color: #5eead4;
+    text-shadow: 0 0 18px rgba(45, 212, 191, 0.55), 0 0 46px rgba(45, 212, 191, 0.22);
   }
   .neon-text-cyan {
     color: #67e8f9;
@@ -410,9 +410,9 @@ body {
   pointer-events: none;
   background:
     radial-gradient(55% 55% at 78% 12%, rgba(16, 217, 140, 0.2), transparent 62%),
-    radial-gradient(40% 45% at 10% 20%, rgba(91, 231, 255, 0.08), transparent 70%),
-    radial-gradient(36% 40% at 22% 78%, rgba(14, 165, 233, 0.1), transparent 72%),
-    radial-gradient(60% 40% at 50% 100%, rgba(29, 95, 214, 0.12), transparent 70%);
+    radial-gradient(40% 45% at 10% 20%, rgba(52, 240, 168, 0.08), transparent 70%),
+    radial-gradient(36% 40% at 22% 78%, rgba(45, 212, 191, 0.1), transparent 72%),
+    radial-gradient(60% 40% at 50% 100%, rgba(16, 217, 140, 0.1), transparent 70%);
 }
 
 .hero-grid {
@@ -824,7 +824,7 @@ html.light .text-gradient {
   -webkit-text-fill-color: #0b1424 !important;
 }
 html.light .text-brand-gradient {
-  background: linear-gradient(100deg, #2563eb 0%, #10d98c 50%, #0891b2 100%) !important;
+  background: linear-gradient(100deg, #10d98c 0%, #34f0a8 50%, #0891b2 100%) !important;
   -webkit-background-clip: text !important;
   background-clip: text !important;
   -webkit-text-fill-color: transparent !important;
@@ -991,23 +991,23 @@ html.light [class*="to-[#12121c]"] {
   border: 1px solid rgba(120, 214, 184, 0.1);
   background:
     radial-gradient(120% 110% at 100% 0%, rgba(16, 217, 140, 0.075), transparent 55%),
-    linear-gradient(165deg, rgba(13, 22, 42, 0.94), rgba(7, 12, 24, 0.96));
+    linear-gradient(165deg, rgba(7, 32, 27, 0.94), rgba(3, 17, 15, 0.96));
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.055), 0 32px 80px -44px rgba(0, 0, 0, 0.95);
 }
 .adm-card-emerald {
   background:
     radial-gradient(120% 110% at 100% 0%, rgba(45, 212, 167, 0.11), transparent 55%),
-    linear-gradient(165deg, rgba(11, 26, 32, 0.94), rgba(6, 12, 20, 0.96));
+    linear-gradient(165deg, rgba(7, 32, 27, 0.94), rgba(3, 17, 15, 0.96));
 }
 .adm-card-violet {
   background:
-    radial-gradient(120% 110% at 100% 0%, rgba(14, 165, 233, 0.13), transparent 55%),
-    linear-gradient(165deg, rgba(17, 18, 42, 0.94), rgba(7, 11, 24, 0.96));
+    radial-gradient(120% 110% at 100% 0%, rgba(45, 212, 191, 0.13), transparent 55%),
+    linear-gradient(165deg, rgba(10, 43, 36, 0.94), rgba(3, 17, 15, 0.96));
 }
 .adm-card-amber {
   background:
     radial-gradient(120% 110% at 100% 0%, rgba(251, 191, 36, 0.09), transparent 55%),
-    linear-gradient(165deg, rgba(22, 20, 26, 0.94), rgba(8, 11, 20, 0.96));
+    linear-gradient(165deg, rgba(12, 32, 26, 0.94), rgba(3, 17, 15, 0.96));
 }
 .adm-pill {
   display: inline-flex;

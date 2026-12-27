@@ -68,9 +68,9 @@ export const TABLE_TONES: Record<"green" | "pink" | "amber" | "violet" | "cyan" 
     badge: "bg-amber-400/15 text-amber-300",
   },
   violet: {
-    head: "border-b border-violet-400/10 bg-violet-400/[0.08]",
-    title: "text-violet-300",
-    badge: "bg-violet-400/15 text-violet-300",
+    head: "border-b border-teal-400/10 bg-teal-400/[0.08]",
+    title: "text-teal-300",
+    badge: "bg-teal-400/15 text-teal-300",
   },
   cyan: {
     head: "border-b border-cyan-400/10 bg-cyan-400/[0.07]",

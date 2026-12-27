@@ -105,7 +105,7 @@ export function GatewayCard({
 
         <div className="flex flex-wrap items-center gap-3 rounded-xl border border-white/10 bg-black/25 px-4 py-3">
           <label className="flex cursor-pointer items-center gap-2 text-xs text-slate-300">
-            <input type="checkbox" name="enabled" defaultChecked={row.enabled} className="h-4 w-4 accent-[#3b8cff]" />
+            <input type="checkbox" name="enabled" defaultChecked={row.enabled} className="h-4 w-4 accent-[#10d98c]" />
             Enable {meta.name} and show its automatic methods to users
           </label>
           {row.last_check && (

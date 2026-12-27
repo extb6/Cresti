@@ -149,7 +149,7 @@ export function AdminTransactionChart({ data }: { data: ChartData }) {
                 }}
                 className={`rounded-xl px-3 py-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.12em] transition ${
                   on
-                    ? "border border-brand/30 bg-brand/20 text-white shadow-[0_0_20px_-10px_rgba(59,140,255,0.9)]"
+                    ? "border border-brand/30 bg-brand/20 text-white shadow-[0_0_20px_-10px_rgba(16,217,140,0.9)]"
                     : "border border-transparent text-slate-400 hover:text-white"
                 }`}
               >

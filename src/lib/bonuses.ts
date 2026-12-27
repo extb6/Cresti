@@ -69,7 +69,7 @@ export type UnlockSource = "plan" | "bot" | "task" | "referral" | "admin";
 
 const SOURCE_LABEL: Record<UnlockSource, string> = {
   plan: "Activating a plan",
-  bot: "Activating an Recoverly Bot",
+  bot: "Activating a Recoverly Bot",
   task: "Completing loyalty missions",
   referral: "Growing your referral network",
   admin: "An administrator reward",

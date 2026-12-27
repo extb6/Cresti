@@ -141,7 +141,7 @@ export function LanguageSwitcher({
         )}
         {isIconOnly ? (
           lang !== "en" && (
-            <span className="absolute right-1.5 top-1.5 h-1.5 w-1.5 rounded-full bg-brand-bright shadow-[0_0_8px_rgba(91,168,255,0.9)]" />
+            <span className="absolute right-1.5 top-1.5 h-1.5 w-1.5 rounded-full bg-brand-bright shadow-[0_0_8px_rgba(52,240,168,0.9)]" />
           )
         ) : (
           <>

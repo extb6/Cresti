@@ -104,7 +104,7 @@ export function LanguageGrid({
                 checked={isOn}
                 disabled={isSource}
                 onChange={() => toggle(lang.code)}
-                className="h-4 w-4 shrink-0 accent-[#3b8cff]"
+                className="h-4 w-4 shrink-0 accent-[#10d98c]"
               />
               <span className="text-lg leading-none">{lang.flag}</span>
               <span className="min-w-0 flex-1">

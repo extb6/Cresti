@@ -96,7 +96,7 @@ export default async function ExplorePlansPage({
             <section key={slug} id={slug}>
               <div className="flex flex-wrap items-end justify-between gap-4">
                 <div className="flex items-start gap-3">
-                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-white/10" style={{ background: `${sector?.accent ?? "#3b8cff"}1f`, color: sector?.accent ?? "#5ba8ff" }}>
+                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-white/10" style={{ background: `${sector?.accent ?? "#10d98c"}1f`, color: sector?.accent ?? "#34f0a8" }}>
                     <Icon className="h-5 w-5" />
                   </span>
                   <div>
@@ -126,9 +126,9 @@ export default async function ExplorePlansPage({
                       id={`plan-${p.id}`}
                       className={`relative flex scroll-mt-28 flex-col rounded-2xl border bg-ink-850 p-6 transition ${
                         focused
-                          ? "border-vx-primary shadow-[0_0_0_2px_rgba(59,140,255,0.45),0_0_60px_-18px_rgba(59,140,255,0.8)]"
+                          ? "border-vx-primary shadow-[0_0_0_2px_rgba(16,217,140,0.45),0_0_60px_-18px_rgba(16,217,140,0.8)]"
                           : recommended
-                            ? "border-vx-primary/55 shadow-[0_0_50px_-22px_rgba(59,140,255,0.7)]"
+                            ? "border-vx-primary/55 shadow-[0_0_50px_-22px_rgba(16,217,140,0.7)]"
                             : "border-vx-border"
                       }`}
                     >

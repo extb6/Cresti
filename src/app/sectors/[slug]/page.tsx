@@ -218,7 +218,7 @@ export default async function SectorDetailPage({ params }: { params: Promise<{ s
               {plans.map((p) => {
                 const recommended = /recommended/i.test(p.tagline);
                 return (
-                  <div key={p.id} className={`relative flex flex-col rounded-2xl border bg-ink-850 p-6 ${recommended ? "border-vx-primary/55 shadow-[0_0_50px_-22px_rgba(59,140,255,0.7)]" : "border-vx-border"}`}>
+                  <div key={p.id} className={`relative flex flex-col rounded-2xl border bg-ink-850 p-6 ${recommended ? "border-vx-primary/55 shadow-[0_0_50px_-22px_rgba(16,217,140,0.7)]" : "border-vx-border"}`}>
                     {recommended && (
                       <span className="absolute -top-3 left-5 rounded-full bg-gradient-to-r from-vx-primary to-vx-accent px-3 py-1 text-[10px] font-bold uppercase tracking-wide text-white">
                         Recommended

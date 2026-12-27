@@ -200,7 +200,7 @@ export function SettingsPanel({
                   onClick={() => setMenuOpen(false)}
                   className={`flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-xs font-semibold transition ${
                     on
-                      ? "bg-gradient-to-r from-brand/25 to-brand/[0.04] text-white shadow-[inset_0_0_0_1px_rgba(91,168,255,0.25)]"
+                      ? "bg-gradient-to-r from-brand/25 to-brand/[0.04] text-white shadow-[inset_0_0_0_1px_rgba(52,240,168,0.25)]"
                       : "text-slate-400 hover:bg-white/[0.06] hover:text-white"
                   }`}
                 >

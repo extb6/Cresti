@@ -561,7 +561,7 @@ export default async function AdminPage() {
 
         <AdmCard>
           <div className="flex items-center justify-between gap-3">
-            <CardPill className="border-violet-400/25 bg-violet-400/10 text-violet-300">System equity</CardPill>
+            <CardPill className="border-teal-400/25 bg-teal-400/10 text-teal-300">System equity</CardPill>
             <span className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-emerald-300">
               <span className="h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_10px_rgba(52,211,153,0.9)]" /> Live
             </span>
@@ -582,7 +582,7 @@ export default async function AdminPage() {
           <div className="mt-2.5 grid grid-cols-3 gap-2.5">
             <MiniStat label="Margin" value={tileMoney(marginEquity)} color="text-amber-300" />
             <MiniStat label="Forex" value={tileMoney(forexEquity)} color="text-cyan-300" />
-            <MiniStat label="Stocks" value={tileMoney(stocksEquity)} color="text-violet-300" />
+            <MiniStat label="Stocks" value={tileMoney(stocksEquity)} color="text-teal-300" />
           </div>
           <div className="mt-2.5 grid grid-cols-2 gap-2.5">
             <MiniStat label="ETFs" value={tileMoney(etfsEquity)} color="text-pink-300" />
@@ -661,7 +661,7 @@ export default async function AdminPage() {
         <Link href="/admin/plans" className="adm-action border-amber-400/25 bg-amber-400/10 text-amber-300">
           <TrendingUp className="h-4 w-4" /> Investments
         </Link>
-        <Link href="/admin/trading" className="adm-action border-violet-400/25 bg-violet-400/10 text-violet-300">
+        <Link href="/admin/trading" className="adm-action border-teal-400/25 bg-teal-400/10 text-teal-300">
           <Activity className="h-4 w-4" /> Trades
         </Link>
         <Link href="/admin/transactions" className="adm-action border-cyan-400/25 bg-cyan-400/10 text-cyan-300">
@@ -673,7 +673,7 @@ export default async function AdminPage() {
       <div className="grid grid-cols-[minmax(0,1fr)] gap-4 xl:grid-cols-[minmax(0,0.72fr)_minmax(0,1.28fr)] xl:gap-5">
         <AdmCard tone="violet">
           <div className="flex items-center justify-between gap-3">
-            <CardPill className="border-violet-400/25 bg-violet-400/10 text-violet-300">Trading</CardPill>
+            <CardPill className="border-teal-400/25 bg-teal-400/10 text-teal-300">Trading</CardPill>
             <span className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-emerald-300">
               <span className="h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_10px_rgba(52,211,153,0.9)]" /> Live data
             </span>
@@ -718,7 +718,7 @@ export default async function AdminPage() {
           <ModuleCard
             title="Stocks"
             icon={Hash}
-            accent={{ ring: "border-violet-400/25 bg-violet-400/10", text: "text-violet-300" }}
+            accent={{ ring: "border-teal-400/25 bg-teal-400/10", text: "text-teal-300" }}
             positions={stockPositions}
           />
           <ModuleCard
