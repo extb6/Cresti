@@ -147,7 +147,7 @@ body {
     transform: translateY(-1px);
   }
   .dash-shell-header {
-    background: linear-gradient(180deg, rgba(10, 18, 32, 0.96), rgba(5, 8, 15, 0.92));
+    background: linear-gradient(180deg, rgba(7, 32, 27, 0.96), rgba(3, 17, 15, 0.94));
     box-shadow: inset 0 -1px 0 rgba(52, 240, 168, 0.12), 0 10px 40px -28px rgba(16, 217, 140, 0.35);
   }
 
@@ -1149,6 +1149,28 @@ html.light .adm-big span {
 html.light .balance-hero .balance-action {
   background: rgba(255, 255, 255, 0.09) !important;
   border-color: rgba(255, 255, 255, 0.18) !important;
+}
+
+/* ---------- Sticky mobile tab bar ---------- */
+.vx-mobile-tabbar {
+  background:
+    radial-gradient(120% 160% at 50% -20%, rgba(16, 217, 140, 0.16), transparent 60%),
+    linear-gradient(180deg, rgba(7, 32, 27, 0.92), rgba(3, 17, 15, 0.96));
+  border-color: rgba(52, 240, 168, 0.16);
+  box-shadow:
+    0 28px 70px -22px rgba(0, 0, 0, 0.95),
+    0 0 36px -18px rgba(16, 217, 140, 0.55),
+    inset 0 1px 0 rgba(52, 240, 168, 0.16);
+  -webkit-backdrop-filter: blur(24px);
+  backdrop-filter: blur(24px);
+}
+html.light .vx-mobile-tabbar {
+  background: rgba(255, 255, 255, 0.94);
+  border-color: rgba(15, 35, 70, 0.1);
+  box-shadow:
+    0 20px 50px -24px rgba(15, 35, 70, 0.35),
+    0 0 30px -18px rgba(16, 217, 140, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.7);
 }
 
 /* ---------- Sticky mobile tab bar animations ---------- */

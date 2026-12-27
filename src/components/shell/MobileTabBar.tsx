@@ -40,7 +40,7 @@ export function MobileTabBar({ items }: { items: MenuNode[] }) {
       aria-label="Dashboard navigation"
       className="pointer-events-none fixed inset-x-0 bottom-0 z-40 px-3 pb-[max(12px,env(safe-area-inset-bottom))] lg:hidden"
     >
-      <div className="pointer-events-auto mx-auto flex max-w-md items-stretch gap-1 rounded-[26px] border border-white/10 bg-ink-950/70 p-1.5 shadow-[0_28px_70px_-22px_rgba(0,0,0,0.95),inset_0_1px_0_rgba(255,255,255,0.08)] backdrop-blur-2xl">
+      <div className="vx-mobile-tabbar pointer-events-auto mx-auto flex max-w-md items-stretch gap-1 rounded-[26px] border p-1.5">
         {items.map((item) => {
           const Icon = menuIcon(item.icon);
           const active = isActive(pathname, item.href);
@@ -62,8 +62,8 @@ export function MobileTabBar({ items }: { items: MenuNode[] }) {
                 }`}
                 style={{
                   background: lit
-                    ? "radial-gradient(120% 130% at 50% -10%, rgba(59,140,255,0.5) 0%, rgba(168,85,247,0.22) 46%, rgba(5,8,15,0) 78%)"
-                    : "radial-gradient(120% 130% at 50% -10%, rgba(255,255,255,0.09) 0%, rgba(5,8,15,0) 70%)",
+                    ? "radial-gradient(120% 130% at 50% -10%, rgba(16,217,140,0.46) 0%, rgba(34,211,238,0.2) 46%, rgba(3,17,15,0) 78%)"
+                    : "radial-gradient(120% 130% at 50% -10%, rgba(16,217,140,0.12) 0%, rgba(3,17,15,0) 70%)",
                 }}
               />
               {pressed === item.id && (
@@ -75,7 +75,7 @@ export function MobileTabBar({ items }: { items: MenuNode[] }) {
               <span
                 className={`relative flex h-8 w-8 items-center justify-center rounded-2xl transition-all duration-300 ${
                   lit
-                    ? "bg-gradient-to-br from-brand via-[#5b7cff] to-neon-violet text-white shadow-[0_10px_24px_-8px_rgba(91,140,255,0.95),inset_0_1px_0_rgba(255,255,255,0.35)]"
+                    ? "bg-gradient-to-br from-brand via-brand-bright to-brand-cyan text-white shadow-[0_10px_24px_-8px_rgba(16,217,140,0.9),inset_0_1px_0_rgba(255,255,255,0.35)]"
                     : "text-slate-400 group-hover:-translate-y-0.5 group-hover:text-slate-100"
                 }`}
               >
