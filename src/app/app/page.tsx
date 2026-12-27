@@ -12,8 +12,6 @@ import {
   Layers,
   LifeBuoy,
   PieChart,
-  RotateCcw,
-  Settings2,
   TrendingUp,
   Users,
   Wallet,
@@ -58,14 +56,11 @@ const QUICK_ACTIONS = [
   { href: "/app/deposits", label: "Deposit", icon: ArrowDownToLine },
   { href: "/app/withdrawals", label: "Withdraw", icon: Wallet },
   { href: "/app/transfers", label: "Transfer", icon: ArrowLeftRight },
-  { href: "/app/portfolio", label: "Portfolio", icon: PieChart },
   { href: "/app/plans", label: "Plans", icon: Layers },
   { href: "/app/bots", label: "Bots", icon: Bot },
-  { href: "/app/recovery", label: "Recovery", icon: RotateCcw },
   { href: "/app/ambassador", label: "Ambassador", icon: Handshake },
   { href: "/app/bonuses", label: "Bonuses", icon: Gift },
   { href: "/app/referrals", label: "Referrals", icon: Users },
-  { href: "/app/settings", label: "Settings", icon: Settings2 },
   { href: "/app/help", label: "Support", icon: LifeBuoy },
 ];
 
