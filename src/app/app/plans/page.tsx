@@ -101,7 +101,7 @@ export default async function PlansPage({
           <p className="mt-3 text-sm text-slate-400">No plans configured for this sector yet.</p>
         </div>
       ) : (
-        <div className="grid auto-rows-fr items-stretch gap-5 md:grid-cols-2 xl:grid-cols-3">
+        <div className="grid auto-rows-fr items-stretch gap-4 md:grid-cols-2 md:gap-5 xl:grid-cols-3">
           {plans.map((p: Plan) => {
             const sector = getSector(p.feature_slug);
             const SectorIcon = sector?.icon ?? Layers;
@@ -112,20 +112,20 @@ export default async function PlansPage({
               <div
                 key={p.id}
                 id={`plan-${p.id}`}
-                className={`neon-card flex h-full scroll-mt-24 flex-col ${focused ? "border-brand/60 shadow-[0_0_50px_-18px_rgba(59,140,255,0.7)]" : recommended ? "border-vx-primary/40" : ""}`}
+                className={`neon-card flex h-full min-w-0 scroll-mt-24 flex-col overflow-hidden !p-4 sm:!p-6 ${focused ? "border-brand/60 shadow-[0_0_50px_-18px_rgba(59,140,255,0.7)]" : recommended ? "border-vx-primary/40" : ""}`}
               >
                 <div className="flex items-start justify-between gap-3">
-                  <div className="flex items-center gap-3">
-                    <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-black/40">
+                  <div className="flex min-w-0 items-center gap-2.5 sm:gap-3">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-black/40 sm:h-12 sm:w-12">
                       {p.icon ? (
-                        <img src={p.icon} alt="" className="h-9 w-9 object-contain" />
+                        <img src={p.icon} alt="" className="h-7 w-7 object-contain sm:h-9 sm:w-9" />
                       ) : (
-                        <SectorIcon className="h-5 w-5" style={{ color: sector?.accent ?? "#8ab4ff" }} />
+                        <SectorIcon className="h-4 w-4 sm:h-5 sm:w-5" style={{ color: sector?.accent ?? "#8ab4ff" }} />
                       )}
                     </div>
                     <div className="min-w-0">
-                      <h2 className="truncate text-sm font-semibold text-white">{p.name}</h2>
-                      <p className="font-mono text-[10px] uppercase tracking-wider text-slate-500">{featureName(p.feature_slug)}</p>
+                      <h2 className="truncate text-[13px] font-semibold text-white sm:text-sm">{p.name}</h2>
+                      <p className="truncate font-mono text-[9px] uppercase tracking-wider text-slate-500 sm:text-[10px]">{featureName(p.feature_slug)}</p>
                     </div>
                   </div>
                   {recommended ? (
@@ -140,25 +140,25 @@ export default async function PlansPage({
                     <span className="badge shrink-0 border-white/10 bg-white/5 text-slate-300">Open</span>
                   )}
                 </div>
-                <p className="mt-4 line-clamp-2 min-h-[2.5rem] text-xs leading-relaxed text-slate-400">{p.tagline || p.description}</p>
-                <div className="mt-4 rounded-xl border border-white/10 bg-black/30 p-3.5">
-                  <p className="text-[10px] uppercase tracking-widest text-slate-500">
+                <p className="mt-3 line-clamp-2 min-h-[2.25rem] text-[11px] leading-relaxed text-slate-400 sm:mt-4 sm:min-h-[2.5rem] sm:text-xs">{p.tagline || p.description}</p>
+                <div className="mt-3 rounded-xl border border-white/10 bg-black/30 p-3 sm:mt-4 sm:p-3.5">
+                  <p className="text-[9px] uppercase tracking-widest text-slate-500 sm:text-[10px]">
                     {p.amount_type === "fixed" ? "Fixed amount" : "Allocation range"}
                   </p>
-                  <p className="mt-1 font-mono text-2xl font-bold text-white num">{planAmountLabel(p)}</p>
+                  <p className="mt-1 break-words font-mono text-lg font-bold leading-tight text-white num sm:text-2xl">{planAmountLabel(p)}</p>
                 </div>
-                <ul className="mt-4 space-y-2 text-xs text-slate-400">
-                  <li className="flex items-center gap-2"><Check className="h-3.5 w-3.5 text-neon-lime" /> {p.duration}-day cycle · {p.daily_min}–{p.daily_max}% daily return</li>
-                  <li className="flex items-center gap-2"><Check className="h-3.5 w-3.5 text-neon-lime" /> {payoutFrequencyLabel(p.payout_frequency)} · full capital at cycle end</li>
+                <ul className="mt-3 space-y-1.5 text-[11px] leading-relaxed text-slate-400 sm:mt-4 sm:space-y-2 sm:text-xs">
+                  <li className="flex items-start gap-2"><Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-neon-lime" /> <span className="min-w-0">{p.duration}-day cycle · {p.daily_min}–{p.daily_max}% daily return</span></li>
+                  <li className="flex items-start gap-2"><Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-neon-lime" /> <span className="min-w-0">{payoutFrequencyLabel(p.payout_frequency)} · full capital at cycle end</span></li>
                   {p.unlock_level > 0 ? (
-                    <li className="flex items-center gap-2"><Gift className="h-3.5 w-3.5 text-neon-violet" /> Activating upgrades your loyalty level to {p.unlock_level}</li>
+                    <li className="flex items-start gap-2"><Gift className="mt-0.5 h-3.5 w-3.5 shrink-0 text-neon-violet" /> <span className="min-w-0">Activating upgrades your loyalty level to {p.unlock_level}</span></li>
                   ) : (
-                    <li className="flex items-center gap-2"><Gift className="h-3.5 w-3.5 text-neon-violet" /> Eligible for activation bonuses</li>
+                    <li className="flex items-start gap-2"><Gift className="mt-0.5 h-3.5 w-3.5 shrink-0 text-neon-violet" /> <span className="min-w-0">Eligible for activation bonuses</span></li>
                   )}
                 </ul>
                 <div className="mt-auto">
                   {kycLocked ? (
-                    <div className="mt-5 border-t border-white/10 pt-4">
+                    <div className="mt-4 border-t border-white/10 pt-3.5 sm:mt-5 sm:pt-4">
                       <p className="flex items-start gap-2 rounded-xl border border-neon-amber/25 bg-neon-amber/[0.06] px-3.5 py-3 text-[11px] leading-relaxed text-neon-amber">
                         <Lock className="mt-0.5 h-3.5 w-3.5 shrink-0" />
                         This plan is reserved for KYC-verified members. Complete KYC verification to unlock it.

@@ -335,6 +335,16 @@ body {
     box-shadow: 0 0 0 3px rgba(16, 217, 140, 0.14), 0 0 24px -10px rgba(16, 217, 140, 0.55);
   }
 
+  /* Prevent mobile browsers from auto-zooming the page when a field is focused. */
+  @media (max-width: 640px) {
+    .input,
+    input,
+    select,
+    textarea {
+      font-size: 16px;
+    }
+  }
+
   .label {
     @apply mb-1.5 block text-xs font-semibold uppercase tracking-[0.14em] text-slate-400;
   }

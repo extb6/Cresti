@@ -29,7 +29,7 @@ export function PlanActivateForm({
   const insufficient = Number.isFinite(numeric) && numeric > balance;
 
   return (
-    <div className="mt-5 border-t border-white/10 pt-4">
+    <div className="mt-4 border-t border-white/10 pt-3.5 sm:mt-5 sm:pt-4">
       {plan.unlock_level > 0 && (
         <p className="mb-3 flex items-start gap-2 rounded-xl border border-neon-violet/25 bg-neon-violet/[0.06] px-3.5 py-2.5 text-[11px] leading-relaxed text-neon-violet">
           <Gift className="mt-0.5 h-3.5 w-3.5 shrink-0" />
