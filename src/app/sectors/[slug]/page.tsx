@@ -202,9 +202,6 @@ export default async function SectorDetailPage({ params }: { params: Promise<{ s
         <div className="mx-auto max-w-6xl">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
-              <span className="inline-flex items-center gap-2 font-mono text-[10px] font-semibold uppercase tracking-[0.22em] text-vx-primary">
-                <Layers className="h-3 w-3" /> Sector plans
-              </span>
               <h2 className="mt-2 text-2xl font-bold tracking-tight text-white sm:text-3xl">{sector.name} auto trading plans</h2>
             </div>
             <Link href="/plans" className="inline-flex items-center gap-1.5 text-xs font-semibold text-vx-primary hover:text-vx-accent">

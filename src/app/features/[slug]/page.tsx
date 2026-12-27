@@ -192,7 +192,6 @@ export default async function FeaturePage({ params }: { params: Promise<{ slug: 
         <section className="relative border-y border-white/[0.06] bg-ink-900/30 py-16 sm:py-20">
           <div className="container-x">
             <div className="max-w-2xl">
-              <p className="eyebrow">What you get</p>
               <h2 className="mt-3 text-3xl font-semibold tracking-[-0.035em] text-white sm:text-[38px] sm:leading-[1.1]">
                 Built for the way you actually trade.
               </h2>
@@ -220,7 +219,6 @@ export default async function FeaturePage({ params }: { params: Promise<{ slug: 
         <section id="demo" className="relative scroll-mt-24 py-16 sm:py-24">
           <div className="container-x">
             <div className="mx-auto mb-9 max-w-2xl text-center">
-              <p className="eyebrow">Interactive simulator</p>
               <h2 className="mt-3 text-3xl font-semibold tracking-[-0.035em] text-white sm:text-[40px] sm:leading-[1.1]">
                 Play with the mechanics. No account needed.
               </h2>
@@ -239,7 +237,6 @@ export default async function FeaturePage({ params }: { params: Promise<{ slug: 
           <div className="container-x">
             <div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr]">
               <div className="lg:sticky lg:top-28 lg:self-start">
-                <p className="eyebrow">Workflow</p>
                 <h2 className="mt-3 text-3xl font-semibold tracking-[-0.035em] text-white sm:text-[38px] sm:leading-[1.1]">
                   How {feature.name.toLowerCase()} works here.
                 </h2>
@@ -280,7 +277,6 @@ export default async function FeaturePage({ params }: { params: Promise<{ slug: 
           <div className="container-x">
             <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
               <div>
-                <p className="eyebrow">Markets in this feature</p>
                 <h2 className="mt-3 text-3xl font-semibold tracking-[-0.035em] text-white sm:text-[38px]">
                   Live {feature.name.toLowerCase()} markets.
                 </h2>
@@ -330,7 +326,6 @@ export default async function FeaturePage({ params }: { params: Promise<{ slug: 
         <section className="border-y border-white/[0.06] bg-ink-900/30 py-16 sm:py-20">
           <div className="container-x grid gap-10 lg:grid-cols-[0.85fr_1.15fr]">
             <div>
-              <p className="eyebrow">Specifications</p>
               <h2 className="mt-3 text-3xl font-semibold tracking-[-0.035em] text-white sm:text-[36px]">
                 The fine print, in plain view.
               </h2>
@@ -348,7 +343,6 @@ export default async function FeaturePage({ params }: { params: Promise<{ slug: 
             </div>
 
             <div>
-              <p className="eyebrow">Questions</p>
               <h2 className="mt-3 text-3xl font-semibold tracking-[-0.035em] text-white sm:text-[36px]">
                 {feature.name} FAQ
               </h2>

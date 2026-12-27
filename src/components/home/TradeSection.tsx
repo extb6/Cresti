@@ -7,7 +7,6 @@ export function TradeSection() {
       <div aria-hidden className="home-glow right-[-10%] top-1/3 h-80 w-80 bg-vx-accent/10" />
       <div className="relative mx-auto max-w-6xl">
         <SectionHeading
-          eyebrow="Trading terminal"
           title={
             <>
               Trade <span className={gradientText}>Futures &amp; Forex</span>

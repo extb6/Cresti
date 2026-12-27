@@ -15,7 +15,7 @@ export function WhySection({
     <section className="relative overflow-hidden px-4 py-20 sm:px-6 sm:py-28">
       <div aria-hidden className="home-glow left-[-6%] top-1/4 h-80 w-80 bg-vx-accent/[0.08]" />
       <div className="relative mx-auto max-w-6xl">
-        <SectionHeading eyebrow="Why Recoverly" title={title} subtitle={subtitle} />
+        <SectionHeading title={title} subtitle={subtitle} />
         <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {items.map((w, i) => {
             const Icon = WHY_ICONS[i % WHY_ICONS.length];

@@ -34,7 +34,6 @@ export default async function AdminBonusesPage({
   return (
     <div className="space-y-6">
       <div className="dash-header relative overflow-hidden rounded-3xl border border-white/10 p-5 sm:p-6">
-        <p className="eyebrow">Rewards engine</p>
         <h1 className="mt-1 text-2xl font-bold text-white sm:text-3xl">Bonus setup</h1>
         <p className="mt-1 max-w-3xl text-sm text-slate-400">
           Set up bonuses for every feature and Recoverly Bot. Rewards are credited to the user&apos;s bonus balance with a

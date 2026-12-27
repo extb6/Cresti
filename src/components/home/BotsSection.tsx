@@ -20,7 +20,7 @@ export function BotsSection({
     >
       <div aria-hidden className="home-glow left-1/2 top-0 h-72 w-[36rem] -translate-x-1/2 bg-vx-accent/[0.07]" />
       <div className="relative mx-auto max-w-6xl">
-        <SectionHeading eyebrow="Automation" title={<>{title}</>} subtitle={subtitle} />
+        <SectionHeading title={<>{title}</>} subtitle={subtitle} />
 
         <div className="mt-12 grid gap-5 md:grid-cols-3">
           {BOT_POINTS.map((p, i) => (

@@ -43,7 +43,6 @@ export default async function SiteInfoPage({ params }: { params: Promise<{ slug:
       <section className="relative overflow-hidden border-b border-white/[0.06] px-4 py-16 sm:px-6 sm:py-20">
         <div aria-hidden className="pointer-events-none absolute -top-40 left-1/2 h-[360px] w-[620px] -translate-x-1/2 rounded-full bg-vx-primary/20 blur-[120px]" />
         <div className="relative mx-auto max-w-3xl">
-          <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-vx-primary">{page.eyebrow}</p>
           <h1 className="mt-3 text-3xl font-bold tracking-tight sm:text-4xl md:text-5xl">
             {page.title.split(" ").map((word, i, arr) => {
               if (i < arr.length - 1) return `${word} `;

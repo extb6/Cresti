@@ -50,7 +50,6 @@ export default async function AdminUsersPage({
     <div className="space-y-6">
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
         <div className="dash-header relative overflow-hidden rounded-3xl border border-white/10 p-5 sm:p-6">
-          <p className="eyebrow">User management</p>
           <h1 className="mt-1 text-2xl font-bold text-white sm:text-3xl">Accounts</h1>
           <p className="mt-1 text-sm text-slate-400">
             Adjust balances, verify KYC, suspend accounts or send direct notifications. Every action notifies the user.

@@ -51,7 +51,7 @@ export function PlansSection({
     <section id="plans" className="relative overflow-hidden px-4 py-20 sm:px-6 sm:py-28">
       <div aria-hidden className="home-glow left-1/2 top-10 h-80 w-[40rem] -translate-x-1/2 bg-vx-primary/[0.08]" />
       <div className="relative mx-auto max-w-6xl">
-        <SectionHeading eyebrow={content.plansEyebrow} title={content.plansTitle} subtitle={content.plansSubtitle} />
+        <SectionHeading title={content.plansTitle} subtitle={content.plansSubtitle} />
 
         <div className="mt-12 grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
           {cards.map((card, i) => (

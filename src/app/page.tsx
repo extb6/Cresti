@@ -92,7 +92,6 @@ export default async function HomePage() {
       <section className="border-t border-white/[0.06] bg-gradient-to-b from-ink-900 to-ink-950 px-4 py-20 sm:px-6 sm:py-28">
         <div className="mx-auto max-w-6xl">
           <SectionHeading
-            eyebrow="Trader stories"
             title={
               <>
                 Trusted by Traders <span className={gradientText}>Worldwide</span>

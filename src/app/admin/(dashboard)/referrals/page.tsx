@@ -44,7 +44,6 @@ export default async function AdminReferralsPage({
   return (
     <div className="space-y-6">
       <div className="dash-header relative overflow-hidden rounded-3xl border border-white/10 p-5 sm:p-6">
-        <p className="eyebrow">Affiliate program</p>
         <h1 className="mt-1 text-2xl font-bold text-white sm:text-3xl">Referral levels &amp; rewards</h1>
         <p className="mt-1 max-w-3xl text-sm text-slate-400">
           Define loyalty levels, catchy bonus rewards, the missions that unlock each level and the first-deposit commission.

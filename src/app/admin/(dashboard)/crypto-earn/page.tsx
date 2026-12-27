@@ -16,7 +16,6 @@ export default async function AdminCryptoEarnPage() {
   return (
     <div className="space-y-6">
       <PageHeader
-        eyebrow="Daily income engine"
         title="Mining & staking"
         description="Toggle crypto earning modules and review the yield pools and cloud mining contracts available to users. Daily rewards are credited automatically by the accrual engine."
       />

@@ -24,7 +24,6 @@ export default async function AdminEmailsPage() {
   return (
     <div className="space-y-6">
       <div className="dash-header relative overflow-hidden rounded-3xl border border-white/10 p-5 sm:p-6">
-        <p className="eyebrow">Transactional messaging</p>
         <h1 className="mt-1 text-2xl font-bold text-white sm:text-3xl">Email flow &amp; templates</h1>
         <p className="mt-1 max-w-3xl text-sm text-slate-400">
           {Object.keys(EMAIL_EVENTS).length} premium event templates with the Recoverly logo perfectly sized and aligned.

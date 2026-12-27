@@ -2,12 +2,11 @@ import type { ReactNode } from "react";
 import type { LucideIcon } from "lucide-react";
 
 export function PageHeader({
-  eyebrow,
   title,
   description,
   actions,
 }: {
-  eyebrow: string;
+  eyebrow?: string;
   title: string;
   description?: string;
   actions?: ReactNode;
@@ -18,7 +17,6 @@ export function PageHeader({
       <div className="pointer-events-none absolute -bottom-24 right-1/3 h-40 w-40 rounded-full bg-neon-violet/10 blur-3xl" />
       <div className="relative flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
         <div className="min-w-0">
-          <p className="eyebrow">{eyebrow}</p>
           <h1 className="mt-1.5 text-2xl font-bold tracking-[-0.03em] text-white sm:text-3xl">{title}</h1>
           {description && <p className="mt-1.5 max-w-3xl text-sm leading-relaxed text-slate-400">{description}</p>}
         </div>

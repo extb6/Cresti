@@ -222,7 +222,6 @@ export default async function DashboardPage() {
               <Gift className="h-5 w-5" />
             </span>
             <div>
-              <p className="eyebrow">Rewards &amp; bonuses</p>
               <p className="mt-1 font-mono text-3xl font-bold text-white num">{money(bonusSummary.bonusBalance)}</p>
               <p className="mt-1 text-xs text-slate-400">
                 {money(bonusSummary.totalEarned)} total rewards earned · {bonusSummary.availableCount} reward{bonusSummary.availableCount === 1 ? "" : "s"} ready to transfer

@@ -47,9 +47,6 @@ export function FaqSection({
     <section id="faq" className="px-4 py-16 sm:px-6 sm:py-20">
       <div className="mx-auto max-w-4xl">
         <div className="text-center">
-          <span className="inline-flex items-center gap-2 rounded-full border border-vx-primary/25 bg-vx-primary/10 px-3 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-vx-primary">
-            <HelpCircle className="h-3 w-3" /> FAQ
-          </span>
           <h2 className="mt-4 text-2xl font-bold tracking-tight text-white sm:text-3xl md:text-4xl">{title}</h2>
           {subtitle && <p className="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-vx-mutedfg">{subtitle}</p>}
         </div>

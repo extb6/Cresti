@@ -19,7 +19,6 @@ export default async function AdminLanguagesPage() {
   return (
     <div className="space-y-6">
       <div className="dash-header relative overflow-hidden rounded-3xl border border-white/10 p-5 sm:p-6">
-        <p className="eyebrow">Localization</p>
         <h1 className="mt-1 flex items-center gap-2 text-2xl font-bold text-white sm:text-3xl">
           <Globe2 className="h-6 w-6 text-brand-bright" /> Languages
         </h1>

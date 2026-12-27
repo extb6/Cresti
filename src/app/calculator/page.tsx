@@ -12,7 +12,6 @@ export const dynamic = "force-dynamic";
 export default async function Page() {
   return (
     <ExchangePage
-      eyebrow="Earn Planner"
       title="See what your capital can earn daily"
       subtitle="Model daily percentage income across staking, cloud mining and managed allocations before you commit."
       description="Adjust your allocation, product and duration to preview estimated daily rewards, 30-day income and projected term-end value."

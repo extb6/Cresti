@@ -51,7 +51,6 @@ export default async function AdminDepositsPage() {
   return (
     <div className="space-y-6">
       <PageHeader
-        eyebrow="Payment operations"
         title="Deposits"
         description="Create crypto and bank deposit methods, set limits and fees, and review incoming deposit requests. Users only ever see the clean deposit method name."
         actions={

@@ -15,7 +15,6 @@ const FEATURES = [
 export default async function Page() {
   return (
     <ExchangePage
-      eyebrow="Learn to Trade"
       title="Recoverly Academy"
       subtitle="Practical guides for crypto futures, margin, staking, mining and risk management."
       description="Build confidence before committing capital. Learn how each desk works, how daily percentage income accrues, and how to manage risk across volatile markets."

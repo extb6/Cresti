@@ -15,7 +15,6 @@ const FEATURES = [
 export default async function Page() {
   return (
     <ExchangePage
-      eyebrow="Trust & Safety"
       title="Security & Verification"
       subtitle="KYC-gated trading, proof-backed deposits and user-controlled payout wallets."
       description="Recoverly protects accounts with signed HTTP-only sessions, hashed credentials, mandatory identity verification for trading and withdrawals, and explicit destination wallet controls."

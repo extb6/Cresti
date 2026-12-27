@@ -29,7 +29,6 @@ export default async function MiningPage() {
   return (
     <div className="space-y-6">
       <div className="dash-header relative overflow-hidden rounded-3xl border border-white/10 p-5 sm:p-6">
-        <p className="eyebrow">Recoverly Earn · Cloud Mining</p>
         <h1 className="mt-1 text-2xl font-bold text-white sm:text-3xl">Mine without hardware</h1>
         <p className="mt-1 max-w-2xl text-sm text-slate-400">
           Deploy hashrate to our managed mining clusters. Daily percentage payouts land in your wallet with zero setup or maintenance.

@@ -8,7 +8,6 @@ export function AiSection() {
       <div aria-hidden className="home-glow right-[-10%] top-1/4 h-96 w-96 bg-vx-primary/10" />
       <div className="relative mx-auto max-w-6xl">
         <SectionHeading
-          eyebrow="Intelligence layer"
           title={
             <>
               Meet <span className={gradientText}>Recoverly AI</span>

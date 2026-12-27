@@ -12,7 +12,6 @@ export const dynamic = "force-dynamic";
 export default async function Page() {
   return (
     <ExchangePage
-      eyebrow="Convert"
       title="Switch assets in seconds"
       subtitle="Preview exchange rates across major crypto assets before placing an order on the trading desk."
       description="Use the estimator below to plan conversions, or open the full trading terminal for live order execution, charts and position management."

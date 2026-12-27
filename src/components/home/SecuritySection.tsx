@@ -10,7 +10,6 @@ export function SecuritySection() {
       <div aria-hidden className="home-glow left-1/2 top-0 h-72 w-[36rem] -translate-x-1/2 bg-vx-primary/[0.07]" />
       <div className="relative mx-auto max-w-6xl">
         <SectionHeading
-          eyebrow="Security & transparency"
           title={
             <>
               Secure. Transparent.{" "}

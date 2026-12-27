@@ -60,7 +60,6 @@ export default async function TradePortfolioPage() {
         <div aria-hidden className="pointer-events-none absolute -right-16 -top-20 h-56 w-56 rounded-full bg-brand/20 blur-3xl" />
         <div className="relative flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <p className="eyebrow">Trade Portfolio</p>
             <h1 className="mt-1 text-2xl font-bold text-white sm:text-3xl">Forex, Margin &amp; Futures accounts</h1>
             <p className="mt-2 max-w-2xl text-sm leading-relaxed text-slate-400">
               Activate the trade accounts you want, open positions with a stake and duration, and watch profit accrue in

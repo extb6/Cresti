@@ -34,7 +34,6 @@ export default async function MarketsPage({
           <div className="container-x">
             <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
               <div className="max-w-2xl">
-                <p className="eyebrow">Market board</p>
                 <h1 className="mt-3 text-4xl font-semibold tracking-[-0.04em] text-white sm:text-[52px] sm:leading-[1.02]">
                   Every market, <span className="text-gradient">one screen.</span>
                 </h1>

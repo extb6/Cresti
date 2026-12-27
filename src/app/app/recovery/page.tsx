@@ -155,7 +155,6 @@ export default async function RecoveryPage() {
   return (
     <div className="space-y-6">
       <PageHeader
-        eyebrow="Asset protection"
         title="Fund Recovery"
         description="Report lost funds from an external scheme or an internal issue. Our recovery desk reviews every case and traces assets through cloud data mining."
       />

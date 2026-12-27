@@ -10,7 +10,6 @@ export default function NotFound() {
         <span className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl border border-white/10 bg-white/5 text-neon-cyan">
           <Radar className="h-7 w-7" />
         </span>
-        <p className="mt-6 font-mono text-sm uppercase tracking-[0.3em] text-neon-violet">Error 404</p>
         <h1 className="mt-3 text-4xl font-bold text-white sm:text-5xl">Signal lost</h1>
         <p className="mx-auto mt-3 max-w-md text-slate-400">
           The page you are looking for is not on the grid. Head back to the terminal and try again.

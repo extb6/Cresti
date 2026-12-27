@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, CheckCircle2, ShieldCheck, Sparkles, type LucideIcon } from "lucide-react";
+import { ArrowRight, CheckCircle2, type LucideIcon } from "lucide-react";
 import { Navbar } from "./Navbar";
 import { Footer } from "./Footer";
 import { getSessionUser } from "@/lib/auth";
@@ -18,7 +18,6 @@ export function exchangePageMetadata(title: string, description: string, path: s
 
 export async function ExchangePage({
   title,
-  eyebrow,
   subtitle,
   description,
   path,
@@ -29,7 +28,7 @@ export async function ExchangePage({
   ctaHref = "/register",
 }: {
   title: string;
-  eyebrow: string;
+  eyebrow?: string;
   subtitle: string;
   description: string;
   path: string;
@@ -56,9 +55,6 @@ export async function ExchangePage({
           <div className="hero-glow" />
           <div className="hero-grid" />
           <div className="container-x relative py-16 sm:py-24">
-            <span className="eyebrow inline-flex items-center gap-2 rounded-full border border-brand/25 bg-brand/10 px-3 py-1 text-brand-bright">
-              <Sparkles className="h-3 w-3" /> {eyebrow}
-            </span>
             <h1 className="section-title mt-5 max-w-4xl">{title}</h1>
             <p className="mt-4 max-w-2xl text-base leading-relaxed text-slate-400 sm:text-lg">{subtitle}</p>
             <div className="mt-7 flex flex-wrap items-center gap-3">
@@ -101,9 +97,6 @@ export async function ExchangePage({
         <section className="container-x pb-16">
           <div className="balance-hero flex flex-col items-start justify-between gap-5 p-7 sm:flex-row sm:items-center sm:p-10">
             <div>
-              <p className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-brand-bright">
-                <ShieldCheck className="h-4 w-4" /> KYC-protected exchange
-              </p>
               <h2 className="mt-2 text-2xl font-bold text-white sm:text-3xl">Your next move starts here</h2>
               <p className="mt-2 max-w-xl text-sm text-white/75">
                 Verify once to unlock futures, margin, forex, staking, cloud mining and instant withdrawals.

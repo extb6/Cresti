@@ -54,7 +54,6 @@ export default async function AmbassadorPage() {
               <Crown className="h-7 w-7" />
             </span>
             <div>
-              <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.24em] text-amber-300/90">Recoverly Ambassador</p>
               <h1 className="mt-1.5 text-2xl font-black tracking-tight text-white sm:text-3xl">
                 {isAmbassador ? "You are an official Ambassador" : "Represent the future of finance"}
               </h1>

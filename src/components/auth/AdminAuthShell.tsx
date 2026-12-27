@@ -46,9 +46,6 @@ export function AdminAuthShell({
                 <ShieldCheck className="h-5 w-5" />
               </span>
               <div className="min-w-0">
-                <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-slate-500">
-                  Administrator console
-                </p>
                 <h1 className="mt-0.5 text-xl font-bold tracking-tight text-white sm:text-2xl">{title}</h1>
               </div>
             </div>

@@ -22,7 +22,6 @@ export default async function AdminHomepagePage() {
   return (
     <div className="space-y-6">
       <div className="dash-header relative overflow-hidden rounded-3xl border border-white/10 p-5 sm:p-6">
-        <p className="eyebrow">Website content</p>
         <h1 className="mt-1 text-2xl font-bold text-white">Homepage editor</h1>
         <p className="mt-1 max-w-3xl text-sm text-slate-400">
           Edit the hero, intro, video, plan section headings, Recoverly Bots copy, why-choose cards and closing call to
@@ -34,10 +33,6 @@ export default async function AdminHomepagePage() {
         <section className="neon-card max-w-4xl p-5 sm:p-6">
           <h2 className="text-xs font-semibold uppercase tracking-[0.16em] text-brand-bright">Hero</h2>
           <div className="mt-4 grid gap-4 sm:grid-cols-2">
-            <label className="block">
-              <span className="label">Kicker (small text above heading)</span>
-              <input name="heroKicker" defaultValue={c.heroKicker} className="input" />
-            </label>
             <label className="block">
               <span className="label">Heading first line</span>
               <input name="heroHeading" required defaultValue={c.heroHeading} className="input" />
@@ -108,10 +103,6 @@ export default async function AdminHomepagePage() {
         <section className="neon-card max-w-4xl p-5 sm:p-6">
           <h2 className="text-xs font-semibold uppercase tracking-[0.16em] text-brand-bright">Auto trading plans section</h2>
           <div className="mt-4 grid gap-4 sm:grid-cols-2">
-            <label className="block">
-              <span className="label">Eyebrow</span>
-              <input name="plansEyebrow" defaultValue={c.plansEyebrow} className="input" />
-            </label>
             <label className="block">
               <span className="label">Section title</span>
               <input name="plansTitle" defaultValue={c.plansTitle} className="input" />

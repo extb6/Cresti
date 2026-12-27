@@ -24,7 +24,6 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
         <div className="relative hidden flex-col justify-between border-r border-white/5 bg-gradient-to-br from-neon-violet/20 via-transparent to-neon-cyan/10 p-8 lg:flex">
           <Logo />
           <div>
-            <p className="eyebrow">Welcome back</p>
             <h2 className="mt-3 text-3xl font-bold leading-tight text-white">
               Your trading desk is <span className="neon-text">live</span>.
             </h2>

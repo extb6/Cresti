@@ -239,9 +239,6 @@ export default async function AboutPage() {
               <span>/</span>
               <span className="text-slate-300">About us</span>
             </nav>
-            <p className="mt-6 font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-vx-primary">
-              About Recoverly
-            </p>
             <h1 className="mt-3 text-4xl font-black leading-[1.05] tracking-tight sm:text-5xl lg:text-[56px]">
               We build the infrastructure behind{" "}
               <span className="bg-gradient-to-r from-vx-primary to-vx-accent bg-clip-text text-transparent">
@@ -315,7 +312,6 @@ export default async function AboutPage() {
       <section className="px-4 py-16 sm:px-6 sm:py-20">
         <div className="mx-auto grid max-w-6xl gap-12 lg:grid-cols-[1fr_0.95fr]">
           <div>
-            <p className="eyebrow">Who we are</p>
             <h2 className="mt-3 text-3xl font-bold tracking-tight sm:text-4xl">Our mission</h2>
             <div className="mt-5 space-y-4 text-sm leading-relaxed text-vx-mutedfg sm:text-[15px]">
               <p>
@@ -345,7 +341,6 @@ export default async function AboutPage() {
 
           <div className="space-y-6">
             <div className="rounded-3xl border border-vx-primary/20 bg-gradient-to-br from-vx-primary/[0.12] via-ink-850 to-vx-accent/[0.08] p-6 sm:p-7">
-              <p className="eyebrow">What we offer</p>
               <h2 className="mt-2 text-xl font-bold text-white sm:text-2xl">One account. Every market.</h2>
               <ul className="mt-5 space-y-3">
                 {[
@@ -391,7 +386,6 @@ export default async function AboutPage() {
       <section className="border-y border-white/[0.06] bg-white/[0.015] px-4 py-16 sm:px-6 sm:py-20">
         <div className="mx-auto grid max-w-6xl items-center gap-10 lg:grid-cols-[1.05fr_0.95fr]">
           <div className="order-2 lg:order-1">
-            <p className="eyebrow">Visit us</p>
             <h2 className="mt-3 text-3xl font-bold tracking-tight sm:text-4xl">Our head office</h2>
             <p className="mt-4 max-w-xl text-sm leading-relaxed text-vx-mutedfg">
               Our headquarters sits in the heart of London&apos;s Canary Wharf financial district. From here our trading,
@@ -471,7 +465,6 @@ export default async function AboutPage() {
             </div>
           </div>
           <div>
-            <p className="eyebrow">Infrastructure</p>
             <h2 className="mt-3 text-3xl font-bold tracking-tight sm:text-4xl">Our data centres</h2>
             <p className="mt-4 max-w-xl text-sm leading-relaxed text-vx-mutedfg">
               Trading and payments demand infrastructure that never sleeps. Our platform runs in carrier-neutral data
@@ -508,7 +501,6 @@ export default async function AboutPage() {
       <section className="border-y border-white/[0.06] bg-white/[0.015] px-4 py-16 sm:px-6 sm:py-20">
         <div className="mx-auto max-w-6xl">
           <div className="max-w-2xl">
-            <p className="eyebrow">Our people</p>
             <h2 className="mt-3 text-3xl font-bold tracking-tight sm:text-4xl">The teams behind Recoverly</h2>
             <p className="mt-4 text-sm leading-relaxed text-vx-mutedfg">
               More than 150 specialists across six disciplines design, build, monitor and support the platform every day.
@@ -549,7 +541,6 @@ export default async function AboutPage() {
         <div className="mx-auto max-w-6xl">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <p className="eyebrow">Inside Recoverly</p>
               <h2 className="mt-3 text-3xl font-bold tracking-tight sm:text-4xl">Gallery</h2>
               <p className="mt-3 max-w-xl text-sm leading-relaxed text-vx-mutedfg">
                 A look inside our offices, dealing floor and operations centre.
@@ -587,7 +578,6 @@ export default async function AboutPage() {
       <section className="border-y border-white/[0.06] bg-white/[0.015] px-4 py-16 sm:px-6 sm:py-20">
         <div className="mx-auto max-w-5xl">
           <div className="max-w-2xl">
-            <p className="eyebrow">Where we are going</p>
             <h2 className="mt-3 text-3xl font-bold tracking-tight sm:text-4xl">Our roadmap</h2>
             <p className="mt-4 text-sm leading-relaxed text-vx-mutedfg">
               We ship continuously. Here is how the platform has evolved and what we are building next.
@@ -643,7 +633,6 @@ export default async function AboutPage() {
           <div className="relative overflow-hidden rounded-3xl border border-vx-primary/25 bg-gradient-to-br from-vx-primary/20 via-ink-850 to-vx-accent/15 px-6 py-12 text-center sm:px-12">
             <div aria-hidden className="pointer-events-none absolute -right-20 -top-24 h-64 w-64 rounded-full bg-vx-primary/25 blur-[100px]" />
             <div className="relative">
-              <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.22em] text-vx-accent">Join us</p>
               <h2 className="mx-auto mt-3 max-w-2xl text-3xl font-black tracking-tight sm:text-4xl">
                 Ready to experience the future of trading?
               </h2>

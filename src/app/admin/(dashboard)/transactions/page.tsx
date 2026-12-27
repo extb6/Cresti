@@ -58,7 +58,6 @@ export default async function AdminTransactionsPage({
   return (
     <div className="space-y-6">
       <PageHeader
-        eyebrow="Ledger"
         title="Transactions"
         description="Every wallet movement recorded across the platform — deposits, withdrawals, plan payouts, trades and transfers."
       />

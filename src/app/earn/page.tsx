@@ -15,7 +15,6 @@ const FEATURES = [
 export default async function Page() {
   return (
     <ExchangePage
-      eyebrow="Recoverly Earn"
       title="Recoverly Earn — Daily Percentage Income"
       subtitle="Build a daily income stream with staking pools, cloud mining rigs and automated allocation plans."
       description="Recoverly Earn unifies every passive-income product in one account. Allocate to staking pools, deploy cloud hashrate, or activate managed bots and track every daily credit in real time."

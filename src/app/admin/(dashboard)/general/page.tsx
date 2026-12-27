@@ -23,7 +23,6 @@ export default async function AdminGeneralPage() {
   return (
     <div className="space-y-6">
       <div className="dash-header relative overflow-hidden rounded-3xl border border-white/10 p-5 sm:p-6">
-        <p className="eyebrow">Company &amp; platform</p>
         <h1 className="mt-1 text-2xl font-bold text-white">General settings</h1>
         <p className="mt-1 max-w-3xl text-sm text-slate-400">
           Company identity, contact details, social links, maintenance mode, cookie banner and preloader — applied across

@@ -14,7 +14,6 @@ const FEATURES = [
 export default async function Page() {
   return (
     <ExchangePage
-      eyebrow="Pricing"
       title="Transparent Fee Schedule"
       subtitle="Clear trading, deposit, withdrawal and conversion fees — no hidden charges."
       description="All fees are shown on the order ticket or payout form before you confirm. Admins can adjust platform settings instantly, and every transaction is recorded in your ledger."

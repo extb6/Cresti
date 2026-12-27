@@ -119,7 +119,6 @@ export default async function FeaturesPage() {
         <section className="border-t border-white/[0.06] bg-ink-900/30 py-16 sm:py-20">
           <div className="container-x">
             <div className="mx-auto max-w-2xl text-center">
-              <p className="eyebrow">Side by side</p>
               <h2 className="mt-3 text-3xl font-semibold tracking-[-0.035em] text-white sm:text-[40px]">
                 Compare the mechanics.
               </h2>

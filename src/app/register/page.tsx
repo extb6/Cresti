@@ -35,7 +35,6 @@ export default async function RegisterPage({ searchParams }: { searchParams: Pro
         <div className="relative hidden flex-col justify-between border-l border-white/5 bg-gradient-to-br from-neon-cyan/15 via-transparent to-neon-violet/20 p-8 lg:flex">
           <Logo />
           <div>
-            <p className="eyebrow">Why Recoverly</p>
             <h2 className="mt-3 text-3xl font-bold leading-tight text-white">
               Trade smarter from <span className="neon-text">day one</span>.
             </h2>

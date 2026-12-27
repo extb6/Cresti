@@ -100,13 +100,6 @@ export function HeroSlides({
       </div>
 
       <div className="relative z-10 mx-auto w-full max-w-5xl">
-        <span className="mb-6 inline-flex items-center gap-2.5 rounded-full border border-white/15 bg-white/[0.06] px-3.5 py-1.5 text-[10px] font-semibold uppercase tracking-[0.2em] text-slate-200 backdrop-blur-md sm:text-[11px]">
-          <span className="relative flex h-1.5 w-1.5">
-            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-vx-primary opacity-75" />
-            <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-vx-primary" />
-          </span>
-          {c.heroKicker}
-        </span>
         <h1 className="text-[2.7rem] font-black leading-[0.98] tracking-[-0.03em] text-white sm:text-6xl md:text-7xl lg:text-[5.5rem]">
           {c.heroHeading}
           <br />

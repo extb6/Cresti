@@ -30,7 +30,6 @@ export async function DeskTerminal({
   return (
     <div className="space-y-5">
       <div className="dash-header relative overflow-hidden rounded-3xl border border-white/10 p-5 sm:p-6">
-        <p className="eyebrow" style={{ color: accent }}>Recoverly Pro Terminal</p>
         <h1 className="mt-1 text-2xl font-bold text-white sm:text-3xl">{title}</h1>
         <p className="mt-1 max-w-2xl text-sm text-slate-400">{tagline}</p>
         <div className="mt-4 flex flex-wrap gap-2">

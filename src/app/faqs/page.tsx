@@ -51,9 +51,6 @@ export default async function FaqsPage() {
 
       <section className="border-b border-white/[0.06] px-4 py-14 sm:px-6 sm:py-16">
         <div className="mx-auto max-w-4xl text-center">
-          <span className="inline-flex items-center gap-2 rounded-full border border-vx-primary/25 bg-vx-primary/10 px-3 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-vx-primary">
-            Help centre
-          </span>
           <h1 className="mt-4 text-3xl font-black tracking-tight text-white sm:text-5xl">
             Frequently asked <span className="bg-gradient-to-r from-vx-primary to-vx-accent bg-clip-text text-transparent">questions</span>
           </h1>

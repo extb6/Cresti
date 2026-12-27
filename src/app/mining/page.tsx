@@ -14,7 +14,6 @@ const FEATURES = [
 export default async function Page() {
   return (
     <ExchangePage
-      eyebrow="Cloud Mining"
       title="Cloud Mining Contracts"
       subtitle="Mine Bitcoin, Litecoin and Dogecoin without buying or maintaining hardware."
       description="Recoverly Cloud Mining allocates professional hashrate to your account. Each contract publishes its hashrate, daily percentage payout and term up front, with rewards credited automatically every day."

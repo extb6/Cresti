@@ -31,9 +31,6 @@ export default async function BlogIndexPage() {
 
       <section className="border-b border-white/[0.06] px-4 py-14 sm:px-6 sm:py-16">
         <div className="mx-auto max-w-6xl">
-          <span className="inline-flex items-center gap-2 rounded-full border border-vx-primary/25 bg-vx-primary/10 px-3 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-vx-primary">
-            <Newspaper className="h-3 w-3" /> Insights &amp; updates
-          </span>
           <h1 className="mt-4 text-3xl font-black tracking-tight text-white sm:text-5xl">The Recoverly Blog</h1>
           <p className="mt-4 max-w-2xl text-sm leading-relaxed text-vx-mutedfg sm:text-base">
             Market analysis, trading education and platform announcements from our desk — also posted to our Telegram channel.

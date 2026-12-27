@@ -57,9 +57,6 @@ export default async function ExplorePlansPage({
           <div className="absolute -top-24 left-1/2 h-72 w-[680px] -translate-x-1/2 rounded-full bg-vx-primary/20 blur-[110px]" />
         </div>
         <div className="relative mx-auto max-w-4xl text-center">
-          <span className="inline-flex items-center gap-2 rounded-full border border-vx-primary/25 bg-vx-primary/10 px-3 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-vx-primary">
-            <Layers className="h-3 w-3" /> Auto trading plans
-          </span>
           <h1 className="mt-5 text-3xl font-black tracking-tight text-white sm:text-5xl">
             Explore and choose from{" "}
             <span className="bg-gradient-to-r from-vx-primary to-vx-accent bg-clip-text text-transparent">Our auto trading plans</span>

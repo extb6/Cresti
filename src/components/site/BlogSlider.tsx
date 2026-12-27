@@ -47,7 +47,6 @@ export function BlogSlider({ posts }: { posts: BlogPost[] }) {
     <section className="border-t border-white/[0.06] bg-ink-950 py-10" aria-label="Latest from the blog">
       <div className="mx-auto mb-5 flex w-full max-w-[1280px] items-center justify-between px-5 sm:px-8">
         <div>
-          <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.22em] text-vx-primary">Insights &amp; updates</p>
           <h2 className="mt-1 text-lg font-bold text-white sm:text-xl">From the Recoverly blog</h2>
         </div>
         <Link

@@ -14,7 +14,6 @@ const FEATURES = [
 export default async function Page() {
   return (
     <ExchangePage
-      eyebrow="Staking"
       title="Crypto Staking Pools"
       subtitle="Stake USDT, BTC, ETH and SOL in transparent pools with daily rewards credited to your balance."
       description="Choose flexible or fixed-term staking pools, see the exact daily percentage rate before you confirm, and collect rewards every 24 hours. Principal is returned when a locked term completes, or on demand for flexible vaults."

@@ -44,7 +44,6 @@ export default async function AdminWithdrawalsPage() {
   return (
     <div className="space-y-6">
       <PageHeader
-        eyebrow="Payout operations"
         title="Withdrawals"
         description="Configure crypto, bank withdrawal and bank transfer payout options, then review pending requests. Users only see the clean withdrawal method name."
         actions={

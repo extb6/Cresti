@@ -11,7 +11,6 @@ export function FuturesSection({ primaryHref }: { primaryHref: string }) {
       <div aria-hidden className="home-glow left-[-8%] bottom-0 h-80 w-80 bg-vx-primary/10" />
       <div className="relative mx-auto max-w-6xl">
         <SectionHeading
-          eyebrow="Passive income engine"
           title={
             <>
               How Recoverly AI Combines <span className={gradientText}>Futures</span> for Passive Income

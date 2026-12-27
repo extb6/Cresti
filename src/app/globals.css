@@ -345,10 +345,6 @@ body {
     background: rgba(255, 255, 255, 0.035);
   }
 
-  .eyebrow {
-    @apply font-mono text-[11px] font-semibold uppercase tracking-[0.24em] text-brand-bright;
-  }
-
   .section-title {
     @apply text-3xl font-semibold leading-tight tracking-[-0.035em] text-white sm:text-4xl md:text-5xl;
   }

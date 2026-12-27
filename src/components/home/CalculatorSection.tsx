@@ -10,7 +10,6 @@ export function CalculatorSection() {
       <div aria-hidden className="home-grid-bg pointer-events-none absolute inset-0" />
       <div className="relative mx-auto max-w-6xl">
         <SectionHeading
-          eyebrow="Planning tool"
           title={
             <>
               Calculate Your <span className={gradientText}>Returns</span>
