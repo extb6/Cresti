@@ -72,8 +72,8 @@ export function PortfolioTerminal({
 
   return (
     <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,360px)]">
-      {/* Market list + ticket */}
-      <div className="space-y-5">
+      {/* Market list + ticket (below the order ticket on mobile) */}
+      <div className="order-2 space-y-5 lg:order-1">
         <section className="neon-card">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
@@ -147,7 +147,7 @@ export function PortfolioTerminal({
       </div>
 
       {/* Order ticket */}
-      <div className="lg:sticky lg:top-20 lg:self-start">
+      <div className="order-1 lg:sticky lg:top-20 lg:order-2 lg:self-start">
         <section className="neon-card border-white/15">
           <h2 className="text-sm font-semibold text-white">Order ticket</h2>
           <p className="mt-1 text-[11px] leading-relaxed text-slate-500">

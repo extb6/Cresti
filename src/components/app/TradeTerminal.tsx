@@ -343,8 +343,8 @@ export function TradeTerminal({
 
       {/* Markets & order ticket */}
       <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_360px]">
-        {/* Market list */}
-        <div className="neon-card flex max-h-[560px] flex-col overflow-hidden p-0">
+        {/* Market list (below the order ticket on mobile) */}
+        <div className="neon-card order-2 flex max-h-[560px] flex-col overflow-hidden p-0 lg:order-1">
           <div className="border-b border-white/[0.06] p-3">
             <div className="relative">
               <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-500" />
@@ -419,7 +419,7 @@ export function TradeTerminal({
           </div>
         </div>
         {/* Order ticket */}
-        <div className="neon-card p-4">
+        <div className="neon-card order-1 p-4 lg:order-2">
           <div className="flex items-center justify-between">
             <h3 className="text-sm font-semibold text-white">Order ticket</h3>
             <span className="font-mono text-[10px] uppercase tracking-wider text-slate-500">
