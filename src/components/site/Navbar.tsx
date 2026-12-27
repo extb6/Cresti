@@ -200,20 +200,34 @@ export function Navbar({
           <nav className="flex flex-col gap-1" aria-label="Mobile">
             {items.map((item) =>
               item.children?.length ? (
-                <div key={item.id} className="mt-3 first:mt-0">
-                  <p className="px-3 pb-1 font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-slate-500">
-                    {item.label}
-                  </p>
-                  <div className="grid grid-cols-2 gap-1">
-                    {item.children.map((child) => (
-                      <Link
-                        key={child.id}
-                        href={child.href}
-                        className="rounded-lg px-3 py-2 text-xs text-slate-300 transition hover:bg-white/5 hover:text-white"
-                      >
-                        {child.label}
-                      </Link>
-                    ))}
+                <div key={item.id} className="border-b border-white/[0.04] pb-1 last:border-0">
+                  <button
+                    type="button"
+                    aria-expanded={openMenuId === `m-${item.id}`}
+                    onClick={() => setOpenMenuId((cur) => (cur === `m-${item.id}` ? null : `m-${item.id}`))}
+                    className="flex w-full items-center justify-between gap-2 rounded-lg px-3 py-2.5 text-sm font-medium text-slate-200 transition hover:bg-white/5"
+                  >
+                    <span>{item.label}</span>
+                    <ChevronDown className={`h-4 w-4 shrink-0 text-slate-500 transition-transform duration-200 ${openMenuId === `m-${item.id}` ? "rotate-180" : ""}`} />
+                  </button>
+                  <div
+                    className={`grid transition-all duration-300 ease-out ${
+                      openMenuId === `m-${item.id}` ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
+                    }`}
+                  >
+                    <div className="overflow-hidden">
+                      <div className="ml-3 grid grid-cols-2 gap-1 border-l border-white/10 pb-2 pl-3">
+                        {item.children.map((child) => (
+                          <Link
+                            key={child.id}
+                            href={child.href}
+                            className="rounded-lg px-3 py-2 text-xs text-slate-300 transition hover:bg-white/5 hover:text-white"
+                          >
+                            {child.label}
+                          </Link>
+                        ))}
+                      </div>
+                    </div>
                   </div>
                 </div>
               ) : (

@@ -14,7 +14,7 @@ export function WalletManager({ wallets }: { wallets: SavedWallet[] }) {
     <div className="grid gap-6 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.2fr)]">
       <form action={formAction} className="neon-card space-y-4 p-5">
         <h2 className="flex items-center gap-2 text-sm font-semibold text-white">
-          <Plus className="h-4 w-4 text-brand-bright" /> Add withdrawal wallet
+          <Plus className="h-4 w-4 text-brand-bright" /> Set withdrawal wallet
         </h2>
         <label className="block">
           <span className="label">Wallet label</span>
@@ -57,17 +57,17 @@ export function WalletManager({ wallets }: { wallets: SavedWallet[] }) {
           </p>
         )}
         <SubmitButton className="btn-primary w-full" pendingText="Saving wallet...">
-          <Wallet className="h-4 w-4" /> Save wallet
+          <Wallet className="h-4 w-4" /> Set withdrawal wallet
         </SubmitButton>
         <p className="text-[11px] text-slate-500">Supported pairs: {NETWORKS.slice(0, 4).join(" · ")} and more.</p>
       </form>
 
       <div className="space-y-3">
-        <h2 className="text-sm font-semibold text-white">Saved wallets ({wallets.length})</h2>
+        <h2 className="text-sm font-semibold text-white">Withdrawal wallets ({wallets.length})</h2>
         {wallets.length === 0 ? (
           <div className="neon-card py-12 text-center">
             <Wallet className="mx-auto h-8 w-8 text-slate-600" />
-            <p className="mt-3 text-sm text-slate-400">No saved wallets yet. Add one to withdraw in a single click.</p>
+            <p className="mt-3 text-sm text-slate-400">No withdrawal wallet set yet. Set one to withdraw in a single click.</p>
           </div>
         ) : (
           wallets.map((w) => (

@@ -38,12 +38,6 @@ export default async function BonusesPage() {
 
   return (
     <div className="space-y-6">
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        <StatTile label="Bonus balance" value={money(summary.bonusBalance)} icon={Gift} accent="text-neon-violet" ring="border-neon-violet/25 bg-neon-violet/10" sub="Available to transfer" />
-        <StatTile label="Total rewards earned" value={money(summary.totalEarned)} icon={Sparkles} accent="text-neon-lime" ring="border-neon-lime/25 bg-neon-lime/10" sub="All-time bonuses" />
-        <StatTile label="Transferred to balance" value={money(summary.totalTransferred)} icon={Wallet} accent="text-neon-cyan" ring="border-neon-cyan/25 bg-neon-cyan/10" sub="Moved to wallet" />
-        <StatTile label="Ready to transfer" value={String(summary.availableCount)} icon={ArrowRight} accent="text-neon-amber" ring="border-neon-amber/25 bg-neon-amber/10" sub="Rewards unlocked" />
-      </div>
 
       {summary.bonusBalance > 0 && (
         <div className="neon-card flex flex-col items-start justify-between gap-4 border-neon-violet/25 bg-gradient-to-r from-neon-violet/10 via-ink-900 to-ink-900 p-5 sm:flex-row sm:items-center">
@@ -127,6 +121,13 @@ export default async function BonusesPage() {
           Bonus rewards are credited to your bonus balance and can be moved to your available balance at any time.
         </p>
       )}
+
+        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+          <StatTile label="Bonus balance" value={money(summary.bonusBalance)} icon={Gift} accent="text-neon-violet" ring="border-neon-violet/25 bg-neon-violet/10" sub="Available to transfer" />
+          <StatTile label="Total rewards earned" value={money(summary.totalEarned)} icon={Sparkles} accent="text-neon-lime" ring="border-neon-lime/25 bg-neon-lime/10" sub="All-time bonuses" />
+          <StatTile label="Transferred to balance" value={money(summary.totalTransferred)} icon={Wallet} accent="text-neon-cyan" ring="border-neon-cyan/25 bg-neon-cyan/10" sub="Moved to wallet" />
+          <StatTile label="Ready to transfer" value={String(summary.availableCount)} icon={ArrowRight} accent="text-neon-amber" ring="border-neon-amber/25 bg-neon-amber/10" sub="Rewards unlocked" />
+        </div>
     </div>
   );
 }

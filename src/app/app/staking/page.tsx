@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Coins, ShieldCheck, Sparkles, TrendingUp } from "lucide-react";
+import { Calculator, Coins, ShieldCheck, Sparkles, TrendingUp } from "lucide-react";
 import { requireUser } from "@/lib/auth";
 import { getSettings } from "@/lib/settings";
 import { getStakingPlans, getUserStaking } from "@/lib/crypto-earn";
@@ -8,6 +8,7 @@ import { money } from "@/lib/format";
 import { activateStakingAction, closeStakingAction } from "@/app/actions/crypto-earn";
 import { EarnPlanCard } from "@/components/app/EarnPlanCard";
 import { EmptyState, Panel, StatTile } from "@/components/ui/DashboardUI";
+import { IncomeCalculator } from "@/components/site/IncomeCalculator";
 
 export const metadata = { title: "Crypto Staking" };
 export const dynamic = "force-dynamic";
@@ -28,12 +29,6 @@ export default async function StakingPage() {
 
   return (
     <div className="space-y-6">
-      <div className="dash-header relative overflow-hidden rounded-3xl border border-white/10 p-5 sm:p-6">
-        <h1 className="mt-1 text-2xl font-bold text-white sm:text-3xl">Stake crypto, earn daily</h1>
-        <p className="mt-1 max-w-2xl text-sm text-slate-400">
-          Put your assets to work in audited yield pools. Rewards accrue every 24 hours and credit directly to your available balance.
-        </p>
-      </div>
 
       {kycMsg && (
         <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-neon-amber/30 bg-neon-amber/[0.07] px-4 py-3 text-xs text-neon-amber">
@@ -42,11 +37,6 @@ export default async function StakingPage() {
         </div>
       )}
 
-      <div className="grid gap-4 sm:grid-cols-3">
-        <StatTile label="Currently staked" value={money(staked)} icon={Coins} accent="text-brand-bright" />
-        <StatTile label="Daily rewards" value={money(daily)} icon={TrendingUp} accent="text-neon-lime" />
-        <StatTile label="Total earned" value={money(earned)} icon={Sparkles} accent="text-neon-cyan" />
-      </div>
 
       <Panel title="Available staking pools" subtitle="Choose an asset and allocation. Daily percentage income is credited automatically.">
         {disabled ? (
@@ -104,6 +94,30 @@ export default async function StakingPage() {
           </div>
         )}
       </Panel>
+
+      <section className="neon-card">
+        <div className="mb-5 flex items-start gap-3">
+          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-brand/25 bg-brand/10 text-brand-bright">
+            <Calculator className="h-4 w-4" />
+          </span>
+          <div>
+            <h2 className="text-sm font-semibold text-white">Staking income calculator</h2>
+            <p className="mt-0.5 text-xs text-slate-500">
+              Project your daily and total staking rewards across every staking pool.
+            </p>
+          </div>
+        </div>
+        <IncomeCalculator
+          embedded
+          products={plans.map((p) => ({ id: String(p.id), label: `${p.name} (${p.coin})`, dailyPct: p.daily_rate }))}
+        />
+      </section>
+
+        <div className="grid gap-4 sm:grid-cols-3">
+          <StatTile label="Currently staked" value={money(staked)} icon={Coins} accent="text-brand-bright" />
+          <StatTile label="Daily rewards" value={money(daily)} icon={TrendingUp} accent="text-neon-lime" />
+          <StatTile label="Total earned" value={money(earned)} icon={Sparkles} accent="text-neon-cyan" />
+        </div>
     </div>
   );
 }

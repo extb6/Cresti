@@ -283,3 +283,29 @@ export async function testTelegramAction(_prev: ActionState, formData: FormData)
     return { error: err instanceof Error ? err.message : "Could not reach Telegram." };
   }
 }
+
+export async function saveJointSettingsAction(_prev: ActionState, formData: FormData): Promise<ActionState> {
+  await requireAdmin();
+  await setSetting("joint_enabled", formData.get("joint_enabled") === "on" ? "true" : "false");
+  revalidatePath("/admin/joint");
+  revalidatePath("/app/joint");
+  return { success: "Joint account settings saved." };
+}
+
+export async function saveRewardAmountsAction(_prev: ActionState, formData: FormData): Promise<ActionState> {
+  await requireAdmin();
+  const kyc = Number(formData.get("bonus_kyc") || 0);
+  const joint = Number(formData.get("bonus_joint") || 0);
+  const ambassador = Number(formData.get("bonus_ambassador") || 0);
+  const cashback = Number(formData.get("bonus_deposit_cashback") || 0);
+  if (![kyc, joint, ambassador, cashback].every((n) => Number.isFinite(n) && n >= 0)) {
+    return { error: "Enter valid non-negative amounts." };
+  }
+  await setSetting("bonus_kyc", String(kyc));
+  await setSetting("bonus_joint", String(joint));
+  await setSetting("bonus_ambassador", String(ambassador));
+  await setSetting("bonus_deposit_cashback", String(cashback));
+  revalidatePath("/admin/bonuses");
+  revalidatePath("/admin/kyc/settings");
+  return { success: "Reward amounts saved." };
+}

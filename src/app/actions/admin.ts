@@ -11,6 +11,7 @@ import { money } from "@/lib/format";
 import { paymentMethodLabel } from "@/lib/payment-methods";
 import { finalizeDeposit } from "@/lib/deposit-settle";
 import { FEATURE_BY_SLUG } from "@/lib/features";
+import { runWeeklyFeatureCampaign } from "@/lib/campaign";
 import { TASK_TYPE_VALUES } from "@/lib/loyalty-types";
 
 export type ActionState = { error?: string; success?: string };
@@ -297,6 +298,7 @@ export async function savePlanAction(_prev: ActionState, formData: FormData): Pr
   const dailyMax = Number(formData.get("daily_max") || 0);
   const unlockLevel = Math.max(0, Math.floor(Number(formData.get("unlock_level") ?? formData.get("required_referral_level") ?? 0)));
   const payoutFrequency = String(formData.get("payout_frequency") || "daily");
+  const kycRequired = formData.get("kyc_required") === "on" || formData.get("kyc_required") === "true";
   const icon = validIcon(String(formData.get("icon") || ""));
   const status = formData.get("status") === "on" || formData.get("status") === "true";
 
@@ -319,15 +321,16 @@ export async function savePlanAction(_prev: ActionState, formData: FormData): Pr
     await sql(
       `UPDATE plans SET feature_slug=$1, name=$2, tagline=$3, description=$4, amount_type=$5,
               min_amount=$6, max_amount=$7, fixed_amount=$8, duration=$9, daily_min=$10, daily_max=$11,
-              unlock_level=$12, payout_frequency=$13, required_referral_level=0, icon=$14, status=$15, updated_at=NOW() WHERE id=$16`,
-      [featureSlug, name, tagline, description, amountType, minAmount, maxAmount, fixedAmount, duration, dailyMin, dailyMax, unlockLevel, payoutFrequency, icon, status, id],
+              unlock_level=$12, payout_frequency=$13, required_referral_level=0, icon=$14, status=$15,
+              kyc_required=$16, updated_at=NOW() WHERE id=$17`,
+      [featureSlug, name, tagline, description, amountType, minAmount, maxAmount, fixedAmount, duration, dailyMin, dailyMax, unlockLevel, payoutFrequency, icon, status, kycRequired, id],
     );
   } else {
     await sql(
       `INSERT INTO plans (feature_slug, name, tagline, description, amount_type, min_amount, max_amount,
-                          fixed_amount, duration, daily_min, daily_max, required_referral_level, unlock_level, payout_frequency, icon, status)
-       VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,0,$12,$13,$14,$15)`,
-      [featureSlug, name, tagline, description, amountType, minAmount, maxAmount, fixedAmount, duration, dailyMin, dailyMax, unlockLevel, payoutFrequency, icon, status],
+                          fixed_amount, duration, daily_min, daily_max, required_referral_level, unlock_level, payout_frequency, icon, status, kyc_required)
+       VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,0,$12,$13,$14,$15,$16)`,
+      [featureSlug, name, tagline, description, amountType, minAmount, maxAmount, fixedAmount, duration, dailyMin, dailyMax, unlockLevel, payoutFrequency, icon, status, kycRequired],
     );
   }
   revalidatePath("/admin/plans");
@@ -619,8 +622,23 @@ export async function sendTestEmailAction(_prev: ActionState, formData: FormData
   };
 }
 
-function statusLabelForEmail(status: string): string {
-  switch (status) {
+export async function runWeeklyCampaignAction(_prev: ActionState, _formData: FormData): Promise<ActionState> {
+  await requireAdmin();
+  try {
+    const result = await runWeeklyFeatureCampaign(true);
+    revalidatePath("/admin/emails");
+    if (result.sent === 0 && result.failed === 0) {
+      return { error: `No eligible members to email for ${result.feature}.` };
+    }
+    return {
+      success: `Weekly spotlight "${result.feature}" processed for ${result.week}: ${result.sent} sent${result.failed ? `, ${result.failed} failed` : ""}.`,
+    };
+  } catch (err) {
+    return { error: err instanceof Error ? err.message : "Could not run the weekly campaign." };
+  }
+}
+
+function statusLabelForEmail(status: string): string {  switch (status) {
     case "sent": return "Delivered";
     case "queued": return "Queued (outbox)";
     case "skipped": return "Disabled";

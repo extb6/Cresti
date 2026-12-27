@@ -26,15 +26,6 @@ export default async function AdminSectorsPage() {
 
   return (
     <div className="space-y-6">
-      <div className="dash-header relative overflow-hidden rounded-3xl border border-white/10 p-5 sm:p-6">
-        <h1 className="mt-1 text-2xl font-bold text-white">Trade sectors</h1>
-        <p className="mt-1 max-w-3xl text-sm text-slate-400">
-          Each sector powers its own frontend page at <span className="font-mono text-slate-300">/sectors/&lt;slug&gt;</span> and
-          groups its auto trading plans. Set the sector description, required loyalty level and availability. Plans
-          themselves are managed in <Link href="/admin/plans" className="text-brand-bright hover:underline">Plans &amp; Bots</Link>.
-        </p>
-        <p className="mt-2 text-xs text-slate-500">{totalPlans} plans configured across {TRADE_SECTORS.length} sectors.</p>
-      </div>
 
       <div className="grid gap-5 lg:grid-cols-2">
         {TRADE_SECTORS.map((sector) => {

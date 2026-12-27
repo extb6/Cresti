@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { redirect } from "next/navigation";
 import {
   BadgeCheck,
   CheckCircle2,
@@ -39,6 +40,11 @@ export default async function AmbassadorPage() {
   ]);
   const isAmbassador = user.ambassador_status === "ambassador";
   const kycVerified = user.kyc_status === "verified";
+
+  // Ambassador tools and application are hidden from users without verified KYC.
+  if (!isAmbassador) {
+    redirect(kycVerified ? "/app/ambassador/verify" : "/app/kyc");
+  }
 
   return (
     <div className="space-y-6">

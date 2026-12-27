@@ -164,6 +164,17 @@ export function PaymentMethodForm({
         />
       </label>
 
+      <div className="grid gap-4 sm:grid-cols-2">
+        <label className="block">
+          <span className="label">Rate shown on the card</span>
+          <input name="rate_label" defaultValue={editing?.rate_label ?? ""} placeholder="e.g. 1 USDT = 1.00 USD" className="input text-xs" />
+        </label>
+        <label className="block">
+          <span className="label">Security / trust label</span>
+          <input name="secure_label" defaultValue={editing?.secure_label ?? ""} placeholder="e.g. Bank-grade encryption" className="input text-xs" />
+        </label>
+      </div>
+
       <div className="grid gap-4 sm:grid-cols-3">
         <label className="block">
           <span className="label">Minimum (USD)</span>

@@ -18,16 +18,6 @@ export default async function AdminLanguagesPage() {
 
   return (
     <div className="space-y-6">
-      <div className="dash-header relative overflow-hidden rounded-3xl border border-white/10 p-5 sm:p-6">
-        <h1 className="mt-1 flex items-center gap-2 text-2xl font-bold text-white sm:text-3xl">
-          <Globe2 className="h-6 w-6 text-brand-bright" /> Languages
-        </h1>
-        <p className="mt-1 max-w-3xl text-sm text-slate-400">
-          Choose which languages appear in the site language switcher. Visitors can translate the public pages
-          instantly; the admin area always stays in English. Disabled languages are hidden from both desktop and
-          mobile menus.
-        </p>
-      </div>
 
       <div className="grid gap-4 sm:grid-cols-3">
         <div className="neon-card p-4">

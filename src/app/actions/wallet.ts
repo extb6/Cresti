@@ -18,13 +18,14 @@ function ref(prefix: string): string {
   return `${prefix}${Date.now().toString(36).toUpperCase()}${Math.random().toString(36).slice(2, 6).toUpperCase()}`;
 }
 
-export async function createDepositAction(_prev: ActionState, formData: FormData): Promise<ActionState> {
+export async function createDepositAction(_prev: ActionState, formData: FormData): Promise<ActionState & { id?: number }> {
   const user = await requireUser();
   const controls = await getControls();
   if (!controls.deposits_enabled) return { error: "Deposits are temporarily paused. Please try again later." };
   { const msg = await kycBlockMessage(user, "deposits"); if (msg) return { error: msg }; }
   const slug = String(formData.get("method") || "").trim();
   const amount = Number(formData.get("amount"));
+  const network = String(formData.get("network") || "").trim().slice(0, 60);
   const methods = await getPaymentMethods("deposit");
   const method = methods.find((m) => m.slug === slug);
   if (!method) return { error: "Choose a valid deposit method." };
@@ -33,46 +34,59 @@ export async function createDepositAction(_prev: ActionState, formData: FormData
   const maxDeposit = Math.min(method.max_amount, 100000);
   if (!Number.isFinite(amount) || amount < minDeposit) return { error: `Minimum deposit is $${minDeposit.toFixed(2)}.` };
   if (amount > maxDeposit) return { error: `Maximum deposit is $${maxDeposit.toFixed(2)}.` };
-
-  const proofUrl = String(formData.get("proof_url") || "").trim();
-  if (!/^data:image\/(png|jpeg|webp|gif);base64,[A-Za-z0-9+/=]+$/.test(proofUrl) && !/^https?:\/\//.test(proofUrl)) {
-    return { error: "Upload a payment proof screenshot before submitting your deposit." };
-  }
-  if (proofUrl.length > 5_600_000) return { error: "Payment proof image is too large (max 4 MB)." };
-
   const fee = Math.round(amount * (method.fee_pct / 100) * 100) / 100;
-  const label = methodDisplayName(method, slug);
-  const details = method.details;
   const reference = ref("DEP");
   const ins = await sql<{ id: number }>(
-    `INSERT INTO deposits (user_id, ref, method, amount, fee, status, address, proof_url)
-     VALUES ($1,$2,$3,$4,$5,'pending',$6,$7) RETURNING id`,
-    [user.id, reference, slug, amount.toFixed(2), fee.toFixed(2), details, proofUrl],
+    `INSERT INTO deposits (user_id, ref, method, amount, fee, status, address, network)
+     VALUES ($1,$2,$3,$4,$5,'awaiting_proof',$6,$7) RETURNING id`,
+    [user.id, reference, slug, amount.toFixed(2), fee.toFixed(2), method.details, network || method.network],
   );
-  const depositId = ins.rows[0].id;
+  revalidatePath("/app/deposits");
+  return { success: "Deposit started. Complete the payment and confirm below.", id: ins.rows[0].id };
+}
 
-  if (method.processing === "automatic" && method.auto_approve) {
-    await finalizeDeposit(depositId, "");
-    return {
-      success: `${money(amount)} deposit via ${label} (${reference}) was credited to your balance.`,
-    };
+export async function confirmDepositAction(_prev: ActionState, formData: FormData): Promise<ActionState> {
+  const user = await requireUser();
+  const id = Number(formData.get("id"));
+  const proofUrl = String(formData.get("proof_url") || "").trim();
+  if (!Number.isFinite(id)) return { error: "Deposit not found." };
+  if (!/^data:image\/(png|jpeg|webp|gif);base64,[A-Za-z0-9+/=]+$/.test(proofUrl) && !/^https?:\/\//.test(proofUrl)) {
+    return { error: "Upload a payment proof screenshot before confirming your deposit." };
   }
-
+  if (proofUrl.length > 5_600_000) return { error: "Payment proof image is too large (max 4 MB)." };
+  const res = await sql<{ id: number; ref: string; method: string; amount: string; fee: string; address: string; network: string; status: string }>(
+    "SELECT id, ref, method, amount::text, fee::text, address, network, status FROM deposits WHERE id = $1 AND user_id = $2 FOR UPDATE",
+    [id, user.id],
+  );
+  const dep = res.rows[0];
+  if (!dep) return { error: "Deposit not found." };
+  if (dep.status !== "awaiting_proof") return { error: "This deposit has already been confirmed." };
+  await sql("UPDATE deposits SET proof_url = $1, status = 'pending' WHERE id = $2", [proofUrl, id]);
+  const methods = await getPaymentMethods("deposit");
+  const method = methods.find((m) => m.slug === dep.method);
+  const label = methodDisplayName(method, dep.method);
+  const amount = Number(dep.amount);
+  if (method && method.processing === "automatic" && method.auto_approve) {
+    await finalizeDeposit(id, "");
+    revalidatePath("/app/deposits");
+    revalidatePath("/app");
+    return { success: `${money(amount)} deposit via ${label} was credited to your balance.` };
+  }
   await notifyUser(user.id, {
     kind: "wallet",
     title: "Deposit request submitted",
-    body: `${money(amount)} via ${label} (${reference}) is awaiting confirmation. You'll be emailed once it is approved.`,
+    body: `${money(amount)} via ${label} (${dep.ref}) is awaiting confirmation. You'll be emailed once it is approved.`,
     link: "/app/deposits",
     email: {
       event: "deposit_submitted",
       headline: `${money(amount)} deposit request received.`,
-      message: method.instructions || `Send exactly ${money(amount)} using the payment details in your dashboard, then wait for confirmation.`,
+      message: method?.instructions || `Send exactly ${money(amount)} using the payment details in your dashboard, then wait for confirmation.`,
       details: [
-        { label: "Reference", value: reference },
+        { label: "Reference", value: dep.ref },
         { label: "Amount", value: money(amount) },
         { label: "Method", value: label },
-        { label: "Network", value: method.network || "—" },
-        { label: "Payment address", value: details || "See dashboard" },
+        { label: "Network", value: dep.network || method?.network || "—" },
+        { label: "Payment address", value: dep.address || "See dashboard" },
         { label: "Payment proof", value: "Attached to deposit request" },
       ],
     },
@@ -80,29 +94,26 @@ export async function createDepositAction(_prev: ActionState, formData: FormData
   await notifyAdmins({
     kind: "wallet",
     title: "New deposit awaiting review",
-    body: `${user.name} (${user.email}) submitted ${money(amount)} via ${label} — ${reference}.`,
+    body: `${user.name} (${user.email}) submitted ${money(amount)} via ${label} — ${dep.ref}.`,
     link: "/admin/deposits",
   });
-  // Deposit request goes to the operations inbox; the user is emailed only after approval.
   await sendAdminEmail({
     event: "deposit_request_admin",
     headline: `${money(amount)} deposit request received.`,
     message: `${user.name} (@${user.username}, ${user.email}) submitted a deposit request. Review the transfer details and approve once funds are confirmed.`,
     details: [
-      { label: "Reference", value: reference },
+      { label: "Reference", value: dep.ref },
       { label: "Member", value: `${user.name} (@${user.username})` },
       { label: "Amount", value: money(amount) },
       { label: "Method", value: label },
-      { label: "Deposit details", value: details },
+      { label: "Deposit details", value: dep.address },
       { label: "Payment proof", value: "View in Admin → Deposit Requests" },
     ],
     ctaHref: "/admin/deposits",
   });
   revalidatePath("/app/deposits");
   revalidatePath("/app");
-  return {
-    success: `Deposit ${reference} created for ${label}. ${method.instructions || `Send exactly $${amount.toFixed(2)} to the details shown, then wait for confirmation.`}`,
-  };
+  return { success: `Deposit ${dep.ref} submitted for review.` };
 }
 
 export async function cancelDepositAction(formData: FormData): Promise<void> {
@@ -110,7 +121,7 @@ export async function cancelDepositAction(formData: FormData): Promise<void> {
   const id = Number(formData.get("id"));
   if (!Number.isFinite(id)) return;
   const res = await sql<{ ref: string; amount: string; method: string }>(
-    "UPDATE deposits SET status = 'cancelled' WHERE id = $1 AND user_id = $2 AND status = 'pending' RETURNING ref, amount, method",
+    "UPDATE deposits SET status = 'cancelled' WHERE id = $1 AND user_id = $2 AND status IN ('pending','awaiting_proof') RETURNING ref, amount, method",
     [id, user.id],
   );
   const d = res.rows[0];
@@ -141,6 +152,7 @@ export async function createWithdrawalAction(_prev: ActionState, formData: FormD
   { const msg = await kycBlockMessage(user, "withdrawals"); if (msg) return { error: msg }; }
   const slug = String(formData.get("method") || "").trim();
   const amount = Number(formData.get("amount"));
+  const network = String(formData.get("network") || "").trim().slice(0, 60);
   const walletId = Number(formData.get("wallet_id") || 0);
   let address = String(formData.get("address") || "").trim();
   let walletLabel = "";
@@ -180,7 +192,7 @@ export async function createWithdrawalAction(_prev: ActionState, formData: FormD
       await client.query(
         `INSERT INTO withdrawals (user_id, ref, method, address, amount, fee, status)
          VALUES ($1,$2,$3,$4,$5,$6,$7)`,
-        [user.id, reference, slug, address, amount.toFixed(2), fee.toFixed(2), instant ? "completed" : "pending"],
+        [user.id, reference, slug, network ? `${address} (${network})` : address, amount.toFixed(2), fee.toFixed(2), instant ? "completed" : "pending"],
       );
       await client.query(
         `INSERT INTO transactions (user_id, type, amount, description)

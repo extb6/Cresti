@@ -52,13 +52,6 @@ export default async function AdminAmbassadorPage() {
 
   return (
     <div className="space-y-6">
-      <div className="dash-header relative overflow-hidden rounded-3xl border border-amber-300/20 p-5 sm:p-6">
-        <h1 className="mt-1 text-2xl font-bold text-white">Ambassadors &amp; applications</h1>
-        <p className="mt-1 max-w-3xl text-sm text-slate-400">
-          Configure the submission fee, commission and privileges. Approve applications (which upgrades the account to
-          Ambassador automatically), manage tasks and make or downgrade ambassadors directly.
-        </p>
-      </div>
 
       <div className="grid gap-4 sm:grid-cols-4">
         {[

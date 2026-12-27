@@ -85,6 +85,20 @@ export async function finalizeDeposit(depositId: number, reviewNote = ""): Promi
     baseAmount: result.amount,
     reference: `DEPOSIT-${depositId}`,
   });
+  {
+    const { getRewardAmounts, grantBonusOnce } = await import("./bonuses");
+    const rewards = await getRewardAmounts();
+    await grantBonusOnce({
+      userId: result.userId,
+      reference: `DEPOSIT-CASHBACK-${depositId}`,
+      category: "bonus",
+      featureSlug: "deposits",
+      title: "Deposit cashback",
+      description: `Cashback on your ${money(result.amount)} deposit via ${method}.`,
+      amount: rewards.depositCashback,
+      link: "/app/bonuses",
+    }).catch(() => {});
+  }
 
   if (result.referrerId && result.firstDeposit && result.pct > 0) {
     const bonus = Math.round(result.amount * (result.pct / 100) * 100) / 100;

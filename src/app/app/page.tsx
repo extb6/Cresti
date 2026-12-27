@@ -157,11 +157,11 @@ export default async function DashboardPage() {
 
   return (
     <div className="space-y-6">
-      <BalanceCard balance={stats.balance} netFlow={netFlow} trend={balanceTrend} />
+      <BalanceCard balance={stats.balance} netFlow={netFlow} trend={balanceTrend} kycStatus={user.kyc_status} />
 
       <Panel title="Quick actions" subtitle="Everything you need in one tap." icon={Zap}>
         <div className="grid grid-cols-4 gap-2.5 sm:grid-cols-6 lg:grid-cols-12">
-          {QUICK_ACTIONS.map((action) => (
+          {QUICK_ACTIONS.filter((action) => action.href !== "/app/ambassador" || user.kyc_status === "verified").map((action) => (
             <Link key={action.href} href={action.href} className="quick-action group">
               <span className="quick-action-icon">
                 <action.icon className="h-[18px] w-[18px] sm:h-[20px] sm:w-[20px]" />

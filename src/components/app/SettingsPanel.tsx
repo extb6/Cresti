@@ -4,12 +4,14 @@ import Link from "next/link";
 import { useActionState, useEffect, useRef, useState } from "react";
 import {
   AlertCircle,
+  ArrowRight,
   BadgeCheck,
   Bell,
   Check,
   CheckCircle2,
   ChevronDown,
   Clock,
+  Crown,
   KeyRound,
   Monitor,
   Palette,
@@ -221,6 +223,57 @@ export function SettingsPanel({
               telegram={user.telegram ?? ""}
               zangi={user.zangi ?? ""}
             />
+          </div>
+        </section>
+      )}
+
+      {/* Ambassador verification — only shown to KYC-verified users, below the profile update section */}
+      {active === "profile" && user.kyc_status === "verified" && (
+        <section className="neon-card max-w-3xl border-amber-300/20">
+          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+            <div className="flex items-start gap-3">
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-amber-300/35 bg-amber-300/10 text-amber-200">
+                <Crown className="h-5 w-5" />
+              </span>
+              <div>
+                <h2 className="flex flex-wrap items-center gap-2 text-sm font-semibold text-white">
+                  Ambassador verification
+                  {user.ambassador_status === "ambassador" && (
+                    <span className="badge border-amber-300/35 bg-amber-300/10 text-amber-200">Ambassador</span>
+                  )}
+                </h2>
+                <p className="mt-1 max-w-xl text-xs leading-relaxed text-slate-500">
+                  Your KYC is verified, so you are eligible for the Ambassador programme. Apply, pay the submission fee
+                  or track your application on the ambassador verification page.
+                </p>
+              </div>
+            </div>
+            <Link href="/app/ambassador/verify" className="btn-primary shrink-0 px-4 py-2 text-xs">
+              {user.ambassador_status === "ambassador" ? "View ambassador status" : "Open ambassador verification"}
+              <ArrowRight className="h-3.5 w-3.5" />
+            </Link>
+          </div>
+        </section>
+      )}
+
+      {active === "profile" && user.kyc_status !== "verified" && (
+        <section className="neon-card max-w-3xl border-brand/20">
+          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+            <div className="flex items-start gap-3">
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-brand/30 bg-brand/10 text-brand-bright">
+                <BadgeCheck className="h-5 w-5" />
+              </span>
+              <div>
+                <h2 className="text-sm font-semibold text-white">Identity verification (KYC)</h2>
+                <p className="mt-1 max-w-xl text-xs leading-relaxed text-slate-500">
+                  Complete KYC verification to unlock gated features, the Ambassador programme and your one-time
+                  verification reward.
+                </p>
+              </div>
+            </div>
+            <Link href="/app/kyc" className="btn-ghost shrink-0 px-4 py-2 text-xs">
+              Open KYC page <ArrowRight className="h-3.5 w-3.5" />
+            </Link>
           </div>
         </section>
       )}

@@ -2,8 +2,6 @@ import type { ReactNode } from "react";
 import type { LucideIcon } from "lucide-react";
 
 export function PageHeader({
-  title,
-  description,
   actions,
 }: {
   eyebrow?: string;
@@ -11,19 +9,9 @@ export function PageHeader({
   description?: string;
   actions?: ReactNode;
 }) {
-  return (
-    <div className="dash-header relative overflow-hidden rounded-3xl border border-white/10 p-5 sm:p-7">
-      <div className="pointer-events-none absolute -right-20 -top-24 h-56 w-56 rounded-full bg-brand/20 blur-3xl" />
-      <div className="pointer-events-none absolute -bottom-24 right-1/3 h-40 w-40 rounded-full bg-neon-violet/10 blur-3xl" />
-      <div className="relative flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-        <div className="min-w-0">
-          <h1 className="mt-1.5 text-2xl font-bold tracking-[-0.03em] text-white sm:text-3xl">{title}</h1>
-          {description && <p className="mt-1.5 max-w-3xl text-sm leading-relaxed text-slate-400">{description}</p>}
-        </div>
-        {actions && <div className="flex flex-wrap items-center gap-2">{actions}</div>}
-      </div>
-    </div>
-  );
+  // Intro header cards were removed across the dashboard — keep only page actions.
+  if (!actions) return null;
+  return <div className="flex flex-wrap items-center justify-end gap-2">{actions}</div>;
 }
 
 export function StatTile({

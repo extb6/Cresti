@@ -11,10 +11,9 @@ export const KYC_FEATURES = [
   { key: "kyc_required_withdrawals", feature: "withdrawals", label: "Withdrawals" },
   { key: "kyc_required_transfers", feature: "transfers", label: "Internal transfers" },
   { key: "kyc_required_recovery", feature: "recovery", label: "Fund recovery requests" },
-  { key: "kyc_required_ambassador", feature: "ambassador", label: "Ambassador programme" },
 ] as const;
 
-export type KycFeature = (typeof KYC_FEATURES)[number]["feature"];
+export type KycFeature = (typeof KYC_FEATURES)[number]["feature"] | "ambassador";
 
 export type KycGate = {
   enabled: boolean;
@@ -43,7 +42,7 @@ export async function kycBlockMessage(
   if (user.kyc_status === "verified") return null;
   const gate = await getKycGate();
   if (!gate.features[feature]) return null;
-  return "Complete KYC verification in Settings → KYC to unlock this feature.";
+  return "Complete KYC verification on your KYC page to unlock this feature.";
 }
 
 export function kycStatusLabel(status: string): string {

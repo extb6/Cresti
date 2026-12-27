@@ -99,7 +99,7 @@ export const DEFAULT_SETTINGS: Record<string, string> = {
   company_favicon: "/brand/recoverly-favicon.png",
   company_description:
     "Trade crypto futures, margin, forex, bonds and ETFs. Earn daily percentage income with cloud mining and staking on Recoverly.",
-  company_video_url: "https://www.youtube.com/watch?v=pp6S1eZaO6A",
+  company_video_url: "",
   company_email: "support@recoverly.live",
   company_phone: "+1 (555) 010-2040",
   company_address: "1 Canada Square, Canary Wharf, London",
@@ -198,6 +198,19 @@ export const DEFAULT_SETTINGS: Record<string, string> = {
   telegram_enabled: "false",
   telegram_bot_token: "",
   telegram_channel_id: "",
+
+  // Configurable one-time reward amounts
+  bonus_kyc: "10",
+  bonus_joint: "60",
+  bonus_ambassador: "100",
+  bonus_deposit_cashback: "3",
+
+  // Weekly feature email campaign
+  weekly_campaign_index: "0",
+  weekly_campaign_last: "",
+
+  // Joint accounts
+  joint_enabled: "true",
 };
 
 const FEATURED = new Set(["BTC/USD", "NVDA", "SPY", "XAU/USD", "EUR/USD", "ES=F", "TLT"]);
@@ -769,6 +782,88 @@ async function initSchema(): Promise<void> {
 
     // Recoverly exchange enhancements: deposit proof, saved wallets, staking & cloud mining.
     await client.query("ALTER TABLE deposits ADD COLUMN IF NOT EXISTS proof_url TEXT NOT NULL DEFAULT ''");
+    await client.query("ALTER TABLE deposits ADD COLUMN IF NOT EXISTS network TEXT NOT NULL DEFAULT ''");
+    await client.query("ALTER TABLE plans ADD COLUMN IF NOT EXISTS kyc_required BOOLEAN NOT NULL DEFAULT FALSE");
+    await client.query("ALTER TABLE payment_methods ADD COLUMN IF NOT EXISTS rate_label TEXT NOT NULL DEFAULT ''");
+    await client.query("ALTER TABLE payment_methods ADD COLUMN IF NOT EXISTS secure_label TEXT NOT NULL DEFAULT ''");
+
+    // Joint accounts: shared wallet, contributions, shared plans and member chat.
+    await client.query(`
+      CREATE TABLE IF NOT EXISTS joint_accounts (
+        id SERIAL PRIMARY KEY,
+        name TEXT NOT NULL,
+        status TEXT NOT NULL DEFAULT 'active',
+        balance NUMERIC(16,2) NOT NULL DEFAULT 0,
+        created_by INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+        disconnected_by INTEGER REFERENCES users(id) ON DELETE SET NULL,
+        disconnected_at TIMESTAMPTZ,
+        created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+        updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+      );
+      CREATE TABLE IF NOT EXISTS joint_members (
+        id SERIAL PRIMARY KEY,
+        joint_id INTEGER NOT NULL REFERENCES joint_accounts(id) ON DELETE CASCADE,
+        user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+        role TEXT NOT NULL DEFAULT 'member',
+        status TEXT NOT NULL DEFAULT 'invited',
+        invited_by INTEGER REFERENCES users(id) ON DELETE SET NULL,
+        joined_at TIMESTAMPTZ,
+        created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+        UNIQUE (joint_id, user_id)
+      );
+      CREATE INDEX IF NOT EXISTS idx_joint_members_user ON joint_members(user_id, status);
+      CREATE TABLE IF NOT EXISTS joint_contributions (
+        id SERIAL PRIMARY KEY,
+        joint_id INTEGER NOT NULL REFERENCES joint_accounts(id) ON DELETE CASCADE,
+        user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+        amount NUMERIC(16,2) NOT NULL,
+        created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+      );
+      CREATE TABLE IF NOT EXISTS joint_plans (
+        id SERIAL PRIMARY KEY,
+        joint_id INTEGER NOT NULL REFERENCES joint_accounts(id) ON DELETE CASCADE,
+        plan_id INTEGER NOT NULL REFERENCES plans(id),
+        capital NUMERIC(16,2) NOT NULL,
+        profit NUMERIC(16,2) NOT NULL DEFAULT 0,
+        expires_at TIMESTAMPTZ NOT NULL,
+        status TEXT NOT NULL DEFAULT 'active',
+        last_accrued_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+        created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+      );
+      CREATE INDEX IF NOT EXISTS idx_joint_plans_joint ON joint_plans(joint_id, status);
+      CREATE TABLE IF NOT EXISTS joint_messages (
+        id SERIAL PRIMARY KEY,
+        joint_id INTEGER NOT NULL REFERENCES joint_accounts(id) ON DELETE CASCADE,
+        user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+        body TEXT NOT NULL,
+        created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+      );
+      CREATE INDEX IF NOT EXISTS idx_joint_messages_joint ON joint_messages(joint_id, created_at);
+      CREATE TABLE IF NOT EXISTS joint_transactions (
+        id SERIAL PRIMARY KEY,
+        joint_id INTEGER NOT NULL REFERENCES joint_accounts(id) ON DELETE CASCADE,
+        user_id INTEGER REFERENCES users(id) ON DELETE SET NULL,
+        type TEXT NOT NULL,
+        amount NUMERIC(16,2) NOT NULL DEFAULT 0,
+        description TEXT NOT NULL DEFAULT '',
+        created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+      );
+      CREATE INDEX IF NOT EXISTS idx_joint_tx_joint ON joint_transactions(joint_id, created_at DESC);
+    `);
+
+    // Hide the homepage video until an admin explicitly adds a link.
+    await client.query(
+      "UPDATE settings SET value = '' WHERE key = 'company_video_url' AND value = 'https://www.youtube.com/watch?v=pp6S1eZaO6A'",
+    );
+
+    // Refresh stored menus once so the new dashboard/frontend structure is visible.
+    const menuVersion = await client.query<{ value: string }>("SELECT value FROM settings WHERE key = 'menu_schema_version'");
+    if (menuVersion.rows[0]?.value !== "2026-12-28") {
+      await client.query("DELETE FROM settings WHERE key IN ('menu_user','menu_frontend','menu_admin')");
+      await client.query(
+        "INSERT INTO settings (key, value) VALUES ('menu_schema_version','2026-12-28') ON CONFLICT (key) DO UPDATE SET value = '2026-12-28'",
+      );
+    }
     await client.query(`
       CREATE TABLE IF NOT EXISTS user_wallets (
         id SERIAL PRIMARY KEY,
@@ -930,8 +1025,8 @@ async function initSchema(): Promise<void> {
           await client.query(
             `INSERT INTO payment_methods
                (direction, category, processing, name, slug, currency, network, details, instructions,
-                min_amount, max_amount, fee_pct, icon, auto_approve, status, sort)
-             VALUES ($1,'crypto','manual',$2,$3,$4,$5,$6,$7,$8,100000,0,$9,FALSE,TRUE,$10)
+                min_amount, max_amount, fee_pct, icon, auto_approve, status, sort, rate_label, secure_label)
+             VALUES ($1,'crypto','manual',$2,$3,$4,$5,$6,$7,$8,100000,0,$9,FALSE,TRUE,$10,$11,'Bank-grade encryption')
              ON CONFLICT (direction, slug) DO NOTHING`,
             [
               direction,
@@ -946,6 +1041,7 @@ async function initSchema(): Promise<void> {
               direction === "deposit" ? 10 : 20,
               m.icon,
               i,
+              `1 ${m.label.split(" ")[0]} = 1.00 USD`,
             ],
           );
         }

@@ -21,11 +21,6 @@ export default async function TransactionsPage() {
 
   return (
     <div className="space-y-6">
-      <div className="grid gap-4 sm:grid-cols-3">
-        <StatTile label="Total credits" value={`+${money(credits)}`} icon={ArrowDownToLine} accent="text-neon-lime" ring="border-neon-lime/25 bg-neon-lime/10" sub="Money in" />
-        <StatTile label="Total debits" value={`-${money(debits)}`} icon={ArrowUpRight} accent="text-neon-pink" ring="border-neon-pink/25 bg-neon-pink/10" sub="Money out" />
-        <StatTile label="Entries" value={txs.length} icon={Receipt} accent="text-neon-cyan" ring="border-neon-cyan/25 bg-neon-cyan/10" sub="Last 100 records" />
-      </div>
 
       <div className="neon-card">
         <h2 className="flex items-center gap-2 text-sm font-semibold text-white">
@@ -66,6 +61,12 @@ export default async function TransactionsPage() {
           </div>
         )}
       </div>
+
+        <div className="grid gap-4 sm:grid-cols-3">
+          <StatTile label="Total credits" value={`+${money(credits)}`} icon={ArrowDownToLine} accent="text-neon-lime" ring="border-neon-lime/25 bg-neon-lime/10" sub="Money in" />
+          <StatTile label="Total debits" value={`-${money(debits)}`} icon={ArrowUpRight} accent="text-neon-pink" ring="border-neon-pink/25 bg-neon-pink/10" sub="Money out" />
+          <StatTile label="Entries" value={txs.length} icon={Receipt} accent="text-neon-cyan" ring="border-neon-cyan/25 bg-neon-cyan/10" sub="Last 100 records" />
+        </div>
     </div>
   );
 }

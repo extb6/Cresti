@@ -2,9 +2,10 @@ import { Gift, Pencil, Plus, Trash2 } from "lucide-react";
 import { requireAdmin } from "@/lib/auth";
 import { sql } from "@/lib/db";
 import { FEATURES } from "@/lib/features";
-import { getBonusRules } from "@/lib/bonuses";
+import { getBonusRules, getRewardAmounts } from "@/lib/bonuses";
 import { money } from "@/lib/format";
 import { BonusRuleForm, type BonusRuleValues } from "@/components/admin/BonusRuleForm";
+import { RewardAmountsForm } from "@/components/admin/RewardAmountsForm";
 import { deleteBonusRuleAction } from "@/app/actions/admin";
 
 export const metadata = { title: "Admin · Bonuses" };
@@ -18,7 +19,7 @@ export default async function AdminBonusesPage({
   await requireAdmin();
   const { edit } = await searchParams;
   const editId = Number(edit || 0);
-  const [rules, totalsRes] = await Promise.all([
+  const [rules, totalsRes, rewardAmounts] = await Promise.all([
     getBonusRules(),
     sql<{ total_awarded: string; available: string; recipients: number }>(
       `SELECT COALESCE(SUM(amount),0)::text AS total_awarded,
@@ -26,6 +27,7 @@ export default async function AdminBonusesPage({
               (SELECT COUNT(DISTINCT user_id)::int FROM bonus_rewards) AS recipients
        FROM bonus_rewards`,
     ),
+    getRewardAmounts(),
   ]);
   const totals = totalsRes.rows[0];
   const features = FEATURES.map((f) => ({ slug: f.slug, name: f.name }));
@@ -33,13 +35,6 @@ export default async function AdminBonusesPage({
 
   return (
     <div className="space-y-6">
-      <div className="dash-header relative overflow-hidden rounded-3xl border border-white/10 p-5 sm:p-6">
-        <h1 className="mt-1 text-2xl font-bold text-white sm:text-3xl">Bonus setup</h1>
-        <p className="mt-1 max-w-3xl text-sm text-slate-400">
-          Set up bonuses for every feature and Recoverly Bot. Rewards are credited to the user&apos;s bonus balance with a
-          notification and branded email, and can be transferred to available balance anytime.
-        </p>
-      </div>
 
       <div className="grid gap-4 sm:grid-cols-3">
         {[
@@ -53,6 +48,18 @@ export default async function AdminBonusesPage({
           </div>
         ))}
       </div>
+
+      <section className="neon-card">
+        <h2 className="flex items-center gap-2 text-sm font-semibold text-white">
+          <Gift className="h-4 w-4 text-brand-bright" /> Milestone reward amounts
+        </h2>
+        <p className="mt-1 text-xs text-slate-500">
+          Adjust the one-time bonuses paid for KYC verification, joint accounts, ambassador approval and deposit cashback.
+        </p>
+        <div className="mt-4">
+          <RewardAmountsForm amounts={rewardAmounts} />
+        </div>
+      </section>
 
       <div className="grid gap-6 xl:grid-cols-[minmax(0,1.3fr)_minmax(0,0.9fr)]">
         <section className="neon-card min-w-0 overflow-hidden">

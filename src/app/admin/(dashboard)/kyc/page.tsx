@@ -1,10 +1,6 @@
 import Link from "next/link";
-import { BadgeCheck, Clock, ExternalLink, FileText, ShieldCheck, XCircle } from "lucide-react";
+import { BadgeCheck, Clock, ExternalLink, FileText, Settings2, XCircle } from "lucide-react";
 import { sql } from "@/lib/db";
-import { getSettings } from "@/lib/settings";
-import { KYC_FEATURES } from "@/lib/kyc";
-import { saveKycSettingsAction } from "@/app/actions/site";
-import { AdminForm, CheckRow } from "@/components/admin/AdminForm";
 import { KycReviewForm } from "@/components/admin/KycReviewForm";
 
 export const metadata = { title: "Admin · KYC Verification" };
@@ -39,8 +35,7 @@ export default async function AdminKycPage({
   const where =
     activeTab === "pending" ? "WHERE k.status = 'pending'" : activeTab === "declined" ? "WHERE k.status = 'rejected'" : "";
 
-  const [settings, subsRes, countsRes] = await Promise.all([
-    getSettings(),
+  const [subsRes, countsRes] = await Promise.all([
     sql<SubmissionRow>(
       `SELECT k.id, k.user_id, k.full_name, k.country, k.document_type, k.document_number, k.document_url,
               k.phone, k.status, k.reason, k.created_at, k.reviewed_at,
@@ -60,13 +55,6 @@ export default async function AdminKycPage({
 
   return (
     <div className="space-y-6">
-      <div className="dash-header relative overflow-hidden rounded-3xl border border-white/10 p-5 sm:p-6">
-        <h1 className="mt-1 text-2xl font-bold text-white">KYC verification</h1>
-        <p className="mt-1 max-w-3xl text-sm text-slate-400">
-          Review identity submissions, approve or decline with a note (the user is notified and emailed), and choose
-          which features require verified KYC.
-        </p>
-      </div>
 
       <div className="grid gap-4 sm:grid-cols-3">
         {[
@@ -84,44 +72,7 @@ export default async function AdminKycPage({
         ))}
       </div>
 
-      <section className="neon-card max-w-4xl p-5 sm:p-6">
-        <h2 className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-brand-bright">
-          <ShieldCheck className="h-4 w-4" /> Verification gate settings
-        </h2>
-        <div className="mt-4">
-          <AdminForm action={saveKycSettingsAction} className="space-y-4">
-            <CheckRow
-              name="kyc_gate_enabled"
-              label="Enable KYC gating"
-              hint="Master switch. When off, no feature requires KYC (except the Ambassador programme, which always requires verified KYC)."
-              checked={settings.kyc_gate_enabled === "true"}
-            />
-            <div>
-              <p className="label">Features that require verified KYC</p>
-              <p className="mb-2 text-[11px] leading-relaxed text-slate-500">
-                Checked features are blocked for unverified users. Unchecked features remain accessible to users who have not completed KYC — turn on the master switch above to enforce these rules.
-              </p>
-              <div className="grid gap-2 sm:grid-cols-2">
-                {KYC_FEATURES.map((f) => (
-                  <CheckRow key={f.key} name={f.key} label={f.label} checked={settings[f.key] === "true"} />
-                ))}
-              </div>
-            </div>
-            <label className="block">
-              <span className="label">Instructions shown to users</span>
-              <textarea
-                name="kyc_instructions"
-                rows={3}
-                defaultValue={settings.kyc_instructions || ""}
-                className="input min-h-[90px] py-3 leading-relaxed"
-                placeholder="Use a clear photo of your government-issued ID. Documents are reviewed within 24 hours."
-              />
-            </label>
-          </AdminForm>
-        </div>
-      </section>
-
-      <div className="flex flex-wrap gap-2">
+      <div className="flex flex-wrap items-center gap-2">
         {[
           { id: "pending", label: `Pending (${counts.pending})` },
           { id: "declined", label: `Declined (${counts.rejected})` },
@@ -137,6 +88,9 @@ export default async function AdminKycPage({
             {t.label}
           </Link>
         ))}
+        <Link href="/admin/kyc/settings" className="btn-ghost ml-auto px-4 py-2 text-xs">
+          <Settings2 className="h-3.5 w-3.5" /> KYC settings
+        </Link>
       </div>
 
       {subsRes.rows.length === 0 ? (

@@ -22,13 +22,6 @@ export default async function AdminBlogPage({
 
   return (
     <div className="space-y-6">
-      <div className="dash-header relative overflow-hidden rounded-3xl border border-white/10 p-5 sm:p-6">
-        <h1 className="mt-1 text-2xl font-bold text-white">Blog posts</h1>
-        <p className="mt-1 max-w-3xl text-sm text-slate-400">
-          Publish market insights and announcements. Published posts appear on the public blog, in the infinite slider
-          above every footer, and can be announced automatically to your Telegram channel.
-        </p>
-      </div>
 
       <div className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_minmax(0,0.95fr)]">
         <section className="neon-card min-w-0">

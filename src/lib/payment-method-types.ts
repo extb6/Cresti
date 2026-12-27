@@ -18,6 +18,8 @@ export type PaymentMethod = {
   min_amount: number;
   max_amount: number;
   fee_pct: number;
+  rate_label: string;
+  secure_label: string;
   icon: string;
   auto_approve: boolean;
   status: boolean;

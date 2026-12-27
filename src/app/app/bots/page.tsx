@@ -1,4 +1,4 @@
-import { Bot as BotIcon, Check, TrendingUp, Wallet } from "lucide-react";
+import { Bot as BotIcon, Calculator, Check, TrendingUp, Wallet } from "lucide-react";
 import { requireUser } from "@/lib/auth";
 import { getControls } from "@/lib/controls";
 import { PausedNotice } from "@/components/app/PausedNotice";
@@ -8,6 +8,7 @@ import { daysRemaining, progressPct } from "@/lib/profit";
 import { ActivateBotForm } from "@/components/app/ActivateBotForm";
 import type { Bot, Activation } from "@/lib/types";
 import { StatTile } from "@/components/ui/DashboardUI";
+import { IncomeCalculator } from "@/components/site/IncomeCalculator";
 
 export const metadata = { title: "Recoverly Bots" };
 export const dynamic = "force-dynamic";
@@ -47,11 +48,6 @@ export default async function BotsPage() {
   return (
     <div className="space-y-8">
       {!controls.bots_enabled && <PausedNotice feature="Recoverly Bot activations" />}
-      <div className="grid gap-4 sm:grid-cols-3">
-        <StatTile label="Available balance" value={money(user.balance)} icon={Wallet} accent="text-neon-cyan" ring="border-neon-cyan/25 bg-neon-cyan/10" sub="Ready to allocate" />
-        <StatTile label="Bot profit" value={money(totalProfit)} icon={TrendingUp} accent="text-neon-lime" ring="border-neon-lime/25 bg-neon-lime/10" sub="Earned across all bots" />
-        <StatTile label="Active positions" value={String(activations.filter((a) => a.status === "active").length)} icon={BotIcon} accent="text-neon-violet" ring="border-neon-violet/25 bg-neon-violet/10" sub={`${activations.length} total`} />
-      </div>
 
       <div className="grid gap-6 lg:grid-cols-3">
         {bots.map((bot) => {
@@ -176,6 +172,34 @@ export default async function BotsPage() {
           </div>
         )}
       </div>
+
+      <section className="neon-card">
+        <div className="mb-5 flex items-start gap-3">
+          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-brand/25 bg-brand/10 text-brand-bright">
+            <Calculator className="h-4 w-4" />
+          </span>
+          <div>
+            <h2 className="text-sm font-semibold text-white">Bot income calculator</h2>
+            <p className="mt-0.5 text-xs text-slate-500">
+              Project your daily and total returns for every Recoverly Bot.
+            </p>
+          </div>
+        </div>
+        <IncomeCalculator
+          embedded
+          products={bots.map((b) => ({
+            id: String(b.id),
+            label: b.name,
+            dailyPct: Math.round(((b.daily_min + b.daily_max) / 2) * 100) / 100,
+          }))}
+        />
+      </section>
+
+        <div className="grid gap-4 sm:grid-cols-3">
+          <StatTile label="Available balance" value={money(user.balance)} icon={Wallet} accent="text-neon-cyan" ring="border-neon-cyan/25 bg-neon-cyan/10" sub="Ready to allocate" />
+          <StatTile label="Bot profit" value={money(totalProfit)} icon={TrendingUp} accent="text-neon-lime" ring="border-neon-lime/25 bg-neon-lime/10" sub="Earned across all bots" />
+          <StatTile label="Active positions" value={String(activations.filter((a) => a.status === "active").length)} icon={BotIcon} accent="text-neon-violet" ring="border-neon-violet/25 bg-neon-violet/10" sub={`${activations.length} total`} />
+        </div>
     </div>
   );
 }

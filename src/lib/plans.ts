@@ -23,6 +23,7 @@ export type Plan = {
   payout_frequency: string;
   icon: string;
   status: boolean;
+  kyc_required: boolean;
   created_at: string;
 };
 
@@ -48,13 +49,13 @@ export async function getPlans(featureSlug?: string): Promise<Plan[]> {
                 min_amount::float8 AS min_amount, max_amount::float8 AS max_amount,
                 fixed_amount::float8 AS fixed_amount, duration,
                 daily_min::float8 AS daily_min, daily_max::float8 AS daily_max,
-                unlock_level, payout_frequency, icon, status, created_at
+                unlock_level, payout_frequency, icon, status, kyc_required, created_at
          FROM plans WHERE status = TRUE AND feature_slug = $1 ORDER BY unlock_level ASC, id ASC`
       : `SELECT id, feature_slug, name, tagline, description, amount_type,
                 min_amount::float8 AS min_amount, max_amount::float8 AS max_amount,
                 fixed_amount::float8 AS fixed_amount, duration,
                 daily_min::float8 AS daily_min, daily_max::float8 AS daily_max,
-                unlock_level, payout_frequency, icon, status, created_at
+                unlock_level, payout_frequency, icon, status, kyc_required, created_at
          FROM plans WHERE status = TRUE ORDER BY feature_slug ASC, unlock_level ASC, id ASC`,
     featureSlug ? [featureSlug] : [],
   );
@@ -90,7 +91,7 @@ export async function activatePlan(
                 min_amount::float8 AS min_amount, max_amount::float8 AS max_amount,
                 fixed_amount::float8 AS fixed_amount, duration,
                 daily_min::float8 AS daily_min, daily_max::float8 AS daily_max,
-                unlock_level, payout_frequency, icon, status, created_at
+                unlock_level, payout_frequency, icon, status, kyc_required, created_at
          FROM plans WHERE id = $1 FOR SHARE`,
         [planId],
       );
@@ -112,13 +113,9 @@ export async function activatePlan(
         throw new Error(`Amount must be between ${money(p.min_amount)} and ${money(p.max_amount)}.`);
       }
 
-      const sectorRes = await client.query<{ min_level: number }>(
-        "SELECT min_level FROM sector_settings WHERE slug = $1",
-        [p.feature_slug],
-      );
-      const requiredLevel = sectorRes.rows[0]?.min_level ?? 0;
-      if (requiredLevel > 0 && Number(u.referral_level) < requiredLevel) {
-        throw new Error(`This sector requires loyalty level ${requiredLevel}. Reach level ${requiredLevel} to activate its plans.`);
+      const uRes2 = await client.query<{ kyc_status: string }>("SELECT kyc_status FROM users WHERE id = $1", [userId]);
+      if (p.kyc_required && uRes2.rows[0]?.kyc_status !== "verified") {
+        throw new Error("This plan requires KYC verification. Complete KYC to unlock it.");
       }
       if (Number(u.balance) < amount) throw new Error("Insufficient balance. Deposit funds first.");
 

@@ -34,11 +34,6 @@ export default async function TransfersPage() {
   return (
     <div className="space-y-6">
       {!controls.transfers_enabled && <PausedNotice feature="Internal transfers" />}
-      <div className="grid gap-4 sm:grid-cols-3">
-        <StatTile label="Transfer fee" value={`${feePct}% + ${money(feeFixed)}`} icon={Percent} accent="text-neon-amber" ring="border-neon-amber/25 bg-neon-amber/10" sub="Per transfer" />
-        <StatTile label="Per transfer" value={`${money(min)} – ${money(max)}`} icon={ArrowLeftRight} accent="text-neon-cyan" ring="border-neon-cyan/25 bg-neon-cyan/10" sub="Minimum to maximum" />
-        <StatTile label="24-hour limit" value={money(dailyLimit)} icon={Gauge} accent="text-neon-lime" ring="border-neon-lime/25 bg-neon-lime/10" sub="Rolling window" />
-      </div>
 
       <div className="grid gap-6 lg:grid-cols-[1fr_1.5fr]">
         <div className="neon-card">
@@ -78,6 +73,12 @@ export default async function TransfersPage() {
           )}
         </div>
       </div>
+
+        <div className="grid gap-4 sm:grid-cols-3">
+          <StatTile label="Transfer fee" value={`${feePct}% + ${money(feeFixed)}`} icon={Percent} accent="text-neon-amber" ring="border-neon-amber/25 bg-neon-amber/10" sub="Per transfer" />
+          <StatTile label="Per transfer" value={`${money(min)} – ${money(max)}`} icon={ArrowLeftRight} accent="text-neon-cyan" ring="border-neon-cyan/25 bg-neon-cyan/10" sub="Minimum to maximum" />
+          <StatTile label="24-hour limit" value={money(dailyLimit)} icon={Gauge} accent="text-neon-lime" ring="border-neon-lime/25 bg-neon-lime/10" sub="Rolling window" />
+        </div>
     </div>
   );
 }

@@ -28,10 +28,6 @@ export default async function AdminSupportPage() {
 
   return (
     <div className="space-y-6">
-      <div className="dash-header relative overflow-hidden rounded-3xl border border-white/10 p-5 sm:p-6">
-        <h1 className="mt-1 text-2xl font-bold text-white sm:text-3xl">Support tickets</h1>
-        <p className="mt-1 text-sm text-slate-400">Reply to user enquiries. Every reply creates a notification on the user dashboard.</p>
-      </div>
 
       <section className="neon-card">
         <h2 className="flex items-center gap-2 text-sm font-semibold text-white">

@@ -108,6 +108,20 @@ export async function reviewAmbassadorRequestAction(_prev: ActionState, formData
       "UPDATE users SET ambassador_status = 'ambassador', ambassador_since = COALESCE(ambassador_since, NOW()) WHERE id = $1",
       [req.user_id],
     );
+    {
+      const { getRewardAmounts, grantBonusOnce } = await import("@/lib/bonuses");
+      const rewards = await getRewardAmounts();
+      await grantBonusOnce({
+        userId: req.user_id,
+        reference: `AMBASSADOR-BONUS-${req.user_id}`,
+        category: "bonus",
+        featureSlug: "ambassador",
+        title: "Ambassador welcome bonus",
+        description: "Congratulations on becoming an official Recoverly Ambassador.",
+        amount: rewards.ambassador,
+        link: "/app/bonuses",
+      }).catch(() => {});
+    }
     await notifyUser(req.user_id, {
       kind: "account",
       title: "Welcome, Ambassador",
@@ -151,6 +165,20 @@ export async function setAmbassadorStatusAction(formData: FormData): Promise<voi
       "UPDATE users SET ambassador_status = 'ambassador', ambassador_since = COALESCE(ambassador_since, NOW()) WHERE id = $1",
       [userId],
     );
+    {
+      const { getRewardAmounts, grantBonusOnce } = await import("@/lib/bonuses");
+      const rewards = await getRewardAmounts();
+      await grantBonusOnce({
+        userId,
+        reference: `AMBASSADOR-BONUS-${userId}`,
+        category: "bonus",
+        featureSlug: "ambassador",
+        title: "Ambassador welcome bonus",
+        description: "Congratulations on becoming an official Recoverly Ambassador.",
+        amount: rewards.ambassador,
+        link: "/app/bonuses",
+      }).catch(() => {});
+    }
     await notifyUser(userId, {
       kind: "account",
       title: "Welcome, Ambassador",

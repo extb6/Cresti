@@ -1,16 +1,17 @@
 import Link from "next/link";
-import { Check, Gift, Layers, Lock, Sparkles, Wallet } from "lucide-react";
+import { BadgeCheck, Calculator, Check, Gift, Layers, Lock, Sparkles, Wallet } from "lucide-react";
 import { requireUser } from "@/lib/auth";
 import { getControls } from "@/lib/controls";
 import { PausedNotice } from "@/components/app/PausedNotice";
 import { sql } from "@/lib/db";
-import { getPlans, getSectorSettings, planAmountLabel, featureName, payoutFrequencyLabel, type Plan } from "@/lib/plans";
+import { getPlans, planAmountLabel, featureName, payoutFrequencyLabel, type Plan } from "@/lib/plans";
 import { getUserReferralLevel } from "@/lib/bonuses";
 import { TRADE_SECTORS, getSector } from "@/lib/sectors";
 import { money, statusColor } from "@/lib/format";
 import { daysRemaining, progressPct } from "@/lib/profit";
 import { PlanActivateForm } from "@/components/app/PlanActivateForm";
 import { StatTile } from "@/components/ui/DashboardUI";
+import { IncomeCalculator } from "@/components/site/IncomeCalculator";
 
 export const metadata = { title: "Auto Trading Plans" };
 export const dynamic = "force-dynamic";
@@ -25,7 +26,7 @@ export default async function PlansPage({
   const { feature, plan: focusPlan } = await searchParams;
   const activeFeature = feature && getSector(feature) ? feature : "all";
 
-  const [plans, levelInfo, actsRes, histRes, sectorRows] = await Promise.all([
+  const [plans, levelInfo, actsRes, histRes] = await Promise.all([
     getPlans(activeFeature === "all" ? undefined : activeFeature),
     getUserReferralLevel(user.id),
     sql<{
@@ -44,23 +45,21 @@ export default async function PlansPage({
        WHERE h.user_id = $1 ORDER BY h.id DESC LIMIT 12`,
       [user.id],
     ),
-    getSectorSettings(),
   ]);
 
   const levelName = levelInfo.current?.name;
   const level = levelInfo.current?.level ?? 0;
   const activations = actsRes.rows;
-  const levelBySlug = new Map(sectorRows.map((r) => [r.slug, r.min_level]));
-  const sectorMin = activeFeature === "all" ? 0 : levelBySlug.get(activeFeature) ?? getSector(activeFeature)?.minLevel ?? 0;
+  const kycVerified = user.kyc_status === "verified";
+  const calculatorProducts = plans.map((p) => ({
+    id: String(p.id),
+    label: p.name,
+    dailyPct: Math.round(((p.daily_min + p.daily_max) / 2) * 100) / 100,
+  }));
 
   return (
     <div className="space-y-8">
       {!controls.plans_enabled && <PausedNotice feature="Plan activations" />}
-      <div className="grid gap-4 sm:grid-cols-3">
-        <StatTile label="Available balance" value={money(user.balance)} icon={Wallet} accent="text-brand-bright" ring="border-brand/25 bg-brand/10" sub="Ready to allocate" />
-        <StatTile label="Loyalty level" value={`L${level}${levelName ? ` · ${levelName}` : ""}`} icon={Sparkles} accent="text-neon-violet" ring="border-neon-violet/25 bg-neon-violet/10" sub="Earned via plans, tasks & referrals" />
-        <StatTile label="Active plans" value={String(activations.filter((a) => a.status === "active").length)} icon={Layers} accent="text-neon-cyan" ring="border-neon-cyan/25 bg-neon-cyan/10" sub={`${activations.length} total`} />
-      </div>
 
       <div className="flex gap-2 overflow-x-auto pb-1 no-scrollbar">
         <a
@@ -70,7 +69,6 @@ export default async function PlansPage({
           All sectors
         </a>
         {TRADE_SECTORS.map((s) => {
-          const min = levelBySlug.get(s.slug) ?? s.minLevel;
           return (
             <a
               key={s.slug}
@@ -78,7 +76,6 @@ export default async function PlansPage({
               className={`inline-flex shrink-0 items-center gap-1.5 rounded-xl border px-3.5 py-2 text-xs font-semibold transition ${activeFeature === s.slug ? "border-brand/50 bg-brand/15 text-brand-bright" : "border-white/10 bg-white/[0.03] text-slate-400 hover:text-white"}`}
             >
               {s.name}
-              {min > 0 && <Lock className="h-3 w-3 text-neon-amber" />}
             </a>
           );
         })}
@@ -91,11 +88,6 @@ export default async function PlansPage({
             <p className="mt-0.5 text-xs text-slate-500">{getSector(activeFeature)?.short}</p>
           </div>
           <div className="flex flex-wrap items-center gap-2">
-            {sectorMin > 0 && (
-              <span className={`badge ${level >= sectorMin ? "border-neon-lime/30 bg-neon-lime/10 text-neon-lime" : "border-neon-amber/30 bg-neon-amber/10 text-neon-amber"}`}>
-                <Lock className="mr-1 inline h-3 w-3" /> Requires loyalty level {sectorMin}{level >= sectorMin ? " · unlocked" : ` · you are L${level}`}
-              </span>
-            )}
             <Link href={`/sectors/${activeFeature}`} className="text-xs font-semibold text-brand-bright hover:underline">
               Sector details →
             </Link>
@@ -109,19 +101,18 @@ export default async function PlansPage({
           <p className="mt-3 text-sm text-slate-400">No plans configured for this sector yet.</p>
         </div>
       ) : (
-        <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+        <div className="grid auto-rows-fr items-stretch gap-5 md:grid-cols-2 xl:grid-cols-3">
           {plans.map((p: Plan) => {
             const sector = getSector(p.feature_slug);
             const SectorIcon = sector?.icon ?? Layers;
-            const minLevel = levelBySlug.get(p.feature_slug) ?? sector?.minLevel ?? 0;
-            const locked = minLevel > 0 && level < minLevel;
+            const kycLocked = p.kyc_required && !kycVerified;
             const recommended = /recommended/i.test(p.tagline);
             const focused = focusPlan && Number(focusPlan) === p.id;
             return (
               <div
                 key={p.id}
                 id={`plan-${p.id}`}
-                className={`neon-card flex scroll-mt-24 flex-col ${focused ? "border-brand/60 shadow-[0_0_50px_-18px_rgba(59,140,255,0.7)]" : recommended ? "border-vx-primary/40" : ""}`}
+                className={`neon-card flex h-full scroll-mt-24 flex-col ${focused ? "border-brand/60 shadow-[0_0_50px_-18px_rgba(59,140,255,0.7)]" : recommended ? "border-vx-primary/40" : ""}`}
               >
                 <div className="flex items-start justify-between gap-3">
                   <div className="flex items-center gap-3">
@@ -141,15 +132,15 @@ export default async function PlansPage({
                     <span className="badge shrink-0 border-brand/40 bg-brand/15 text-brand-bright">
                       <Sparkles className="mr-1 inline h-3 w-3" /> Recommended
                     </span>
-                  ) : p.unlock_level > 0 ? (
-                    <span className="badge shrink-0 border-neon-violet/30 bg-neon-violet/10 text-neon-violet">
-                      <Gift className="mr-1 inline h-3 w-3" /> Unlocks L{p.unlock_level}
+                  ) : p.kyc_required ? (
+                    <span className="badge shrink-0 border-neon-amber/30 bg-neon-amber/10 text-neon-amber">
+                      <BadgeCheck className="mr-1 inline h-3 w-3" /> KYC only
                     </span>
                   ) : (
                     <span className="badge shrink-0 border-white/10 bg-white/5 text-slate-300">Open</span>
                   )}
                 </div>
-                <p className="mt-4 text-xs leading-relaxed text-slate-400">{p.tagline || p.description}</p>
+                <p className="mt-4 line-clamp-2 min-h-[2.5rem] text-xs leading-relaxed text-slate-400">{p.tagline || p.description}</p>
                 <div className="mt-4 rounded-xl border border-white/10 bg-black/30 p-3.5">
                   <p className="text-[10px] uppercase tracking-widest text-slate-500">
                     {p.amount_type === "fixed" ? "Fixed amount" : "Allocation range"}
@@ -160,20 +151,20 @@ export default async function PlansPage({
                   <li className="flex items-center gap-2"><Check className="h-3.5 w-3.5 text-neon-lime" /> {p.duration}-day cycle · {p.daily_min}–{p.daily_max}% daily return</li>
                   <li className="flex items-center gap-2"><Check className="h-3.5 w-3.5 text-neon-lime" /> {payoutFrequencyLabel(p.payout_frequency)} · full capital at cycle end</li>
                   {p.unlock_level > 0 ? (
-                    <li className="flex items-center gap-2"><Gift className="h-3.5 w-3.5 text-neon-violet" /> Activating unlocks loyalty level {p.unlock_level} + bonus</li>
+                    <li className="flex items-center gap-2"><Gift className="h-3.5 w-3.5 text-neon-violet" /> Activating upgrades your loyalty level to {p.unlock_level}</li>
                   ) : (
                     <li className="flex items-center gap-2"><Gift className="h-3.5 w-3.5 text-neon-violet" /> Eligible for activation bonuses</li>
                   )}
                 </ul>
                 <div className="mt-auto">
-                  {locked ? (
+                  {kycLocked ? (
                     <div className="mt-5 border-t border-white/10 pt-4">
                       <p className="flex items-start gap-2 rounded-xl border border-neon-amber/25 bg-neon-amber/[0.06] px-3.5 py-3 text-[11px] leading-relaxed text-neon-amber">
                         <Lock className="mt-0.5 h-3.5 w-3.5 shrink-0" />
-                        This sector requires loyalty level {minLevel}. You are currently level {level} — complete missions and refer friends to unlock it.
+                        This plan is reserved for KYC-verified members. Complete KYC verification to unlock it.
                       </p>
-                      <Link href="/app/referrals" className="btn-ghost mt-3 flex w-full items-center justify-center px-4 py-2.5 text-xs">
-                        Level up <Sparkles className="h-3.5 w-3.5" />
+                      <Link href="/app/kyc" className="btn-primary mt-3 flex w-full items-center justify-center px-4 py-2.5 text-xs">
+                        <BadgeCheck className="h-3.5 w-3.5" /> Verify KYC
                       </Link>
                     </div>
                   ) : (
@@ -250,10 +241,32 @@ export default async function PlansPage({
         </section>
       </div>
 
+      <section className="neon-card">
+        <div className="mb-5 flex items-start gap-3">
+          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-brand/25 bg-brand/10 text-brand-bright">
+            <Calculator className="h-4 w-4" />
+          </span>
+          <div>
+            <h2 className="text-sm font-semibold text-white">Income calculator</h2>
+            <p className="mt-0.5 text-xs text-slate-500">
+              Estimate your daily, 30-day and total returns for every plan before you activate.
+            </p>
+          </div>
+        </div>
+        <IncomeCalculator embedded products={calculatorProducts} />
+      </section>
+
       <p className="text-center text-xs text-slate-500">
-        Some sectors require a minimum loyalty level.{" "}
-        <Link href="/app/referrals" className="text-brand-bright hover:underline">Complete loyalty missions</Link> to unlock levels and bonus rewards.
+        All loyalty levels can activate any plan.{" "}
+        <Link href="/app/referrals" className="text-brand-bright hover:underline">Refer friends</Link> to earn loyalty
+        bonuses and higher commission levels.
       </p>
+
+        <div className="grid gap-4 sm:grid-cols-3">
+          <StatTile label="Available balance" value={money(user.balance)} icon={Wallet} accent="text-brand-bright" ring="border-brand/25 bg-brand/10" sub="Ready to allocate" />
+          <StatTile label="Loyalty level" value={`L${level}${levelName ? ` · ${levelName}` : ""}`} icon={Sparkles} accent="text-neon-violet" ring="border-neon-violet/25 bg-neon-violet/10" sub="Earned via plans, tasks & referrals" />
+          <StatTile label="Active plans" value={String(activations.filter((a) => a.status === "active").length)} icon={Layers} accent="text-neon-cyan" ring="border-neon-cyan/25 bg-neon-cyan/10" sub={`${activations.length} total`} />
+        </div>
     </div>
   );
 }

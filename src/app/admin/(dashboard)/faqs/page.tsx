@@ -19,13 +19,6 @@ export default async function AdminFaqsPage({
 
   return (
     <div className="space-y-6">
-      <div className="dash-header relative overflow-hidden rounded-3xl border border-white/10 p-5 sm:p-6">
-        <h1 className="mt-1 text-2xl font-bold text-white">FAQs</h1>
-        <p className="mt-1 max-w-3xl text-sm text-slate-400">
-          Manage the public FAQ page and the FAQ section shown above the blog slider. Use “Show on site” to pick which
-          questions appear on the homepage and other pages.
-        </p>
-      </div>
 
       <div className="grid gap-6 xl:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)]">
         <section className="neon-card min-w-0">

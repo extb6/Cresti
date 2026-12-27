@@ -5,6 +5,8 @@ import { getSettings } from "@/lib/settings";
 import { EMAIL_EVENTS, type EmailEvent } from "@/lib/email-templates";
 import { EmailConfigForm } from "@/components/admin/EmailConfigForm";
 import { EmailTemplateGallery } from "@/components/admin/EmailTemplateGallery";
+import { CampaignRunForm } from "@/components/admin/CampaignRunForm";
+import { getCampaignFeatures } from "@/lib/campaign";
 
 export const metadata = { title: "Admin · Email Flow" };
 export const dynamic = "force-dynamic";
@@ -18,20 +20,15 @@ export default async function AdminEmailsPage() {
     ),
   ]);
   const logs = logsRes.rows;
+  const campaignFeatures = getCampaignFeatures();
+  const campaignIndex = Math.max(0, Number(settings.weekly_campaign_index || 0)) % campaignFeatures.length;
+  const campaignNext = campaignFeatures[campaignIndex];
+  const campaignLast = settings.weekly_campaign_last || "never";
   const sent = logs.filter((l) => l.status === "sent").length;
   const provider = process.env.RESEND_API_KEY || settings.resend_api_key ? "Resend" : process.env.SMTP_HOST || settings.smtp_host ? "SMTP" : "Outbox (no provider configured)";
 
   return (
     <div className="space-y-6">
-      <div className="dash-header relative overflow-hidden rounded-3xl border border-white/10 p-5 sm:p-6">
-        <h1 className="mt-1 text-2xl font-bold text-white sm:text-3xl">Email flow &amp; templates</h1>
-        <p className="mt-1 max-w-3xl text-sm text-slate-400">
-          {Object.keys(EMAIL_EVENTS).length} premium event templates with the Recoverly logo perfectly sized and aligned.
-          Deposit and withdrawal requests route to the operations inbox and send the member a receipt; every referral,
-          plan, bot, trade, security and account event is dispatched automatically. Member emails include the referral
-          programme banner and live reward amounts.
-        </p>
-      </div>
 
       {provider.startsWith("Outbox") && (
         <div className="rounded-2xl border border-neon-amber/30 bg-neon-amber/[0.06] px-4 py-3.5 text-xs leading-relaxed text-neon-amber">

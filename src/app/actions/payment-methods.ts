@@ -46,6 +46,8 @@ export async function savePaymentMethodAction(_prev: ActionState, formData: Form
   const minAmount = Number(formData.get("min_amount") ?? 10);
   const maxAmount = Number(formData.get("max_amount") ?? 100000);
   const feePct = Number(formData.get("fee_pct") ?? 0);
+  const rateLabel = String(formData.get("rate_label") || "").trim().slice(0, 120);
+  const secureLabel = String(formData.get("secure_label") || "").trim().slice(0, 120);
   const autoApprove = formData.get("auto_approve") === "true";
   const status = formData.get("status") !== "false";
 
@@ -78,12 +80,12 @@ export async function savePaymentMethodAction(_prev: ActionState, formData: Form
         `UPDATE payment_methods
          SET category = $1, processing = $2, name = $3, currency = $4, network = $5, details = $6,
              instructions = $7, min_amount = $8, max_amount = $9, fee_pct = $10, icon = $11,
-             auto_approve = $12, status = $13, updated_at = NOW()
-         WHERE id = $14`,
+             auto_approve = $12, status = $13, rate_label = $14, secure_label = $15, updated_at = NOW()
+         WHERE id = $16`,
         [
           category, processing, name, currency, network, details, instructions,
           minAmount.toFixed(2), maxAmount.toFixed(2), feePct.toFixed(2), validIcon(icon),
-          processing === "automatic" && autoApprove, status, id,
+          processing === "automatic" && autoApprove, status, rateLabel, secureLabel, id,
         ],
       );
     } else {
@@ -91,12 +93,12 @@ export async function savePaymentMethodAction(_prev: ActionState, formData: Form
       await sql(
         `INSERT INTO payment_methods
            (direction, category, processing, name, slug, currency, network, details, instructions,
-            min_amount, max_amount, fee_pct, icon, auto_approve, status, sort)
-         VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16)`,
+            min_amount, max_amount, fee_pct, icon, auto_approve, status, sort, rate_label, secure_label)
+         VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18)`,
         [
           direction, category, processing, name, slug, currency, network, details, instructions,
           minAmount.toFixed(2), maxAmount.toFixed(2), feePct.toFixed(2), validIcon(icon),
-          processing === "automatic" && autoApprove, status, nextSort,
+          processing === "automatic" && autoApprove, status, nextSort, rateLabel, secureLabel,
         ],
       );
     }

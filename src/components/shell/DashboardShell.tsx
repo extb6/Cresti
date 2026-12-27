@@ -18,6 +18,7 @@ import {
   LogOut,
   Megaphone,
   Menu,
+  Share2,
   ShieldCheck,
   UserRound,
   Wallet,
@@ -618,6 +619,25 @@ export function DashboardShell({
                   <LogOut className="h-4 w-4" /> Log out
                 </button>
               </form>
+              {!isAdminMode && (
+                <Link
+                  href="/app/referrals"
+                  className="group mt-2.5 block overflow-hidden rounded-2xl border border-neon-lime/25 bg-gradient-to-br from-neon-lime/[0.14] via-ink-900/80 to-ink-900/80 p-3.5 transition hover:border-neon-lime/50"
+                >
+                  <div className="flex items-center gap-2">
+                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-neon-lime/30 bg-neon-lime/10 text-neon-lime">
+                      <Share2 className="h-4 w-4" />
+                    </span>
+                    <div className="min-w-0">
+                      <p className="text-[13px] font-semibold text-white">Referral programme</p>
+                      <p className="text-[11px] text-slate-400">Invite friends &amp; earn commissions</p>
+                    </div>
+                  </div>
+                  <span className="mt-3 flex w-full items-center justify-center gap-1.5 rounded-xl bg-neon-lime/15 px-3 py-2 text-[12px] font-semibold text-neon-lime transition group-hover:bg-neon-lime/25">
+                    Invite &amp; earn <ArrowRight className="h-3.5 w-3.5" />
+                  </span>
+                </Link>
+              )}
             </div>
           </aside>
         </div>

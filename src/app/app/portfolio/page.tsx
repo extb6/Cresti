@@ -84,12 +84,6 @@ export default async function TradePortfolioPage() {
         </div>
       )}
 
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <StatTile label="Available balance" value={money(balance)} icon={Wallet} accent="text-brand-bright" ring="border-brand/25 bg-brand/10" sub="Ready to trade" />
-        <StatTile label="Open trades" value={String(active.length)} icon={PieChart} accent="text-neon-cyan" ring="border-neon-cyan/25 bg-neon-cyan/10" sub={`${money(activeStake)} staked`} />
-        <StatTile label="Profit accruing" value={money(accrued)} icon={TrendingUp} accent="text-neon-lime" ring="border-neon-lime/25 bg-neon-lime/10" sub="Across open trades" />
-        <StatTile label="Lifetime payouts" value={money(lifetime)} icon={CheckCircle2} accent="text-neon-violet" ring="border-neon-violet/25 bg-neon-violet/10" sub={`${completed} settled trades`} />
-      </div>
 
       {/* Trade accounts */}
       <div className="grid gap-5 lg:grid-cols-3">
@@ -214,6 +208,13 @@ export default async function TradePortfolioPage() {
           </div>
         )}
       </Panel>
+
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <StatTile label="Available balance" value={money(balance)} icon={Wallet} accent="text-brand-bright" ring="border-brand/25 bg-brand/10" sub="Ready to trade" />
+          <StatTile label="Open trades" value={String(active.length)} icon={PieChart} accent="text-neon-cyan" ring="border-neon-cyan/25 bg-neon-cyan/10" sub={`${money(activeStake)} staked`} />
+          <StatTile label="Profit accruing" value={money(accrued)} icon={TrendingUp} accent="text-neon-lime" ring="border-neon-lime/25 bg-neon-lime/10" sub="Across open trades" />
+          <StatTile label="Lifetime payouts" value={money(lifetime)} icon={CheckCircle2} accent="text-neon-violet" ring="border-neon-violet/25 bg-neon-violet/10" sub={`${completed} settled trades`} />
+        </div>
     </div>
   );
 }

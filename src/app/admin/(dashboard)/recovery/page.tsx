@@ -38,13 +38,6 @@ export default async function AdminRecoveryPage() {
 
   return (
     <div className="space-y-6">
-      <div className="dash-header relative overflow-hidden rounded-3xl border border-white/10 p-5 sm:p-6">
-        <h1 className="mt-1 text-2xl font-bold text-white">Fund recovery</h1>
-        <p className="mt-1 max-w-3xl text-sm text-slate-400">
-          Configure the data-mining fee, payment wallet and working-day targets, then review requests, confirm fee
-          payments and complete recoveries. Every status change notifies the user in-app and by email.
-        </p>
-      </div>
 
       <div className="grid gap-4 sm:grid-cols-3">
         {[

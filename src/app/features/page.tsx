@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { pageMetadata } from "@/lib/seo";
-import { ArrowRight, ArrowUpRight, Check } from "lucide-react";
+import { ArrowRight, ArrowUpRight, BadgeCheck, Check, Crown, Users } from "lucide-react";
 import { Navbar } from "@/components/site/Navbar";
 import { Footer } from "@/components/site/Footer";
 import { SiteExtras } from "@/components/site/SiteExtras";
@@ -113,6 +113,60 @@ export default async function FeaturesPage() {
                 </div>
               </div>
             ))}
+          </div>
+        </section>
+
+        <section className="border-t border-white/[0.06] py-16 sm:py-20">
+          <div className="container-x">
+            <div className="mb-6 flex items-center gap-3">
+              <span className="h-2 w-2 rounded-full" style={{ background: "#22d3ee" }} />
+              <h2 className="text-xl font-semibold tracking-[-0.02em] text-white sm:text-2xl">Accounts &amp; rewards</h2>
+              <span className="font-mono text-[11px] uppercase tracking-wider text-slate-500">3 features</span>
+              <span className="hidden h-px flex-1 bg-gradient-to-r from-white/10 to-transparent sm:block" />
+            </div>
+            <div className="grid gap-4 md:grid-cols-3">
+              {[
+                {
+                  href: "/features/joint-accounts",
+                  name: "Joint Accounts",
+                  icon: Users,
+                  accent: "#22d3ee",
+                  body: "Pool two or more members into one joint wallet, start plans together, split profits equally and chat live with your members.",
+                },
+                {
+                  href: "/features/kyc-verification",
+                  name: "KYC Verification",
+                  icon: BadgeCheck,
+                  accent: "#a3e635",
+                  body: "Verify your identity once to unlock gated features, receive a verification reward and access the ambassador programme.",
+                },
+                {
+                  href: "/features/ambassador-programme",
+                  name: "Ambassador Programme",
+                  icon: Crown,
+                  accent: "#fbbf24",
+                  body: "Earn a joining bonus, share your referral link and grow commissions as a verified brand ambassador.",
+                },
+              ].map((item) => (
+                <Link key={item.href} href={item.href} className="card card-hover group relative flex h-full flex-col overflow-hidden p-6">
+                  <div
+                    className="pointer-events-none absolute -right-16 -top-16 h-40 w-40 rounded-full opacity-20 blur-3xl transition-opacity group-hover:opacity-35"
+                    style={{ background: item.accent }}
+                  />
+                  <span
+                    className="relative flex h-11 w-11 items-center justify-center rounded-2xl border"
+                    style={{ borderColor: `${item.accent}35`, background: `${item.accent}14`, color: item.accent }}
+                  >
+                    <item.icon className="h-5 w-5" />
+                  </span>
+                  <h3 className="relative mt-5 text-lg font-semibold tracking-[-0.02em] text-white">{item.name}</h3>
+                  <p className="relative mt-2 flex-1 text-sm leading-relaxed text-slate-400">{item.body}</p>
+                  <span className="relative mt-5 inline-flex items-center gap-1.5 text-xs font-semibold text-slate-300 transition-all group-hover:gap-2.5 group-hover:text-brand-bright">
+                    Explore {item.name} <ArrowUpRight className="h-3.5 w-3.5" />
+                  </span>
+                </Link>
+              ))}
+            </div>
           </div>
         </section>
 

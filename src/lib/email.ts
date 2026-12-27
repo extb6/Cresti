@@ -233,13 +233,10 @@ export async function sendEventEmail(input: SendEmailInput): Promise<string> {
     // Enrich member emails with the live referral promotion and, for the welcome
     // email, company highlights + starter plans that link to the plans page.
     let referral: EmailReferralPromo | null = null;
-    if (!meta.internal) {
+    if (!meta.internal && input.event === "welcome") {
       const promo = await loadReferralPromo(settings, baseUrl).catch(() => null);
       if (promo) {
         referral = { ...promo };
-        if (input.userId && input.event.startsWith("referral_")) {
-          referral.progress = await loadReferralProgress(input.userId, promo.levels);
-        }
       }
     }
     const isWelcome = input.event === "welcome";

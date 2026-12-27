@@ -10,13 +10,6 @@ export default async function AdminSettingsPage() {
 
   return (
     <div className="space-y-6">
-      <div className="dash-header relative overflow-hidden rounded-3xl border border-white/10 p-5 sm:p-6">
-        <h1 className="mt-1 text-2xl font-bold text-white">Fees &amp; limits</h1>
-        <p className="mt-1 max-w-2xl text-sm text-slate-400">
-          These values are stored in the database and applied immediately to new trades, deposits and withdrawals —
-          no redeploy required.
-        </p>
-      </div>
 
       <section className="neon-card max-w-3xl p-5 sm:p-6">
         <SettingsForm

@@ -25,6 +25,21 @@ export async function reviewKycAction(_prev: ActionState, formData: FormData): P
   await sql("UPDATE kyc_submissions SET status = $1, reason = $2, reviewed_at = NOW() WHERE id = $3", [decision, reason, id]);
   await sql("UPDATE users SET kyc_status = $1 WHERE id = $2", [decision, submission.user_id]);
 
+  if (decision === "verified") {
+    const { getRewardAmounts, grantBonusOnce } = await import("@/lib/bonuses");
+    const rewards = await getRewardAmounts();
+    await grantBonusOnce({
+      userId: submission.user_id,
+      reference: `KYC-BONUS-${submission.user_id}`,
+      category: "bonus",
+      featureSlug: "kyc",
+      title: "KYC verification reward",
+      description: "Identity verified — welcome bonus credited to your bonus balance.",
+      amount: rewards.kyc,
+      link: "/app/bonuses",
+    }).catch(() => {});
+  }
+
   await notifyUser(submission.user_id, {
     kind: "account",
     title: decision === "verified" ? "KYC approved" : "KYC declined",
@@ -59,6 +74,20 @@ export async function setKycStatusAction(_prev: ActionState, formData: FormData)
     return { error: "Invalid KYC status." };
   }
   await sql("UPDATE users SET kyc_status = $1 WHERE id = $2", [decision, userId]);
+  if (decision === "verified") {
+    const { getRewardAmounts, grantBonusOnce } = await import("@/lib/bonuses");
+    const rewards = await getRewardAmounts();
+    await grantBonusOnce({
+      userId,
+      reference: `KYC-BONUS-${userId}`,
+      category: "bonus",
+      featureSlug: "kyc",
+      title: "KYC verification reward",
+      description: "Identity verified — welcome bonus credited to your bonus balance.",
+      amount: rewards.kyc,
+      link: "/app/bonuses",
+    }).catch(() => {});
+  }
   if (decision === "verified" || decision === "rejected") {
     await notifyUser(userId, {
       kind: "account",

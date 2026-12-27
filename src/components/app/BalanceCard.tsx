@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Bot, Sprout, TrendingUp, type LucideIcon } from "lucide-react";
+import { BadgeCheck, Bot, Sprout, TrendingUp, type LucideIcon } from "lucide-react";
 import { money } from "@/lib/format";
 
 type Pt = { x: number; y: number };
@@ -33,11 +33,13 @@ export function BalanceCard({
   balance,
   netFlow,
   trend,
+  kycStatus = "verified",
 }: {
   balance: number;
   netFlow: number;
   /** Daily balance points for the last 7 days, ending with the current balance. */
   trend: number[];
+  kycStatus?: string;
 }) {
   const width = 720;
   const height = 190;
@@ -68,6 +70,21 @@ export function BalanceCard({
       <div aria-hidden className="pointer-events-none absolute -right-8 -top-28 h-[310px] w-[310px] rounded-full border border-white/[0.06]" />
       <div aria-hidden className="pointer-events-none absolute -right-20 -top-36 h-[200px] w-[200px] rounded-full bg-neon-violet/15 blur-2xl" />
       <div aria-hidden className="pointer-events-none absolute -bottom-28 -left-24 h-64 w-64 rounded-full bg-brand/20 blur-3xl" />
+
+      {/* KYC badge pinned on top of the available balance card until verification is complete */}
+      {kycStatus !== "verified" && (
+        <Link
+          href="/app/kyc"
+          className="absolute right-4 top-4 z-20 inline-flex items-center gap-1.5 rounded-full border border-neon-amber/45 bg-ink-950/85 px-3 py-1.5 text-[11px] font-semibold text-neon-amber shadow-[0_0_24px_-6px_rgba(251,191,36,0.8)] backdrop-blur transition hover:border-neon-amber/80 hover:bg-ink-950 sm:right-6 sm:top-5"
+        >
+          <span className="relative flex h-1.5 w-1.5">
+            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-neon-amber opacity-75" />
+            <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-neon-amber" />
+          </span>
+          <BadgeCheck className="h-3.5 w-3.5" />
+          {kycStatus === "pending" ? "KYC pending" : kycStatus === "rejected" ? "KYC declined — resubmit" : "Verify KYC"}
+        </Link>
+      )}
 
       <div className="relative">
         <div className="flex items-center gap-2.5">

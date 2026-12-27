@@ -22,6 +22,7 @@ export type PlanValues = {
   payout_frequency: string;
   icon: string;
   status: boolean;
+  kyc_required?: boolean;
 };
 
 export function PlanForm({
@@ -148,10 +149,16 @@ export function PlanForm({
 
       <ImageUpload name="icon" value={initial?.icon || ""} label="Plan icon / image" />
 
-      <label className="flex items-center gap-2 text-xs text-slate-300">
-        <input type="checkbox" name="status" defaultChecked={initial ? initial.status : true} className="h-4 w-4 accent-brand" />
-        Active (visible to users)
-      </label>
+      <div className="flex flex-wrap gap-5">
+        <label className="flex items-center gap-2 text-xs text-slate-300">
+          <input type="checkbox" name="status" defaultChecked={initial ? initial.status : true} className="h-4 w-4 accent-brand" />
+          Active (visible to users)
+        </label>
+        <label className="flex items-center gap-2 text-xs text-slate-300">
+          <input type="checkbox" name="kyc_required" defaultChecked={Boolean(initial?.kyc_required)} className="h-4 w-4 accent-brand" />
+          Require KYC verification to activate
+        </label>
+      </div>
 
       <div className="flex flex-wrap items-center gap-3">
         <button type="submit" disabled={pending} className="btn-primary px-5 py-2.5 text-xs">

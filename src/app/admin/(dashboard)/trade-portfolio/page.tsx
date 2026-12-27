@@ -43,14 +43,6 @@ export default async function AdminTradePortfolioPage() {
 
   return (
     <div className="space-y-6">
-      <div className="dash-header relative overflow-hidden rounded-3xl border border-white/10 p-5 sm:p-6">
-        <h1 className="mt-1 text-2xl font-bold text-white">Forex, Margin &amp; Futures accounts</h1>
-        <p className="mt-1 max-w-3xl text-sm text-slate-400">
-          Configure activation thresholds, stake limits, durations and the platform fee. Each trade earns a hidden random
-          return between 2% and 5% that accrues over its duration; at settlement the fee is deducted and principal plus
-          profit is credited to the trader.
-        </p>
-      </div>
 
       <div className="grid gap-4 sm:grid-cols-4">
         {[

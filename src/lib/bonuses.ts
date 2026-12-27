@@ -337,8 +337,7 @@ export async function settleBonusRewards(
   return result;
 }
 
-export async function getBonusSummary(userId: number) {
-  const res = await sql<{
+export async function getBonusSummary(userId: number) {  const res = await sql<{
     bonus_balance: string;
     total_earned: string;
     total_transferred: string;
@@ -361,4 +360,54 @@ export async function getBonusSummary(userId: number) {
     availableCount: Number(r?.available_count ?? 0),
     referralEarned: Number(r?.referral_earned ?? 0),
   };
+}
+
+/** Admin-configurable one-time reward amounts (settings keys). */
+export async function getRewardAmounts(): Promise<{
+  kyc: number;
+  joint: number;
+  ambassador: number;
+  depositCashback: number;
+}> {
+  const { getSettings, numSetting } = await import("./settings");
+  const s = await getSettings();
+  return {
+    kyc: numSetting(s, "bonus_kyc", 10),
+    joint: numSetting(s, "bonus_joint", 60),
+    ambassador: numSetting(s, "bonus_ambassador", 100),
+    depositCashback: numSetting(s, "bonus_deposit_cashback", 3),
+  };
+}
+
+/**
+ * Grant a one-time bonus identified by a unique reference. Safe to call from
+ * multiple code paths — the reward is only created once per reference.
+ */
+export async function grantBonusOnce(input: {
+  userId: number;
+  reference: string;
+  category: string;
+  featureSlug?: string;
+  title: string;
+  description?: string;
+  amount: number;
+  link?: string;
+}): Promise<number | null> {
+  const amount = Math.round(Number(input.amount) * 100) / 100;
+  if (!Number.isFinite(amount) || amount <= 0) return null;
+  const existing = await sql(
+    "SELECT id FROM bonus_rewards WHERE user_id = $1 AND reference = $2 LIMIT 1",
+    [input.userId, input.reference],
+  );
+  if ((existing.rowCount ?? 0) > 0) return null;
+  return grantBonus({
+    userId: input.userId,
+    category: input.category,
+    featureSlug: input.featureSlug ?? "",
+    title: input.title,
+    description: input.description ?? "",
+    amount,
+    reference: input.reference,
+    link: input.link ?? "/app/bonuses",
+  });
 }

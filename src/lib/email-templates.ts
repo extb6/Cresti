@@ -63,7 +63,9 @@ export type EmailEvent =
   | "ambassador_approved"
   | "ambassador_declined"
   | "ambassador_downgraded"
-  | "ambassador_task";
+  | "ambassador_task"
+  | "joint_invite"
+  | "feature_campaign";
 
 export type EmailEventMeta = {
   label: string;
@@ -664,7 +666,29 @@ export const EMAIL_EVENTS: Record<EmailEvent, EmailEventMeta> = {
     headline: "A new ambassador task is live.",
     intro: "Check your Ambassador hub for the latest tasks, rewards and progress.",
     ctaLabel: "Open Ambassador hub",
-    ctaHref: "/app/ambassador",
+    ctaHref: "/app/ambassador/verify",
+  },
+  joint_invite: {
+    label: "Joint account invitation",
+    category: "Account",
+    badge: "JOINT ACCOUNT",
+    accent: "#22d3ee",
+    headline: "You have been invited to a joint account.",
+    intro:
+      "Combine your funds with another member, start plans together, track shared earnings and chat live to make every decision as a team.",
+    ctaLabel: "Review invitation",
+    ctaHref: "/app/joint",
+  },
+  feature_campaign: {
+    label: "Weekly feature spotlight",
+    category: "Earnings",
+    badge: "FEATURE SPOTLIGHT",
+    accent: "#3b8cff",
+    headline: "This week's feature on Recoverly.",
+    intro:
+      "Every week we spotlight one Recoverly feature so you can get more from your account. Here is how this week's feature works and how it can benefit you.",
+    ctaLabel: "Try it now",
+    ctaHref: "/app",
   },
 };
 
@@ -924,7 +948,7 @@ export function renderEmailHtml(input: RenderEmailInput): string {
   const ctaHref = escapeHtml(absoluteUrl(input.baseUrl, input.ctaHref || meta.ctaHref));
   const footnote = escapeHtml(input.footnote || "This message was sent to you because of activity on your Recoverly account.");
   const preheader = escapeHtml((input.intro || meta.intro).replace(/\s+/g, " ").slice(0, 150));
-  const showPromo = Boolean(input.referral) && !meta.internal;
+  const showPromo = Boolean(input.referral) && !meta.internal && input.event === "welcome";
 
   const messageBlock = input.message
     ? `<tr><td style="padding:0 0 18px;">
@@ -1051,7 +1075,7 @@ export function renderEmailText(input: RenderEmailInput): string {
   }
   const ctaLabel = input.ctaLabel || meta.ctaLabel;
   lines.push("", `${ctaLabel}: ${absoluteUrl(input.baseUrl, input.ctaHref || meta.ctaHref)}`);
-  if (input.referral && !meta.internal) {
+  if (input.referral && !meta.internal && input.event === "welcome") {
     const r = input.referral;
     lines.push(
       "",

@@ -17,6 +17,8 @@ export const DEFAULT_DEPOSIT_METHODS = DEPOSIT_METHODS.map((m, i) => ({
   min_amount: 10,
   max_amount: 100000,
   fee_pct: 0,
+  rate_label: "",
+  secure_label: "",
   icon: m.icon,
   auto_approve: false,
   sort: i,
@@ -35,6 +37,8 @@ export const DEFAULT_WITHDRAWAL_METHODS = DEPOSIT_METHODS.map((m, i) => ({
   min_amount: 20,
   max_amount: 100000,
   fee_pct: 0,
+  rate_label: "",
+  secure_label: "",
   icon: m.icon,
   auto_approve: false,
   sort: i,
@@ -46,7 +50,7 @@ export async function getPaymentMethods(direction: PaymentDirection, includeInac
     const res = await sql<PaymentMethod>(
       `SELECT id, direction, category, processing, name, slug, currency, network, details, instructions,
               min_amount::float8 AS min_amount, max_amount::float8 AS max_amount,
-              fee_pct::float8 AS fee_pct, icon, auto_approve, status, sort
+              fee_pct::float8 AS fee_pct, rate_label, secure_label, icon, auto_approve, status, sort
        FROM payment_methods
        WHERE direction = $1 ${includeInactive ? "" : "AND status = TRUE"}
        ORDER BY sort ASC, id ASC`,

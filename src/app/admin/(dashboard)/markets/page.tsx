@@ -29,12 +29,6 @@ export default async function AdminMarketsPage() {
   return (
     <div className="space-y-6">
       <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
-        <div className="dash-header relative overflow-hidden rounded-3xl border border-white/10 p-5 sm:p-6">
-          <h1 className="mt-1 text-2xl font-bold text-white">Markets</h1>
-          <p className="mt-1 text-sm text-slate-400">
-            Close a market to block new orders immediately, or feature it on the public markets page.
-          </p>
-        </div>
         <div className="flex gap-2 font-mono text-[11px] text-slate-400">
           <span className="rounded-full border border-white/10 bg-white/[0.03] px-3 py-1">{enabled}/{total} open</span>
           <span className="rounded-full border border-white/10 bg-white/[0.03] px-3 py-1">{featured} featured</span>

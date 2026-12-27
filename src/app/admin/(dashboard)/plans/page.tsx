@@ -28,7 +28,7 @@ export default async function AdminPlansPage({
               min_amount::float8 AS min_amount, max_amount::float8 AS max_amount,
               fixed_amount::float8 AS fixed_amount, duration,
               daily_min::float8 AS daily_min, daily_max::float8 AS daily_max,
-              unlock_level, payout_frequency, icon, status
+              unlock_level, payout_frequency, icon, status, kyc_required
        FROM plans ORDER BY feature_slug ASC, unlock_level ASC, id ASC`,
     ),
     sql<BotValues>(
@@ -49,13 +49,6 @@ export default async function AdminPlansPage({
 
   return (
     <div className="space-y-6">
-      <div className="dash-header relative overflow-hidden rounded-3xl border border-white/10 p-5 sm:p-6">
-        <h1 className="mt-1 text-2xl font-bold text-white sm:text-3xl">Plans &amp; Recoverly Bots</h1>
-        <p className="mt-1 max-w-3xl text-sm text-slate-400">
-          Configure amounts, payout frequency (daily, weekly or monthly), the loyalty level a plan unlocks automatically and custom icons.
-          Referral levels never lock plans — they are rewards users earn by activating plans or completing missions.
-        </p>
-      </div>
 
       <div className="flex gap-2">
         <a href="/admin/plans?tab=plans" className={`rounded-xl border px-4 py-2 text-xs font-semibold transition ${activeTab === "plans" ? "border-brand/50 bg-brand/15 text-brand-bright" : "border-white/10 bg-white/[0.03] text-slate-400 hover:text-white"}`}>
@@ -102,11 +95,16 @@ export default async function AdminPlansPage({
                         <span className="block font-sans text-[10px] uppercase tracking-wider text-slate-500">{p.payout_frequency} payouts</span>
                       </td>
                       <td className="py-3">
-                        {p.unlock_level > 0 ? (
-                          <span className="badge border-neon-violet/30 bg-neon-violet/10 text-neon-violet">Unlocks L{p.unlock_level}</span>
-                        ) : (
-                          <span className="badge border-white/10 bg-white/5 text-slate-400">Open</span>
-                        )}
+                        <div className="flex flex-wrap gap-1">
+                          {p.unlock_level > 0 ? (
+                            <span className="badge border-neon-violet/30 bg-neon-violet/10 text-neon-violet">Unlocks L{p.unlock_level}</span>
+                          ) : (
+                            <span className="badge border-white/10 bg-white/5 text-slate-400">Open</span>
+                          )}
+                          {p.kyc_required && (
+                            <span className="badge border-neon-amber/30 bg-neon-amber/10 text-neon-amber">KYC only</span>
+                          )}
+                        </div>
                       </td>
                       <td className="py-3 text-right">
                         <div className="inline-flex gap-1">
