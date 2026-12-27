@@ -47,7 +47,7 @@ export default async function AdminBlogPage({
                   </div>
                   <div className="flex shrink-0 flex-wrap items-center gap-1.5">
                     {p.status === "published" && (
-                      <Link href={`/blog/${p.slug}`} target="_blank" className="inline-flex items-center gap-1 rounded-lg border border-white/10 bg-white/5 px-2.5 py-1.5 text-[11px] font-semibold text-slate-300 hover:text-white">
+                      <Link href={`/blog/${p.slug}`} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 rounded-lg border border-white/10 bg-white/5 px-2.5 py-1.5 text-[11px] font-semibold text-slate-300 hover:text-white">
                         <ExternalLink className="h-3 w-3" /> View
                       </Link>
                     )}

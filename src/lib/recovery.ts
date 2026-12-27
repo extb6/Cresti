@@ -100,7 +100,6 @@ export function buildRecoveryProgress(req: RecoveryRequest, now = Date.now()): {
   daysLeft: number;
 } {
   const daysTotal = req.source === "internal" ? 3 : 5;
-  const created = new Date(req.created_at).getTime();
   const started = req.started_at ? new Date(req.started_at).getTime() : null;
   const due = req.due_at ? new Date(req.due_at).getTime() : null;
 

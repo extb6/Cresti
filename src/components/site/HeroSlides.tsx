@@ -16,7 +16,7 @@ const FEATURE_ICONS: LucideIcon[] = [Zap, TrendingUp, Percent, ShieldCheck, Brai
 const FEATURE_COLORS = [
   "text-vx-primary bg-vx-primary/15",
   "text-vx-accent bg-vx-accent/15",
-  "text-sky-400 bg-sky-400/15",
+  "text-cyan-400 bg-cyan-400/15",
   "text-emerald-400 bg-emerald-400/15",
   "text-amber-400 bg-amber-400/15",
   "text-rose-400 bg-rose-400/15",

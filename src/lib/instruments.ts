@@ -40,7 +40,7 @@ export const CATEGORY_META: Record<
     label: "Stocks",
     blurb: "Fractional ownership in listed companies, long or short.",
     feature: "stocks",
-    color: "#5ba8ff",
+    color: "#22d3ee",
     icon: "candlestick",
   },
   ETFs: {
@@ -54,7 +54,7 @@ export const CATEGORY_META: Record<
     label: "Bonds",
     blurb: "Government and corporate credit with defined income.",
     feature: "bonds",
-    color: "#a3e635",
+    color: "#34f0a8",
     icon: "landmark",
   },
   Commodities: {
@@ -68,21 +68,21 @@ export const CATEGORY_META: Record<
     label: "Crypto",
     blurb: "Digital assets trading 24/7 with deep liquidity.",
     feature: "crypto-assets",
-    color: "#a855f7",
+    color: "#2dd4bf",
     icon: "bitcoin",
   },
   Forex: {
     label: "Forex",
     blurb: "Major currency pairs with pip-precision pricing.",
     feature: "forex-trading",
-    color: "#2dd4a7",
+    color: "#10d98c",
     icon: "globe",
   },
   Futures: {
     label: "Futures",
     blurb: "Leveraged contracts on indices, energy, metals and rates.",
     feature: "futures-trading",
-    color: "#f472b6",
+    color: "#5eead4",
     icon: "timer",
   },
 };
@@ -104,7 +104,7 @@ export const INSTRUMENTS: Instrument[] = [
     volatility: 0.018,
     baseVolume: 38_400_000_000,
     marketCap: 1_820_000_000_000,
-    color: "#F7931A",
+    color: "#fbbf24",
     maxLeverage: 10,
     contract: "1 BTC",
     description:
@@ -130,7 +130,7 @@ export const INSTRUMENTS: Instrument[] = [
     volatility: 0.022,
     baseVolume: 19_200_000_000,
     marketCap: 410_000_000_000,
-    color: "#7C8CF8",
+    color: "#2dd4bf",
     maxLeverage: 10,
     contract: "1 ETH",
     description:
@@ -156,7 +156,7 @@ export const INSTRUMENTS: Instrument[] = [
     volatility: 0.028,
     baseVolume: 3_800_000_000,
     marketCap: 64_000_000_000,
-    color: "#A06BFF",
+    color: "#2dd4bf",
     maxLeverage: 10,
     contract: "1 SOL",
     description:
@@ -182,7 +182,7 @@ export const INSTRUMENTS: Instrument[] = [
     volatility: 0.016,
     baseVolume: 1_700_000_000,
     marketCap: 88_000_000_000,
-    color: "#F3BA2F",
+    color: "#fbbf24",
     maxLeverage: 10,
     contract: "1 BNB",
     description:
@@ -208,7 +208,7 @@ export const INSTRUMENTS: Instrument[] = [
     volatility: 0.026,
     baseVolume: 1_600_000_000,
     marketCap: 31_000_000_000,
-    color: "#6B8AFF",
+    color: "#22d3ee",
     maxLeverage: 10,
     contract: "1 XRP",
     description:
@@ -234,7 +234,7 @@ export const INSTRUMENTS: Instrument[] = [
     volatility: 0.024,
     baseVolume: 620_000_000,
     marketCap: 9_800_000_000,
-    color: "#4C7DFF",
+    color: "#22d3ee",
     maxLeverage: 10,
     contract: "1 LINK",
     description:
@@ -260,7 +260,7 @@ export const INSTRUMENTS: Instrument[] = [
     volatility: 0.027,
     baseVolume: 480_000_000,
     marketCap: 12_400_000_000,
-    color: "#E84142",
+    color: "#ff6b7a",
     maxLeverage: 10,
     contract: "1 AVAX",
     description:
@@ -286,7 +286,7 @@ export const INSTRUMENTS: Instrument[] = [
     volatility: 0.032,
     baseVolume: 1_100_000_000,
     marketCap: 22_000_000_000,
-    color: "#C2A633",
+    color: "#fbbf24",
     maxLeverage: 5,
     contract: "1 DOGE",
     description:
@@ -314,7 +314,7 @@ export const INSTRUMENTS: Instrument[] = [
     volatility: 0.011,
     baseVolume: 48_000_000,
     marketCap: 3_100_000_000_000,
-    color: "#8BC53F",
+    color: "#34f0a8",
     maxLeverage: 5,
     contract: "1 share",
     description:
@@ -340,7 +340,7 @@ export const INSTRUMENTS: Instrument[] = [
     volatility: 0.007,
     baseVolume: 55_000_000,
     marketCap: 3_200_000_000_000,
-    color: "#B7C0CC",
+    color: "#86b5a8",
     maxLeverage: 5,
     contract: "1 share",
     description:
@@ -366,7 +366,7 @@ export const INSTRUMENTS: Instrument[] = [
     volatility: 0.006,
     baseVolume: 22_000_000,
     marketCap: 3_400_000_000_000,
-    color: "#5B9BFF",
+    color: "#22d3ee",
     maxLeverage: 5,
     contract: "1 share",
     description:
@@ -392,7 +392,7 @@ export const INSTRUMENTS: Instrument[] = [
     volatility: 0.014,
     baseVolume: 92_000_000,
     marketCap: 780_000_000_000,
-    color: "#FF5C66",
+    color: "#ff6b7a",
     maxLeverage: 5,
     contract: "1 share",
     description:
@@ -418,7 +418,7 @@ export const INSTRUMENTS: Instrument[] = [
     volatility: 0.008,
     baseVolume: 38_000_000,
     marketCap: 2_000_000_000_000,
-    color: "#FFB454",
+    color: "#fbbf24",
     maxLeverage: 5,
     contract: "1 share",
     description:
@@ -444,7 +444,7 @@ export const INSTRUMENTS: Instrument[] = [
     volatility: 0.007,
     baseVolume: 26_000_000,
     marketCap: 2_050_000_000_000,
-    color: "#4C8DFF",
+    color: "#22d3ee",
     maxLeverage: 5,
     contract: "1 share",
     description:
@@ -470,7 +470,7 @@ export const INSTRUMENTS: Instrument[] = [
     volatility: 0.009,
     baseVolume: 14_000_000,
     marketCap: 1_280_000_000_000,
-    color: "#5B9BFF",
+    color: "#22d3ee",
     maxLeverage: 5,
     contract: "1 share",
     description:
@@ -496,7 +496,7 @@ export const INSTRUMENTS: Instrument[] = [
     volatility: 0.006,
     baseVolume: 9_400_000,
     marketCap: 600_000_000_000,
-    color: "#7FA8FF",
+    color: "#5eead4",
     maxLeverage: 5,
     contract: "1 share",
     description:
@@ -524,7 +524,7 @@ export const INSTRUMENTS: Instrument[] = [
     volatility: 0.005,
     baseVolume: 68_000_000,
     marketCap: 540_000_000_000,
-    color: "#5BA8FF",
+    color: "#22d3ee",
     maxLeverage: 5,
     contract: "1 share",
     description:
@@ -550,7 +550,7 @@ export const INSTRUMENTS: Instrument[] = [
     volatility: 0.007,
     baseVolume: 42_000_000,
     marketCap: 290_000_000_000,
-    color: "#7C8CF8",
+    color: "#2dd4bf",
     maxLeverage: 5,
     contract: "1 share",
     description:
@@ -576,7 +576,7 @@ export const INSTRUMENTS: Instrument[] = [
     volatility: 0.005,
     baseVolume: 3_800_000,
     marketCap: 420_000_000_000,
-    color: "#A3E635",
+    color: "#34f0a8",
     maxLeverage: 5,
     contract: "1 share",
     description:
@@ -628,7 +628,7 @@ export const INSTRUMENTS: Instrument[] = [
     volatility: 0.006,
     baseVolume: 8_600_000,
     marketCap: 72_000_000_000,
-    color: "#F5C451",
+    color: "#fbbf24",
     maxLeverage: 5,
     contract: "1 share",
     description:
@@ -656,7 +656,7 @@ export const INSTRUMENTS: Instrument[] = [
     volatility: 0.006,
     baseVolume: 28_000_000,
     marketCap: 48_000_000_000,
-    color: "#A3E635",
+    color: "#34f0a8",
     maxLeverage: 3,
     contract: "1 share",
     description:
@@ -682,7 +682,7 @@ export const INSTRUMENTS: Instrument[] = [
     volatility: 0.004,
     baseVolume: 9_200_000,
     marketCap: 30_000_000_000,
-    color: "#8FD16A",
+    color: "#34f0a8",
     maxLeverage: 3,
     contract: "1 share",
     description:
@@ -708,7 +708,7 @@ export const INSTRUMENTS: Instrument[] = [
     volatility: 0.0018,
     baseVolume: 7_400_000,
     marketCap: 26_000_000_000,
-    color: "#C4D0E4",
+    color: "#86b5a8",
     maxLeverage: 3,
     contract: "1 share",
     description:
@@ -734,7 +734,7 @@ export const INSTRUMENTS: Instrument[] = [
     volatility: 0.0035,
     baseVolume: 12_000_000,
     marketCap: 34_000_000_000,
-    color: "#7FB7FF",
+    color: "#5eead4",
     maxLeverage: 3,
     contract: "1 share",
     description:
@@ -760,7 +760,7 @@ export const INSTRUMENTS: Instrument[] = [
     volatility: 0.0045,
     baseVolume: 18_000_000,
     marketCap: 18_000_000_000,
-    color: "#F472B6",
+    color: "#5eead4",
     maxLeverage: 3,
     contract: "1 share",
     description:
@@ -788,7 +788,7 @@ export const INSTRUMENTS: Instrument[] = [
     volatility: 0.006,
     baseVolume: 86_000_000_000,
     marketCap: 0,
-    color: "#F5C451",
+    color: "#fbbf24",
     maxLeverage: 20,
     contract: "1 troy oz",
     description:
@@ -814,7 +814,7 @@ export const INSTRUMENTS: Instrument[] = [
     volatility: 0.011,
     baseVolume: 9_800_000_000,
     marketCap: 0,
-    color: "#C4D0E4",
+    color: "#86b5a8",
     maxLeverage: 20,
     contract: "1 troy oz",
     description:
@@ -840,7 +840,7 @@ export const INSTRUMENTS: Instrument[] = [
     volatility: 0.013,
     baseVolume: 4_200_000_000,
     marketCap: 0,
-    color: "#5FA58B",
+    color: "#10d98c",
     maxLeverage: 20,
     contract: "1 barrel",
     description:
@@ -866,7 +866,7 @@ export const INSTRUMENTS: Instrument[] = [
     volatility: 0.022,
     baseVolume: 1_400_000_000,
     marketCap: 0,
-    color: "#7ED0FF",
+    color: "#5eead4",
     maxLeverage: 20,
     contract: "1 MMBtu",
     description:
@@ -892,7 +892,7 @@ export const INSTRUMENTS: Instrument[] = [
     volatility: 0.012,
     baseVolume: 2_100_000_000,
     marketCap: 0,
-    color: "#D98B5F",
+    color: "#fbbf24",
     maxLeverage: 20,
     contract: "1 lb",
     description:
@@ -920,7 +920,7 @@ export const INSTRUMENTS: Instrument[] = [
     volatility: 0.0018,
     baseVolume: 1_100_000_000,
     marketCap: 0,
-    color: "#5B9BFF",
+    color: "#22d3ee",
     maxLeverage: 30,
     contract: "1 lot = 100,000 EUR",
     description:
@@ -946,7 +946,7 @@ export const INSTRUMENTS: Instrument[] = [
     volatility: 0.0022,
     baseVolume: 620_000_000,
     marketCap: 0,
-    color: "#8B7BFF",
+    color: "#2dd4bf",
     maxLeverage: 30,
     contract: "1 lot = 100,000 GBP",
     description:
@@ -972,7 +972,7 @@ export const INSTRUMENTS: Instrument[] = [
     volatility: 0.0025,
     baseVolume: 880_000_000,
     marketCap: 0,
-    color: "#FF7A88",
+    color: "#ff6b7a",
     maxLeverage: 30,
     contract: "1 lot = 100,000 USD",
     description:
@@ -998,7 +998,7 @@ export const INSTRUMENTS: Instrument[] = [
     volatility: 0.002,
     baseVolume: 310_000_000,
     marketCap: 0,
-    color: "#2DD4A7",
+    color: "#10d98c",
     maxLeverage: 30,
     contract: "1 lot = 100,000 AUD",
     description:
@@ -1052,7 +1052,7 @@ export const INSTRUMENTS: Instrument[] = [
     volatility: 0.006,
     baseVolume: 2_400_000,
     marketCap: 0,
-    color: "#5BA8FF",
+    color: "#22d3ee",
     maxLeverage: 20,
     contract: "1 contract · $50 × index",
     description:
@@ -1078,7 +1078,7 @@ export const INSTRUMENTS: Instrument[] = [
     volatility: 0.008,
     baseVolume: 1_800_000,
     marketCap: 0,
-    color: "#7C8CF8",
+    color: "#2dd4bf",
     maxLeverage: 20,
     contract: "1 contract · $20 × index",
     description:
@@ -1104,7 +1104,7 @@ export const INSTRUMENTS: Instrument[] = [
     volatility: 0.014,
     baseVolume: 1_200_000,
     marketCap: 0,
-    color: "#5FA58B",
+    color: "#10d98c",
     maxLeverage: 20,
     contract: "1 contract · 1,000 barrels",
     description:
@@ -1130,7 +1130,7 @@ export const INSTRUMENTS: Instrument[] = [
     volatility: 0.007,
     baseVolume: 420_000,
     marketCap: 0,
-    color: "#F5C451",
+    color: "#fbbf24",
     maxLeverage: 20,
     contract: "1 contract · 100 troy oz",
     description:
@@ -1156,7 +1156,7 @@ export const INSTRUMENTS: Instrument[] = [
     volatility: 0.004,
     baseVolume: 380_000,
     marketCap: 0,
-    color: "#A3E635",
+    color: "#34f0a8",
     maxLeverage: 20,
     contract: "1 contract · $1,000 face",
     description:

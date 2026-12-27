@@ -49,7 +49,7 @@ export const GATEWAY_PROVIDERS: GatewayProviderMeta[] = [
     tagline: "No-KYC crypto forwarding gateway",
     description:
       "Each deposit gets a unique forwarding address that pays straight to your own wallet. No API key is required — you only need your dedicated API host and payout wallet.",
-    accent: "#a3e635",
+    accent: "#34f0a8",
     docsUrl: "https://paygate.to/knowledge-base/developers/crypto-payment-api-without-kyc/index.html",
     badge: "Crypto",
     fields: [
@@ -106,7 +106,7 @@ export const GATEWAY_PROVIDERS: GatewayProviderMeta[] = [
     tagline: "Hosted non-custodial crypto checkout",
     description:
       "Paymento hosts the checkout page where the user picks an asset and pays. Your store receives signed IPN callbacks and confirms each payment through the verify API.",
-    accent: "#f472b6",
+    accent: "#5eead4",
     docsUrl: "https://docs.paymento.io/api-documentation/api-overview",
     badge: "Hosted checkout",
     fields: [

@@ -89,7 +89,7 @@ function Toggle({ name, label, hint, checked }: { name: string; label: string; h
   );
 }
 
-function PrefsForm({ prefs, children }: { prefs: UserPrefs; children: React.ReactNode }) {
+function PrefsForm({ children }: { children: React.ReactNode }) {
   const [state, action, pending] = useActionState<ActionState, FormData>(saveUserPrefsAction, {});
   return (
     <form action={action} className="space-y-4">
@@ -365,7 +365,7 @@ export function SettingsPanel({
           <h2 className="text-sm font-semibold text-white">Notification preferences</h2>
           <p className="mt-1 text-xs text-slate-500">Choose which events appear in your notification bell. Critical security alerts are always shown.</p>
           <div className="mt-5">
-            <PrefsForm prefs={prefs}>
+            <PrefsForm>
               <Toggle name="notify_trades" label="Trade updates" hint="Order opened, closed and liquidation alerts" checked={prefs.notify_trades !== "false"} />
               <Toggle name="notify_wallet" label="Wallet & transfers" hint="Deposits, withdrawals, confirmations and incoming transfers" checked={prefs.notify_wallet !== "false"} />
               <Toggle name="notify_bots" label="Recoverly Bot payouts" hint="Bot profit credits and cycle completions" checked={prefs.notify_bots !== "false"} />
@@ -381,7 +381,7 @@ export function SettingsPanel({
           <h2 className="text-sm font-semibold text-white">Trading &amp; display preferences</h2>
           <p className="mt-1 text-xs text-slate-500">Defaults applied to your trading terminal and risk confirmations.</p>
           <div className="mt-5">
-            <PrefsForm prefs={prefs}>
+            <PrefsForm>
               <div className="grid gap-4 sm:grid-cols-3">
                 <label className="block">
                   <span className="label">Display currency</span>
@@ -428,7 +428,7 @@ export function SettingsPanel({
             <h2 className="text-sm font-semibold text-white">Dashboard density</h2>
             <p className="mt-1 text-xs text-slate-500">Tune spacing to match your screen and workflow.</p>
             <div className="mt-5">
-              <PrefsForm prefs={prefs}>
+              <PrefsForm>
                 <Toggle name="compact_view" label="Compact dashboard" hint="Tighter card spacing and slightly smaller text across user pages" checked={prefs.compact_view === "true"} />
               </PrefsForm>
             </div>

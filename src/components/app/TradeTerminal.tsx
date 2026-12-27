@@ -290,6 +290,7 @@ export function TradeTerminal({
                 ))}
               </div>
               <div className="flex items-center gap-3 text-[10px] font-mono uppercase tracking-wider text-slate-500">
+                <span className="hidden sm:inline">Simulated feed</span>
                 <span>{selected.product}</span>
                 <span className="text-brand-bright">Max {maxLev}x</span>
               </div>
@@ -308,9 +309,6 @@ export function TradeTerminal({
                   kind="price"
                 />
               )}
-              <span className="pointer-events-none absolute bottom-4 right-4 font-mono text-[9px] uppercase tracking-widest text-slate-600">
-                Simulated feed
-              </span>
             </div>
           </>
         ) : (
@@ -433,7 +431,7 @@ export function TradeTerminal({
               onClick={() => setSide("long")}
               className={`flex items-center justify-center gap-1.5 rounded-lg py-2 text-xs font-bold uppercase tracking-wider transition ${
                 side === "long"
-                  ? "bg-up/15 text-up shadow-[inset_0_0_0_1px_rgba(45,212,167,0.4)]"
+                  ? "bg-up/15 text-up shadow-[inset_0_0_0_1px_rgba(16,217,140,0.4)]"
                   : "text-slate-500 hover:text-slate-200"
               }`}
             >
@@ -560,7 +558,7 @@ export function TradeTerminal({
               disabled={pending || invalid}
               className={`w-full rounded-xl py-3 text-sm font-bold uppercase tracking-wider transition disabled:cursor-not-allowed disabled:opacity-50 ${
                 side === "long"
-                  ? "bg-up/15 text-up shadow-[inset_0_0_0_1px_rgba(45,212,167,0.45)] hover:bg-up/25"
+                  ? "bg-up/15 text-up shadow-[inset_0_0_0_1px_rgba(16,217,140,0.45)] hover:bg-up/25"
                   : "bg-down/15 text-down shadow-[inset_0_0_0_1px_rgba(255,107,122,0.45)] hover:bg-down/25"
               }`}
             >

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowLeft, BadgeCheck, Gift, ShieldCheck, SlidersHorizontal } from "lucide-react";
+import {BadgeCheck, Gift, ShieldCheck} from "lucide-react";
 import { requireAdmin } from "@/lib/auth";
 import { getSettings } from "@/lib/settings";
 import { KYC_FEATURES } from "@/lib/kyc";

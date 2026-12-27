@@ -484,7 +484,7 @@ export const EMAIL_EVENTS: Record<EmailEvent, EmailEventMeta> = {
     label: "Trade portfolio update",
     category: "Trading",
     badge: "TRADE ACTIVE",
-    accent: "#2dd4a7",
+    accent: "#10d98c",
     headline: "Your trade is live.",
     intro: "Your portfolio trade is running. Profit accumulates while the trade is active and settles automatically when the timer ends.",
     ctaLabel: "View trade portfolio",
@@ -494,7 +494,7 @@ export const EMAIL_EVENTS: Record<EmailEvent, EmailEventMeta> = {
     label: "Trade settled",
     category: "Trading",
     badge: "TRADE SETTLED",
-    accent: "#2dd4a7",
+    accent: "#10d98c",
     headline: "Your trade has settled.",
     intro: "The trade reached its end time and the payout has been credited to your available balance.",
     ctaLabel: "View trade history",
@@ -504,7 +504,7 @@ export const EMAIL_EVENTS: Record<EmailEvent, EmailEventMeta> = {
     label: "Trade account activated",
     category: "Trading",
     badge: "ACCOUNT ACTIVE",
-    accent: "#2dd4a7",
+    accent: "#10d98c",
     headline: "Your trade account is ready.",
     intro: "Your dedicated trading terminal is live. Open it to place your first trade with live pricing and automatic settlement.",
     ctaLabel: "Open trade terminal",
@@ -534,7 +534,7 @@ export const EMAIL_EVENTS: Record<EmailEvent, EmailEventMeta> = {
     label: "Position opened",
     category: "Trading",
     badge: "POSITION OPEN",
-    accent: "#2dd4a7",
+    accent: "#10d98c",
     headline: "Your position is live.",
     intro: "Your market position is open. Track live P&L in the trading terminal and close it whenever you choose.",
     ctaLabel: "Open trading terminal",
@@ -544,7 +544,7 @@ export const EMAIL_EVENTS: Record<EmailEvent, EmailEventMeta> = {
     label: "Position closed",
     category: "Trading",
     badge: "POSITION CLOSED",
-    accent: "#2dd4a7",
+    accent: "#10d98c",
     headline: "Your position has closed.",
     intro: "The position is closed and your payout has been credited to your available balance.",
     ctaLabel: "View trading terminal",
@@ -791,7 +791,7 @@ function renderDetails(details: { label: string; value: string }[]): string {
         .map(
           (d, i) => `<tr>
         <td style="padding:12px 16px;border-bottom:${i === details.length - 1 ? "0" : "1px solid #16483c"};font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:#86b5a8;font-family:${MONO};vertical-align:top;width:38%;">${escapeHtml(d.label)}</td>
-        <td style="padding:12px 16px;border-bottom:${i === details.length - 1 ? "0" : "1px solid #16483c"};font-size:13px;font-weight:600;color:#f8fafc;text-align:right;font-family:${MONO};word-break:break-word;vertical-align:top;">${escapeHtml(d.value)}</td>
+        <td style="padding:12px 16px;border-bottom:${i === details.length - 1 ? "0" : "1px solid #16483c"};font-size:13px;font-weight:600;color:#eafff7;text-align:right;font-family:${MONO};word-break:break-word;vertical-align:top;">${escapeHtml(d.value)}</td>
       </tr>`,
         )
         .join("")}
@@ -820,7 +820,7 @@ function renderFeatures(features: EmailFeature[]): string {
         ? `<td width="50%" valign="top" style="padding:0 5px 10px;${right ? "" : "width:100%;"}">
             <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border:1px solid #16483c;border-radius:14px;background-color:#051915;">
               <tr><td style="padding:14px 15px;">
-                <p style="margin:0 0 5px;font-size:13px;font-weight:700;color:#f8fafc;">${escapeHtml(f.title)}</p>
+                <p style="margin:0 0 5px;font-size:13px;font-weight:700;color:#eafff7;">${escapeHtml(f.title)}</p>
                 <p style="margin:0;font-size:11.5px;line-height:1.6;color:#9fc4b8;">${escapeHtml(f.body)}</p>
               </td></tr>
             </table>
@@ -845,7 +845,7 @@ function renderSteps(steps: EmailStep[]): string {
           <div style="width:28px;height:28px;line-height:28px;text-align:center;border-radius:8px;background-color:#0a2b24;border:1px solid #1d5c4a;color:#a7f3d0;font-size:11px;font-weight:700;font-family:${MONO};">0${i + 1}</div>
         </td>
         <td valign="top" style="padding:${i === 0 ? "15px" : "7px"} 18px ${i === steps.length - 1 ? "15px" : "7px"} 4px;">
-          <p style="margin:0 0 3px;font-size:13px;font-weight:700;color:#f8fafc;">${escapeHtml(s.title)}</p>
+          <p style="margin:0 0 3px;font-size:13px;font-weight:700;color:#eafff7;">${escapeHtml(s.title)}</p>
           <p style="margin:0;font-size:12px;line-height:1.6;color:#9fc4b8;">${escapeHtml(s.body)}</p>
         </td>
       </tr>`,
@@ -870,7 +870,7 @@ function renderPlans(plans: EmailPlanCard[], baseUrl: string): string {
             <td valign="top" align="right" style="padding:14px 16px;white-space:nowrap;">
               <p style="margin:0;font-size:19px;font-weight:700;color:#34f0a8;font-family:${MONO};white-space:nowrap;">${escapeHtml(p.daily)}</p>
               <p style="margin:2px 0 0;font-size:8.5px;letter-spacing:0.12em;text-transform:uppercase;color:#86b5a8;font-family:${MONO};">DAILY RETURN</p>
-              <p style="margin:8px 0 0;font-size:11px;font-weight:700;color:#e2e8f0;">View plan &rarr;</p>
+              <p style="margin:8px 0 0;font-size:11px;font-weight:700;color:#d6e9e2;">View plan &rarr;</p>
             </td>
           </tr>
         </table>
@@ -894,7 +894,7 @@ function renderReferralPromo(promo: EmailReferralPromo, baseUrl: string, accent:
   const levels = promo.levels
     .map(
       (l) => `<tr>
-      <td style="padding:7px 10px;border-bottom:1px solid #16483c;font-size:12px;font-weight:700;color:#f8fafc;font-family:${MONO};white-space:nowrap;">${l.minReferrals} ${l.minReferrals === 1 ? "invite" : "invites"}</td>
+      <td style="padding:7px 10px;border-bottom:1px solid #16483c;font-size:12px;font-weight:700;color:#eafff7;font-family:${MONO};white-space:nowrap;">${l.minReferrals} ${l.minReferrals === 1 ? "invite" : "invites"}</td>
       <td style="padding:7px 10px;border-bottom:1px solid #16483c;font-size:12px;color:#9fc4b8;">${escapeHtml(l.name)}</td>
       <td align="right" style="padding:7px 10px;border-bottom:1px solid #16483c;font-size:12px;font-weight:700;color:#7cf5c0;font-family:${MONO};white-space:nowrap;">+${escapeHtml(money(l.bonus))}</td>
     </tr>`,

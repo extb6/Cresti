@@ -1,38 +1,4 @@
-import {
-  ArrowLeftRight,
-  ArrowUpDown,
-  BadgeCheck,
-  Banknote,
-  BarChart3,
-  Bitcoin,
-  Building2,
-  CalendarClock,
-  CheckCircle2,
-  Clock,
-  Coins,
-  FileCheck2,
-  Gamepad2,
-  Gem,
-  Globe2,
-  GraduationCap,
-  HandCoins,
-  Landmark,
-  Layers,
-  LineChart,
-  Lock,
-  Palette,
-  Percent,
-  PiggyBank,
-  Rocket,
-  Scale,
-  ShieldCheck,
-  Sparkles,
-  TrendingUp,
-  Users,
-  Wallet,
-  Zap,
-  type LucideIcon,
-} from "lucide-react";
+import {ArrowLeftRight, ArrowUpDown, BadgeCheck, BarChart3, Bitcoin, Building2, CheckCircle2, Clock, FileCheck2, Gamepad2, Gem, Globe2, HandCoins, Landmark, Layers, LineChart, Lock, Palette, Percent, PiggyBank, Rocket, Scale, ShieldCheck, Sparkles, TrendingUp, Users, Wallet, Zap, type LucideIcon} from "lucide-react";
 
 export type SectorPlanSeed = {
   suffix: string;
@@ -91,7 +57,7 @@ export const TRADE_SECTORS: TradeSector[] = [
     description:
       "Fixed Income allocates your capital to a managed ladder of sovereign and corporate credit. Each plan spreads exposure across short, intermediate and long maturities so rate cycles are smoothed, while earnings are credited on the plan's payout schedule and your capital is returned at cycle end.",
     icon: Landmark,
-    accent: "#a3e635",
+    accent: "#34f0a8",
     badge: "Yield",
     minLevel: 0,
     stats: [
@@ -139,7 +105,7 @@ export const TRADE_SECTORS: TradeSector[] = [
     description:
       "Real Estate pools capital into income-producing residential and commercial assets. Instead of buying a building, you activate a plan that represents a share of rental yield and managed property appreciation. No maintenance, no tenants, no long settlement — earnings are paid on schedule and capital is returned when the cycle closes.",
     icon: Building2,
-    accent: "#34d399",
+    accent: "#34f0a8",
     badge: "Property",
     minLevel: 0,
     stats: [
@@ -187,7 +153,7 @@ export const TRADE_SECTORS: TradeSector[] = [
     description:
       "Crypto Assets gives you structured exposure to the digital economy through managed plans. Capital is allocated across major tokens and systematic strategies that run around the clock. Each plan has its own return band, cycle length and payout schedule, and you can follow the live market in the trading terminal while your plan works in the background.",
     icon: Bitcoin,
-    accent: "#a855f7",
+    accent: "#2dd4bf",
     badge: "Digital",
     minLevel: 0,
     stats: [
@@ -235,7 +201,7 @@ export const TRADE_SECTORS: TradeSector[] = [
     description:
       "Stocks & ETFs combines single-name equity conviction with broad index exposure. Managed plans allocate across quality companies and ETFs, rebalancing as market leadership changes. You can also trade individual stocks and ETFs directly in the terminal with up to 5× leverage, while your plan earns on its own schedule.",
     icon: LineChart,
-    accent: "#5ba8ff",
+    accent: "#22d3ee",
     badge: "Equities",
     minLevel: 0,
     stats: [
@@ -283,7 +249,7 @@ export const TRADE_SECTORS: TradeSector[] = [
     description:
       "Cash & Savings is the low-volatility sleeve of the ecosystem. Your capital stays in a short-duration, highly liquid strategy that targets steady yield from money-market style instruments. It is designed for funds you want ready to deploy, with no long lock-ups and predictable payout cycles.",
     icon: PiggyBank,
-    accent: "#2dd4a7",
+    accent: "#10d98c",
     badge: "Liquidity",
     minLevel: 0,
     stats: [
@@ -331,7 +297,7 @@ export const TRADE_SECTORS: TradeSector[] = [
     description:
       "Gaming & Esports gives you exposure to an industry powered by players, creators and live audiences. Managed plans allocate across game studios, esports organisations, streaming platforms and digital-item economies. It is a growth-oriented sector with higher return potential and correspondingly higher risk.",
     icon: Gamepad2,
-    accent: "#818cf8",
+    accent: "#2dd4bf",
     badge: "Growth",
     minLevel: 1,
     stats: [
@@ -379,7 +345,7 @@ export const TRADE_SECTORS: TradeSector[] = [
     description:
       "Arts & Collectibles lets you hold a fractional interest in carefully selected fine art and high-demand collectibles. Each asset is authenticated, graded and held in managed custody. Plans pool capital across multiple pieces to reduce single-item risk and pay returns on the plan schedule.",
     icon: Palette,
-    accent: "#f472b6",
+    accent: "#5eead4",
     badge: "Alternatives",
     minLevel: 1,
     stats: [

@@ -3,7 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { requireAdmin, requireUser } from "@/lib/auth";
 import { sql, withTransaction } from "@/lib/db";
-import { getSettings, numSetting } from "@/lib/settings";
+import {getSettings} from "@/lib/settings";
 import { notifyUser } from "@/lib/notify";
 import { money } from "@/lib/format";
 import { getRewardAmounts, grantBonusOnce } from "@/lib/bonuses";
@@ -61,9 +61,8 @@ export async function createJointAccountAction(_prev: ActionState, formData: For
     invited.push(target);
   }
 
-  let jointId = 0;
   try {
-    jointId = await withTransaction(async (client) => {
+    await withTransaction(async (client) => {
       const acc = await client.query<{ id: number }>(
         "INSERT INTO joint_accounts (name, status, created_by) VALUES ($1,'active',$2) RETURNING id",
         [name, user.id],

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, BarChart3, BookOpen, Calculator, CheckCircle2, Coins, Cpu, Lock, PiggyBank, ShieldCheck, TrendingUp, Wallet, Zap } from "lucide-react";
+import {ArrowRight, Lock, PiggyBank, ShieldCheck} from "lucide-react";
 import { ExchangePage, exchangePageMetadata } from "@/components/site/ExchangePage";
 
 export const metadata = exchangePageMetadata("Crypto Staking Pools", "Stake USDT, BTC, ETH and SOL in transparent pools with daily rewards credited to your balance.", "/staking");

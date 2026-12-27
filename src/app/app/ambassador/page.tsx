@@ -48,10 +48,10 @@ export default async function AmbassadorPage() {
   return (
     <div className="space-y-6">
       {/* Hero */}
-      <section className="relative overflow-hidden rounded-3xl border border-amber-400/30 bg-gradient-to-br from-amber-500/[0.16] via-ink-900 to-[#1a1408] p-6 sm:p-8">
+      <section className="relative overflow-hidden rounded-3xl border border-amber-400/30 bg-gradient-to-br from-amber-500/[0.16] via-ink-900 to-ink-950 p-6 sm:p-8">
         <div aria-hidden className="pointer-events-none absolute inset-0">
           <div className="absolute -right-20 -top-24 h-64 w-64 rounded-full bg-amber-400/20 blur-[90px]" />
-          <div className="absolute -bottom-24 left-1/3 h-48 w-48 rounded-full bg-yellow-300/10 blur-[80px]" />
+          <div className="absolute -bottom-24 left-1/3 h-48 w-48 rounded-full bg-amber-300/10 blur-[80px]" />
         </div>
         <div className="relative flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
           <div className="flex items-start gap-4">
@@ -174,7 +174,7 @@ export default async function AmbassadorPage() {
                         </div>
                       </div>
                       <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-white/10">
-                        <div className="h-full rounded-full bg-gradient-to-r from-amber-300 to-yellow-500" style={{ width: `${pct}%` }} />
+                        <div className="h-full rounded-full bg-gradient-to-r from-amber-300 to-amber-500" style={{ width: `${pct}%` }} />
                       </div>
                       <p className="mt-1.5 text-right text-[10px] text-slate-500">{pct}% complete</p>
                     </div>

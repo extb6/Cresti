@@ -20,7 +20,6 @@ export async function ExchangePage({
   title,
   subtitle,
   description,
-  path,
   heroStats,
   features,
   children,

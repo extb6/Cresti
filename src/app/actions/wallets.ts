@@ -18,11 +18,12 @@ export type SavedWallet = {
   created_at: string;
 };
 
-export async function getSavedWallets(userId: number): Promise<SavedWallet[]> {
-  const res = await sql<{
-    id: number; label: string; currency: string; network: string;
-    address: string; is_default: boolean; created_at: string;
-  }>("SELECT * FROM user_wallets WHERE user_id = $1 ORDER BY is_default DESC, created_at DESC", [userId]);
+export async function getSavedWallets(): Promise<SavedWallet[]> {
+  const user = await requireUser();
+  const res = await sql<SavedWallet>(
+    "SELECT id, label, currency, network, address, is_default, created_at FROM user_wallets WHERE user_id = $1 ORDER BY is_default DESC, created_at DESC",
+    [user.id],
+  );
   return res.rows;
 }
 

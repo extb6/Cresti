@@ -1,13 +1,5 @@
 import { sql } from "./db";
-import {
-  GATEWAY_PROVIDERS,
-  GATEWAY_BY_ID,
-  isGatewayProvider,
-  gatewayIsConfigured,
-  type GatewayProvider,
-  type GatewayField,
-  type GatewayProviderMeta,
-} from "./gateway-providers";
+import {GATEWAY_PROVIDERS, gatewayIsConfigured, type GatewayProvider} from "./gateway-providers";
 
 export * from "./gateway-providers";
 

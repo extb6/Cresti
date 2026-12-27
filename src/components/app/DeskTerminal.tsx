@@ -14,16 +14,10 @@ export const DESKS = [
 
 export async function DeskTerminal({
   slug,
-  title,
-  tagline,
   category,
-  accent,
 }: {
   slug: string;
-  title: string;
-  tagline: string;
   category: string;
-  accent: string;
 }) {
   const user = await requireUser();
   const kycMsg = await kycBlockMessage(user, "trading");

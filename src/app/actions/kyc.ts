@@ -3,7 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { requireAdmin } from "@/lib/auth";
 import { sql } from "@/lib/db";
-import { notifyAdmins, notifyUser } from "@/lib/notify";
+import {notifyUser} from "@/lib/notify";
 
 export type ActionState = { error?: string; success?: string };
 

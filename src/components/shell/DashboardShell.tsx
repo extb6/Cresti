@@ -88,8 +88,6 @@ export function DashboardShell({
   email,
   role,
   balance = 0,
-  platformBalance = 0,
-  pendingCount = 0,
   initialNotifications,
   initialUnread,
   announcement = "",
@@ -106,8 +104,6 @@ export function DashboardShell({
   email: string;
   role: string;
   balance?: number;
-  platformBalance?: number;
-  pendingCount?: number;
   initialNotifications: AppNotification[];
   initialUnread: number;
   announcement?: string;

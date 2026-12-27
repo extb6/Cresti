@@ -27,7 +27,7 @@ export default async function SettingsPage({
       [user.id],
     ),
     getSettings(),
-    getSavedWallets(user.id),
+    getSavedWallets(),
   ]);
   return (
     <SettingsPanel

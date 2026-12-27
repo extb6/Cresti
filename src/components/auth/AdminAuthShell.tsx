@@ -13,13 +13,13 @@ export function AdminAuthShell({
   footer?: React.ReactNode;
 }) {
   return (
-    <main className="relative flex min-h-screen flex-col overflow-hidden bg-[#04060b] px-4 py-6 sm:px-6 sm:py-8">
+    <main className="relative flex min-h-screen flex-col overflow-hidden bg-ink-950 px-4 py-6 sm:px-6 sm:py-8">
       <div
         aria-hidden
         className="pointer-events-none absolute inset-0 opacity-60"
         style={{
           backgroundImage:
-            "linear-gradient(rgba(148,163,184,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(148,163,184,0.05) 1px, transparent 1px)",
+            "linear-gradient(rgba(134,181,168,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(134,181,168,0.05) 1px, transparent 1px)",
           backgroundSize: "44px 44px",
         }}
       />
@@ -38,7 +38,7 @@ export function AdminAuthShell({
       </header>
 
       <div className="relative z-10 mx-auto flex w-full max-w-md flex-1 flex-col justify-center py-8 sm:py-10">
-        <div className="relative overflow-hidden rounded-2xl border border-white/[0.08] bg-[#080c15]/95 shadow-[0_30px_90px_-30px_rgba(0,0,0,0.95)]">
+        <div className="relative overflow-hidden rounded-2xl border border-white/[0.08] bg-ink-900/95 shadow-[0_30px_90px_-30px_rgba(0,0,0,0.95)]">
           <div className="h-1 w-full bg-gradient-to-r from-neon-amber via-brand to-neon-violet" />
           <div className="p-5 sm:p-8">
             <div className="flex items-start gap-3">

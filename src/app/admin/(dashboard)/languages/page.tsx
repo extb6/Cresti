@@ -1,4 +1,4 @@
-import { Globe2, Languages } from "lucide-react";
+import {Languages} from "lucide-react";
 import { getSettings } from "@/lib/settings";
 import { LANGUAGES } from "@/lib/languages";
 import { saveLanguagesAction } from "@/app/actions/site";

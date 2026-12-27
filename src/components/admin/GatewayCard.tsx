@@ -75,8 +75,12 @@ export function GatewayCard({
                 <input
                   name={field.key}
                   type={field.type === "password" ? "password" : field.type === "url" ? "url" : "text"}
-                  defaultValue={row.config[field.key] || ""}
-                  placeholder={field.placeholder}
+                  defaultValue={field.type === "password" ? "" : row.config[field.key] || ""}
+                  placeholder={
+                    field.type === "password" && row.config[field.key]
+                      ? "•••••••• (configured)"
+                      : field.placeholder
+                  }
                   autoComplete="off"
                   className="input font-mono text-xs"
                 />

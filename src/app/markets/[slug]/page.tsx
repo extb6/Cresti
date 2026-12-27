@@ -12,7 +12,7 @@ import { getSessionUser } from "@/lib/auth";
 import { getInstrumentBySlug, CATEGORY_META, INSTRUMENTS, type Category } from "@/lib/instruments";
 import { getQuote, getHistory, RANGE_KEYS, quotePrice, type HistoryPoint, type RangeKey } from "@/lib/market";
 import { getActiveSymbols } from "@/lib/quotes";
-import { compactNum, money } from "@/lib/format";
+import {compactNum} from "@/lib/format";
 
 export const dynamic = "force-dynamic";
 
@@ -45,7 +45,6 @@ export default async function InstrumentPage({ params }: { params: Promise<{ slu
   const related = INSTRUMENTS.filter((i) => i.category === inst.category && i.symbol !== inst.symbol).slice(0, 4);
   const catMeta = CATEGORY_META[inst.category as Category];
   const featureHref = `/features/${catMeta?.feature ?? "stocks-etfs"}`;
-  const isForex = inst.category === "Forex";
   const rangeSpan = Math.max(quote.high24h - quote.low24h, 1e-9);
   const rangePos = Math.min(100, Math.max(0, ((quote.price - quote.low24h) / rangeSpan) * 100));
 

@@ -4,7 +4,7 @@ import { sql } from "@/lib/db";
 import { FEATURES } from "@/lib/features";
 import { getBonusRules, getRewardAmounts } from "@/lib/bonuses";
 import { money } from "@/lib/format";
-import { BonusRuleForm, type BonusRuleValues } from "@/components/admin/BonusRuleForm";
+import {BonusRuleForm} from "@/components/admin/BonusRuleForm";
 import { RewardAmountsForm } from "@/components/admin/RewardAmountsForm";
 import { deleteBonusRuleAction } from "@/app/actions/admin";
 

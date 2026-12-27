@@ -44,7 +44,7 @@ export const AI_FEATURES: IconFeature[] = [
     icon: RefreshCw,
     title: "Adaptive Strategies",
     body: "Recoverly AI learns from every trade, continuously optimizing strategies to adapt to changing market conditions in real-time.",
-    color: "text-sky-400 bg-sky-400/15",
+    color: "text-cyan-400 bg-cyan-400/15",
   },
   {
     icon: BarChart3,

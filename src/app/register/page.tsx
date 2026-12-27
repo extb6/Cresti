@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { privatePageMetadata } from "@/lib/seo";
 import { redirect } from "next/navigation";
-import { ArrowLeft, BadgeCheck, Gauge, Gift, Sparkles } from "lucide-react";
+import {ArrowLeft, BadgeCheck, Gauge, Gift} from "lucide-react";
 import { RegisterForm } from "@/components/auth/RegisterForm";
 import { getSessionUser } from "@/lib/auth";
 import { Logo } from "@/components/site/Logo";

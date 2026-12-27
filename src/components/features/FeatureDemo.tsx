@@ -27,7 +27,7 @@ function pct(value: number, digits = 2): string {
 export function FeatureDemo({
   kind,
   config = {},
-  accent = "#5ba8ff",
+  accent = "#22d3ee",
 }: {
   kind: "trade" | "leverage" | "bond" | "basket" | "forex";
   config?: Config;
@@ -59,7 +59,7 @@ export function FeatureDemo({
         {kind === "trade" && <TradeDemo config={config} accent={accent} />}
         {kind === "leverage" && <LeverageDemo config={config} accent={accent} />}
         {kind === "bond" && <BondDemo accent={accent} />}
-        {kind === "basket" && <BasketDemo accent={accent} />}
+        {kind === "basket" && <BasketDemo />}
         {kind === "forex" && <ForexDemo accent={accent} />}
       </div>
     </div>
@@ -101,7 +101,7 @@ function Slider({
         onChange={(e) => onChange(Number(e.target.value))}
         className="h-1.5 w-full cursor-pointer appearance-none rounded-full outline-none [&::-webkit-slider-thumb]:h-4 [&::-webkit-slider-thumb]:w-4 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:border-2 [&::-webkit-slider-thumb]:border-white [&::-webkit-slider-thumb]:shadow-lg"
         style={{
-          background: `linear-gradient(90deg, ${accent} ${pctVal}%, rgba(148,177,226,0.16) ${pctVal}%)`,
+          background: `linear-gradient(90deg, ${accent} ${pctVal}%, rgba(134,181,168,0.16) ${pctVal}%)`,
           accentColor: accent,
         }}
       />
@@ -348,7 +348,7 @@ function LeverageDemo({ config, accent }: { config: Config; accent: string }) {
           step={0.5}
           onChange={setMove}
           display={`${move > 0 ? "+" : ""}${move}%`}
-          accent={move >= 0 ? "#2dd4a7" : "#ff6b7a"}
+          accent={move >= 0 ? "#10d98c" : "#ff6b7a"}
         />
 
         <div className="flex flex-wrap gap-1.5">
@@ -447,11 +447,11 @@ function LeverageDemo({ config, accent }: { config: Config; accent: string }) {
 /* ------------------------------------------------------------------ */
 
 const BONDS = [
-  { symbol: "SHY", name: "1–3Y Treasury", y: 4.65, d: 1.8, color: "#c4d0e4" },
-  { symbol: "IEF", name: "7–10Y Treasury", y: 4.18, d: 7.4, color: "#8fd16a" },
-  { symbol: "TLT", name: "20+Y Treasury", y: 4.42, d: 16.8, color: "#a3e635" },
-  { symbol: "LQD", name: "IG Corporate", y: 5.21, d: 8.2, color: "#7fb7ff" },
-  { symbol: "HYG", name: "High Yield", y: 7.35, d: 3.6, color: "#f472b6" },
+  { symbol: "SHY", name: "1–3Y Treasury", y: 4.65, d: 1.8, color: "#86b5a8" },
+  { symbol: "IEF", name: "7–10Y Treasury", y: 4.18, d: 7.4, color: "#34f0a8" },
+  { symbol: "TLT", name: "20+Y Treasury", y: 4.42, d: 16.8, color: "#34f0a8" },
+  { symbol: "LQD", name: "IG Corporate", y: 5.21, d: 8.2, color: "#5eead4" },
+  { symbol: "HYG", name: "High Yield", y: 7.35, d: 3.6, color: "#5eead4" },
 ];
 
 const PRESETS: Record<string, number[]> = {
@@ -510,7 +510,7 @@ function BondDemo({ accent }: { accent: string }) {
                 aria-label={`${b.symbol} allocation`}
                 className="h-1.5 w-full cursor-pointer appearance-none rounded-full outline-none [&::-webkit-slider-thumb]:h-3.5 [&::-webkit-slider-thumb]:w-3.5 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:border-2 [&::-webkit-slider-thumb]:border-white"
                 style={{
-                  background: `linear-gradient(90deg, ${b.color} ${weights[i]}%, rgba(148,177,226,0.14) ${weights[i]}%)`,
+                  background: `linear-gradient(90deg, ${b.color} ${weights[i]}%, rgba(134,181,168,0.14) ${weights[i]}%)`,
                 }}
               />
             </div>
@@ -571,11 +571,11 @@ function BondDemo({ accent }: { accent: string }) {
 /* ------------------------------------------------------------------ */
 
 const ETFS = [
-  { symbol: "SPY", name: "S&P 500", fee: 0.0945, holdings: 500, color: "#5ba8ff" },
-  { symbol: "QQQ", name: "Nasdaq 100", fee: 0.2, holdings: 100, color: "#7c8cf8" },
-  { symbol: "VTI", name: "Total US market", fee: 0.03, holdings: 3600, color: "#a3e635" },
+  { symbol: "SPY", name: "S&P 500", fee: 0.0945, holdings: 500, color: "#22d3ee" },
+  { symbol: "QQQ", name: "Nasdaq 100", fee: 0.2, holdings: 100, color: "#2dd4bf" },
+  { symbol: "VTI", name: "Total US market", fee: 0.03, holdings: 3600, color: "#34f0a8" },
   { symbol: "IWM", name: "Russell 2000", fee: 0.19, holdings: 2000, color: "#fbbf24" },
-  { symbol: "GLD", name: "Gold", fee: 0.4, holdings: 1, color: "#f5c451" },
+  { symbol: "GLD", name: "Gold", fee: 0.4, holdings: 1, color: "#fbbf24" },
 ];
 
 const ETf_PRESETS: Record<string, number[]> = {
@@ -584,7 +584,7 @@ const ETf_PRESETS: Record<string, number[]> = {
   "All-weather": [30, 15, 20, 5, 30],
 };
 
-function BasketDemo({ accent }: { accent: string }) {
+function BasketDemo() {
   const [weights, setWeights] = useState<number[]>(ETf_PRESETS["Core index"]);
   const total = weights.reduce((a, b) => a + b, 0) || 1;
   const norm = weights.map((w) => (w / total) * 100);
@@ -634,7 +634,7 @@ function BasketDemo({ accent }: { accent: string }) {
                 }}
                 aria-label={`${e.symbol} weight`}
                 className="h-1.5 w-full cursor-pointer appearance-none rounded-full outline-none [&::-webkit-slider-thumb]:h-3.5 [&::-webkit-slider-thumb]:w-3.5 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:border-2 [&::-webkit-slider-thumb]:border-white"
-                style={{ background: `linear-gradient(90deg, ${e.color} ${weights[i]}%, rgba(148,177,226,0.14) ${weights[i]}%)` }}
+                style={{ background: `linear-gradient(90deg, ${e.color} ${weights[i]}%, rgba(134,181,168,0.14) ${weights[i]}%)` }}
               />
             </div>
           ))}
@@ -644,7 +644,7 @@ function BasketDemo({ accent }: { accent: string }) {
       <div className="flex flex-col items-center">
         <div className="relative h-[168px] w-[168px]">
           <svg viewBox="0 0 140 140" className="h-full w-full -rotate-90">
-            <circle cx="70" cy="70" r={r} fill="none" stroke="rgba(148,177,226,0.1)" strokeWidth="16" />
+            <circle cx="70" cy="70" r={r} fill="none" stroke="rgba(134,181,168,0.12)" strokeWidth="16" />
             {ETFS.map((e, i) => {
               const len = (norm[i] / 100) * c;
               const dash = `${len} ${c - len}`;
@@ -746,7 +746,7 @@ function ForexDemo({ accent }: { accent: string }) {
           step={5}
           onChange={setPips}
           display={`${pips > 0 ? "+" : ""}${pips} pips`}
-          accent={pips >= 0 ? "#2dd4a7" : "#ff6b7a"}
+          accent={pips >= 0 ? "#10d98c" : "#ff6b7a"}
         />
       </div>
 
@@ -782,7 +782,7 @@ function ForexDemo({ accent }: { accent: string }) {
                   className="flex-1 rounded-sm transition-all duration-300"
                   style={{
                     height: `${10 + Math.abs(level) * 0.35}px`,
-                    background: active ? (level >= 0 ? "#2dd4a7" : "#ff6b7a") : "rgba(148,177,226,0.18)",
+                    background: active ? (level >= 0 ? "#10d98c" : "#ff6b7a") : "rgba(134,181,168,0.18)",
                   }}
                 />
               );

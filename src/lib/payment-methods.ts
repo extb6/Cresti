@@ -2,7 +2,7 @@ import { sql } from "./db";
 import { DEPOSIT_METHODS } from "./market";
 
 export * from "./payment-method-types";
-import { methodDisplayName, type PaymentCategory, type PaymentDirection, type PaymentMethod, type PaymentProcessing } from "./payment-method-types";
+import {methodDisplayName, type PaymentDirection, type PaymentMethod} from "./payment-method-types";
 import { getConnectedGateways } from "./payment-gateways";
 
 export const DEFAULT_DEPOSIT_METHODS = DEPOSIT_METHODS.map((m, i) => ({

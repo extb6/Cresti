@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { BadgeCheck, Clock, FileCheck, Gift, Lock, ShieldCheck, Sparkles, UserCheck } from "lucide-react";
+import {BadgeCheck, Clock, FileCheck, Gift, Lock, ShieldCheck, UserCheck} from "lucide-react";
 import { pageMetadata } from "@/lib/seo";
 import { NewFeaturePage, type NewFeatureContent } from "@/components/site/NewFeaturePage";
 
@@ -17,7 +17,7 @@ const content: NewFeatureContent = {
   tagline: "Verify once. Unlock more.",
   description:
     "KYC verification confirms your identity so you can access higher-limit features, join the Ambassador programme and receive your one-time verification reward. Submit your details and a document photo from your dashboard — our team reviews every submission.",
-  accent: "#a78bfa",
+  accent: "#2dd4bf",
   icon: BadgeCheck,
   badge: "Identity",
   stats: [

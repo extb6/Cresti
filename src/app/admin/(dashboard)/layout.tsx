@@ -1,5 +1,4 @@
 import { requireAdmin } from "@/lib/auth";
-import { sql } from "@/lib/db";
 import { getNotifications, getUnreadCount } from "@/lib/notify";
 import { getControls } from "@/lib/controls";
 import { DashboardShell } from "@/components/shell/DashboardShell";
@@ -14,14 +13,7 @@ export const metadata = {
 
 export default async function AdminLayout({ children }: { children: React.ReactNode }) {
   const admin = await requireAdmin();
-  const [statsRes, notifications, unread, controls, config, menu] = await Promise.all([
-    sql<{ balance: string; pending: number }>(
-      `SELECT
-        (SELECT COALESCE(SUM(balance),0)::text FROM users) AS balance,
-        ((SELECT COUNT(*)::int FROM deposits WHERE status = 'pending') +
-         (SELECT COUNT(*)::int FROM withdrawals WHERE status = 'pending') +
-         (SELECT COUNT(*)::int FROM support_tickets WHERE status = 'open')) AS pending`,
-    ),
+  const [notifications, unread, controls, config, menu] = await Promise.all([
     getNotifications("admin", admin.id, 30),
     getUnreadCount("admin", admin.id),
     getControls(),
@@ -38,8 +30,6 @@ export default async function AdminLayout({ children }: { children: React.ReactN
         username={admin.username}
         email={admin.email}
         role={admin.role}
-        platformBalance={Number(statsRes.rows[0]?.balance ?? 0)}
-        pendingCount={Number(statsRes.rows[0]?.pending ?? 0)}
         initialNotifications={notifications}
         initialUnread={unread}
         announcement={controls.maintenance_mode ? "Maintenance mode is active on the user dashboard." : ""}

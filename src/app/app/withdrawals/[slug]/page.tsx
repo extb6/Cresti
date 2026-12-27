@@ -23,7 +23,7 @@ export default async function WithdrawMethodPage({ params }: { params: Promise<{
   const [controls, settings, wallets] = await Promise.all([
     getControls(),
     getSettings(),
-    getSavedWallets(user.id),
+    getSavedWallets(),
   ]);
   const globalFeePct = numSetting(settings, "withdraw_fee_pct", 1);
   const totalFeePct = globalFeePct + method.fee_pct;

@@ -22,6 +22,16 @@ export default async function AdminGatewaysPage() {
     getPaymentMethods("withdrawal", true),
   ]);
   const rowFor = (provider: string) => rows.find((r) => r.provider === provider);
+  // Never send stored secrets to the browser — replace them with a configured marker.
+  const safeRows = rows.map((r) => {
+    const meta = GATEWAY_BY_ID[r.provider];
+    const config = { ...r.config };
+    for (const field of meta.fields) {
+      if (field.type === "password" && config[field.key]) config[field.key] = "configured";
+    }
+    return { ...r, config };
+  });
+  const safeRowFor = (provider: string) => safeRows.find((r) => r.provider === provider);
   const connectedCount = rows.filter((r) => r.enabled && gatewayIsConfigured(r.provider, r.config)).length;
   const autoMethods = [...depositMethods, ...withdrawalMethods].filter((m) => m.gateway);
   const visibleAuto = autoMethods.filter((m) => {
@@ -57,7 +67,7 @@ export default async function AdminGatewaysPage() {
             key={meta.id}
             meta={meta}
             row={
-              rowFor(meta.id) ?? {
+              safeRowFor(meta.id) ?? {
                 provider: meta.id,
                 enabled: false,
                 config: {},

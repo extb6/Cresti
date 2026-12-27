@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
-import { ArrowRight, HelpCircle, Minus, Plus, Search, X } from "lucide-react";
+import {ArrowRight, Minus, Plus, Search, X} from "lucide-react";
 import type { FaqItem } from "@/lib/blog";
 
 export function FaqSection({

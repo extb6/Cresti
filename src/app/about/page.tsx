@@ -1,26 +1,7 @@
 import Link from "next/link";
 import { pageMetadata } from "@/lib/seo";
 import type { Metadata } from "next";
-import {
-  ArrowRight,
-  Building2,
-  CheckCircle2,
-  Clock,
-  Cpu,
-  Globe2,
-  HeartHandshake,
-  Mail,
-  MapPin,
-  Network,
-  Phone,
-  Rocket,
-  Server,
-  ShieldCheck,
-  Sparkles,
-  Target,
-  TrendingUp,
-  Users,
-} from "lucide-react";
+import {ArrowRight, Building2, CheckCircle2, Clock, Cpu, Globe2, HeartHandshake, Mail, MapPin, Network, Phone, Rocket, Server, ShieldCheck, Sparkles, Target, TrendingUp} from "lucide-react";
 import { Navbar } from "@/components/site/Navbar";
 import { Footer } from "@/components/site/Footer";
 import { SiteExtras } from "@/components/site/SiteExtras";
@@ -86,21 +67,21 @@ const TEAMS = [
     name: "Platform Engineering",
     focus: "Terminal, payments and core infrastructure",
     initials: "PE",
-    color: "from-sky-400 to-indigo-500",
+    color: "from-cyan-400 to-teal-500",
     size: "42 engineers",
   },
   {
     name: "Data & AI",
     focus: "Xchain models, risk signals and Recoverly strategies",
     initials: "DA",
-    color: "from-fuchsia-400 to-pink-500",
+    color: "from-teal-400 to-emerald-500",
     size: "21 researchers",
   },
   {
     name: "Risk & Compliance",
     focus: "KYC, AML screening, audits and client protection",
     initials: "RC",
-    color: "from-amber-400 to-orange-500",
+    color: "from-amber-300 to-amber-500",
     size: "16 specialists",
   },
   {

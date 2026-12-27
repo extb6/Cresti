@@ -2,7 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { requireAdmin, requireUser } from "@/lib/auth";
-import { sql } from "@/lib/db";
+
 import { getControls } from "@/lib/controls";
 import { kycBlockMessage } from "@/lib/kyc";
 import {

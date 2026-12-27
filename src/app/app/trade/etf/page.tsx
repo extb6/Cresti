@@ -7,10 +7,7 @@ export default async function Page() {
   return (
     <DeskTerminal
       slug="etf"
-      title="ETF Trading Terminal"
-      tagline="Trade thematic and index ETFs from one professional order ticket with live market depth."
       category="ETFs"
-      accent="#2dd4bf"
     />
   );
 }

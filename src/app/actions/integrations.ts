@@ -6,6 +6,7 @@ import { setSetting } from "@/lib/settings";
 import {
   GATEWAY_BY_ID,
   gatewayIsConfigured,
+  getGatewayRow,
   isGatewayProvider,
   recordGatewayCheck,
   saveGatewayRow,
@@ -23,9 +24,12 @@ export async function saveGatewayAction(_prev: IntegrationState, formData: FormD
   const meta = GATEWAY_BY_ID[provider];
   const enabled = formData.get("enabled") === "on";
 
+  const existing = await getGatewayRow(provider);
   const config: Record<string, string> = {};
   for (const field of meta.fields) {
-    config[field.key] = String(formData.get(field.key) || "").trim().slice(0, 2000);
+    const submitted = String(formData.get(field.key) || "").trim().slice(0, 2000);
+    config[field.key] =
+      field.type === "password" && !submitted ? existing.config[field.key] || "" : submitted;
   }
 
   if (enabled && !gatewayIsConfigured(provider, config)) {
@@ -59,9 +63,12 @@ export async function testGatewayAction(_prev: IntegrationState, formData: FormD
   const provider: GatewayProvider = providerRaw;
   const meta = GATEWAY_BY_ID[provider];
 
+  const existing = await getGatewayRow(provider);
   const config: Record<string, string> = {};
   for (const field of meta.fields) {
-    config[field.key] = String(formData.get(field.key) || "").trim().slice(0, 2000);
+    const submitted = String(formData.get(field.key) || "").trim().slice(0, 2000);
+    config[field.key] =
+      field.type === "password" && !submitted ? existing.config[field.key] || "" : submitted;
   }
   if (!gatewayIsConfigured(provider, config)) {
     return { error: "Fill in the required fields first, then test the connection." };

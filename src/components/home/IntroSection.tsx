@@ -6,11 +6,9 @@ import { INTRO_TRUST } from "./home-data";
 export function IntroSection({
   content,
   videoUrl,
-  primaryHref,
 }: {
   content: HomepageContent;
   videoUrl: string;
-  primaryHref: string;
 }) {
   return (
     <section className="relative overflow-hidden border-y border-white/[0.06] bg-ink-950 px-4 py-16 sm:px-6 sm:py-20">

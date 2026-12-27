@@ -496,13 +496,13 @@ export default async function AdminPage() {
   });
 
   const equitySegments: EquitySegment[] = [
-    { label: "Accounts", value: wallets, color: "#5b8cff" },
+    { label: "Accounts", value: wallets, color: "#10d98c" },
     { label: "Futures", value: futuresEquity, color: "#ff6b7a" },
     { label: "Margin", value: marginEquity, color: "#fbbf24" },
     { label: "Forex", value: forexEquity, color: "#22d3ee" },
-    { label: "Stocks", value: stocksEquity, color: "#a855f7" },
-    { label: "ETFs", value: etfsEquity, color: "#f472b6" },
-    { label: "Bonds", value: bondsEquity, color: "#64748b" },
+    { label: "Stocks", value: stocksEquity, color: "#2dd4bf" },
+    { label: "ETFs", value: etfsEquity, color: "#5eead4" },
+    { label: "Bonds", value: bondsEquity, color: "#6d8c82" },
   ];
 
   const futuresOrders = positions.filter((p) => p.product === "futures");
@@ -512,10 +512,10 @@ export default async function AdminPage() {
   const bondPositions = positions.filter((p) => p.category === "Bonds");
 
   const tradingRows = [
-    { name: "Futures", tag: "Live", value: futuresEquity, color: "#ff6b7a", tagColor: "#ff8b96" },
+    { name: "Futures", tag: "Live", value: futuresEquity, color: "#ff6b7a", tagColor: "#ff6b7a" },
     { name: "Margin", tag: "Live", value: marginEquity, color: "#fbbf24", tagColor: "#fbbf24" },
     { name: "Forex", tag: "Live", value: forexEquity, color: "#22d3ee", tagColor: "#22d3ee" },
-    { name: "Forex", tag: "Demo", value: 0, color: "#64748b", tagColor: "#64748b" },
+    { name: "Forex", tag: "Demo", value: 0, color: "#6d8c82", tagColor: "#6d8c82" },
   ];
 
   return (
@@ -563,7 +563,7 @@ export default async function AdminPage() {
           <div className="flex items-center justify-between gap-3">
             <CardPill className="border-teal-400/25 bg-teal-400/10 text-teal-300">System equity</CardPill>
             <span className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-emerald-300">
-              <span className="h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_10px_rgba(52,211,153,0.9)]" /> Live
+              <span className="h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_10px_rgba(16,217,140,0.9)]" /> Live
             </span>
           </div>
           <p className="adm-big mt-5">{money(totalEquity)}</p>
@@ -585,7 +585,7 @@ export default async function AdminPage() {
             <MiniStat label="Stocks" value={tileMoney(stocksEquity)} color="text-teal-300" />
           </div>
           <div className="mt-2.5 grid grid-cols-2 gap-2.5">
-            <MiniStat label="ETFs" value={tileMoney(etfsEquity)} color="text-pink-300" />
+            <MiniStat label="ETFs" value={tileMoney(etfsEquity)} color="text-teal-300" />
             <MiniStat label="Bonds" value={tileMoney(bondsEquity)} color="text-slate-300" />
           </div>
         </AdmCard>
@@ -675,7 +675,7 @@ export default async function AdminPage() {
           <div className="flex items-center justify-between gap-3">
             <CardPill className="border-teal-400/25 bg-teal-400/10 text-teal-300">Trading</CardPill>
             <span className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-emerald-300">
-              <span className="h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_10px_rgba(52,211,153,0.9)]" /> Live data
+              <span className="h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_10px_rgba(16,217,140,0.9)]" /> Live data
             </span>
           </div>
 
@@ -724,7 +724,7 @@ export default async function AdminPage() {
           <ModuleCard
             title="ETFs"
             icon={BarChart3}
-            accent={{ ring: "border-pink-400/25 bg-pink-400/10", text: "text-pink-300" }}
+            accent={{ ring: "border-teal-400/25 bg-teal-400/10", text: "text-teal-300" }}
             positions={etfPositions}
           />
           <ModuleCard

@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
+import { MessageCircle } from "lucide-react";
 
 export type LiveChatConfig = {
   provider: string;
@@ -19,6 +20,7 @@ declare global {
     intercomSettings?: Record<string, unknown>;
     __lc?: Record<string, unknown>;
     _smartsupp?: Record<string, unknown>;
+    smartsupp?: (...args: unknown[]) => void;
     __liveChatLoaded?: boolean;
   }
 }
@@ -55,6 +57,7 @@ export function LiveChatLoader({ config }: { config: LiveChatConfig }) {
   const isApp = pathname.startsWith("/app");
   const isAdmin = pathname.startsWith("/admin");
   const shouldShow = !isAdmin && (isApp ? config.showApp : config.showPublic);
+  const [launcherReady, setLauncherReady] = useState(false);
 
   useEffect(() => {
     if (!shouldShow) return;
@@ -111,7 +114,26 @@ export function LiveChatLoader({ config }: { config: LiveChatConfig }) {
       if (!key) return;
       window._smartsupp = window._smartsupp || {};
       window._smartsupp.key = key;
+      // Hide the provider's default purple launcher so the project can render its own branded button.
+      if (!document.getElementById("rc-smartsupp-hide")) {
+        const style = document.createElement("style");
+        style.id = "rc-smartsupp-hide";
+        style.textContent = '#smartsupp-widget-container [data-testid="widgetButtonFrame"]{display:none!important}';
+        document.head.appendChild(style);
+      }
       loadScript("https://www.smartsuppchat.com/loader.js", "rc-live-chat-smartsupp");
+      let tries = 0;
+      const detect = () => {
+        if (document.getElementById("smartsupp-widget-container")) {
+          setLauncherReady(true);
+          return;
+        }
+        if (tries < 40) {
+          tries += 1;
+          setTimeout(detect, 250);
+        }
+      };
+      setTimeout(detect, 250);
       return;
     }
 
@@ -120,5 +142,22 @@ export function LiveChatLoader({ config }: { config: LiveChatConfig }) {
     }
   }, [shouldShow, config]);
 
-  return null;
+  if (!shouldShow || config.provider !== "smartsupp" || !launcherReady) return null;
+
+  return (
+    <button
+      type="button"
+      aria-label="Open live chat"
+      onClick={() => {
+        try {
+          window.smartsupp?.("chat:open");
+        } catch {
+          /* ignore */
+        }
+      }}
+      className="fixed bottom-5 right-5 z-[70] flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-br from-vx-primary to-vx-accent text-ink-950 shadow-[0_14px_40px_-10px_rgba(16,217,140,0.85)] ring-4 ring-ink-950/40 transition hover:scale-105 hover:shadow-[0_18px_50px_-10px_rgba(16,217,140,0.95)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-vx-accent"
+    >
+      <MessageCircle className="h-6 w-6" strokeWidth={2.2} />
+    </button>
+  );
 }

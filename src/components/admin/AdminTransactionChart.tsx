@@ -21,7 +21,7 @@ const RANGES: { key: ChartRange; label: string }[] = [
   { key: "ytd", label: "YTD" },
 ];
 
-const CREDIT = "#2dd4a7";
+const CREDIT = "#10d98c";
 const DEBIT = "#ff6b7a";
 
 function niceMax(value: number) {
@@ -182,7 +182,7 @@ export function AdminTransactionChart({ data }: { data: ChartData }) {
 
       <div className="mt-4 flex items-center gap-5">
         <span className="inline-flex items-center gap-2 font-mono text-[11px] text-slate-300">
-          <span className="h-2.5 w-2.5 rounded-full" style={{ background: CREDIT, boxShadow: "0 0 10px rgba(45,212,167,0.7)" }} /> Credit
+          <span className="h-2.5 w-2.5 rounded-full" style={{ background: CREDIT, boxShadow: "0 0 10px rgba(16,217,140,0.7)" }} /> Credit
         </span>
         <span className="inline-flex items-center gap-2 font-mono text-[11px] text-slate-300">
           <span className="h-2.5 w-2.5 rounded-full" style={{ background: DEBIT, boxShadow: "0 0 10px rgba(255,107,122,0.7)" }} /> Debit
@@ -211,13 +211,13 @@ export function AdminTransactionChart({ data }: { data: ChartData }) {
 
           {model.ticks.map((t, i) => (
             <g key={i}>
-              <line x1={PAD.left} x2={W - PAD.right} y1={t.y} y2={t.y} stroke="rgba(148,177,226,0.1)" strokeDasharray="3 5" />
-              <text x={PAD.left - 10} y={t.y + 3} textAnchor="end" fontSize="10" fill="#64748b" fontFamily="ui-monospace, monospace">
+              <line x1={PAD.left} x2={W - PAD.right} y1={t.y} y2={t.y} stroke="rgba(134,181,168,0.12)" strokeDasharray="3 5" />
+              <text x={PAD.left - 10} y={t.y + 3} textAnchor="end" fontSize="10" fill="#6d8c82" fontFamily="ui-monospace, monospace">
                 {axisLabel(t.value)}
               </text>
             </g>
           ))}
-          <line x1={PAD.left} x2={W - PAD.right} y1={PAD.top + PH} y2={PAD.top + PH} stroke="rgba(148,177,226,0.22)" />
+          <line x1={PAD.left} x2={W - PAD.right} y1={PAD.top + PH} y2={PAD.top + PH} stroke="rgba(134,181,168,0.24)" />
 
           {model.debitArea && <path d={model.debitArea} fill="url(#admDebitFill)" />}
           {model.creditArea && <path d={model.creditArea} fill="url(#admCreditFill)" />}
@@ -226,11 +226,11 @@ export function AdminTransactionChart({ data }: { data: ChartData }) {
 
           {showDots &&
             model.creditPts.map((p, i) => (
-              <circle key={`c-${i}`} cx={p.x} cy={p.y} r="3.2" fill="#081020" stroke={CREDIT} strokeWidth="2" />
+              <circle key={`c-${i}`} cx={p.x} cy={p.y} r="3.2" fill="#03110f" stroke={CREDIT} strokeWidth="2" />
             ))}
           {showDots &&
             model.debitPts.map((p, i) => (
-              <circle key={`d-${i}`} cx={p.x} cy={p.y} r="3.2" fill="#081020" stroke={DEBIT} strokeWidth="2" />
+              <circle key={`d-${i}`} cx={p.x} cy={p.y} r="3.2" fill="#03110f" stroke={DEBIT} strokeWidth="2" />
             ))}
 
           {hover !== null && points[hover] && (
@@ -250,7 +250,7 @@ export function AdminTransactionChart({ data }: { data: ChartData }) {
                 y={H - 10}
                 textAnchor={i === 0 ? "start" : i === points.length - 1 ? "end" : "middle"}
                 fontSize="10"
-                fill="#64748b"
+                fill="#6d8c82"
                 fontFamily="ui-monospace, monospace"
               >
                 {p.label}

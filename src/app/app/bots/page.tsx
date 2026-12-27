@@ -55,7 +55,7 @@ export default async function BotsPage() {
             bot.color === "cyan"
               ? { text: "text-neon-cyan", ring: "border-neon-cyan/30", bar: "from-neon-cyan to-neon-lime" }
               : bot.color === "amber"
-                ? { text: "text-neon-amber", ring: "border-neon-amber/30", bar: "from-neon-amber to-neon-pink" }
+                ? { text: "text-neon-amber", ring: "border-neon-amber/30", bar: "from-neon-amber to-down" }
                 : { text: "text-neon-violet", ring: "border-neon-violet/30", bar: "from-neon-violet to-neon-cyan" };
           return (
             <div key={bot.id} className={`neon-card ${accent.ring}`}>

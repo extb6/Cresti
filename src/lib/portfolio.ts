@@ -28,7 +28,7 @@ export const PORTFOLIO_TYPES: PortfolioTypeMeta[] = [
     description:
       "Forex Trading is built for currency pairs. Choose a pair, set your stake and leverage, and pick a trade duration. The terminal monitors the market for the life of the trade and settles automatically when the timer ends.",
     categories: ["Forex"],
-    accent: "#2dd4a7",
+    accent: "#10d98c",
     minSetting: "portfolio_forex_min",
     enabledSetting: "portfolio_forex_enabled",
     leverageSetting: "portfolio_forex_leverage",
@@ -54,7 +54,7 @@ export const PORTFOLIO_TYPES: PortfolioTypeMeta[] = [
     description:
       "Futures Trading focuses on contract markets such as equity indices, crude oil, gold and treasury futures. Choose a contract, direction and duration, and the terminal manages the position through to cash settlement.",
     categories: ["Futures"],
-    accent: "#f472b6",
+    accent: "#5eead4",
     minSetting: "portfolio_futures_min",
     enabledSetting: "portfolio_futures_enabled",
     leverageSetting: "portfolio_futures_leverage",

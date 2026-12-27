@@ -34,7 +34,7 @@ export function AdminEquityDonut({
 
       <div className="relative mx-auto mt-5 h-[232px] w-[232px]">
         <svg viewBox="0 0 232 232" className="h-full w-full" role="img" aria-label="Equity breakdown">
-          <circle cx="116" cy="116" r={R} fill="none" stroke="rgba(148,177,226,0.1)" strokeWidth="30" />
+          <circle cx="116" cy="116" r={R} fill="none" stroke="rgba(134,181,168,0.12)" strokeWidth="30" />
           {total > 0 &&
             positive.map((s) => {
               const len = (s.value / total) * CIRC;
@@ -72,7 +72,7 @@ export function AdminEquityDonut({
             x="116"
             y="130"
             textAnchor="middle"
-            fill="#64748b"
+            fill="#6d8c82"
             fontSize="8.5"
             letterSpacing="2"
             fontFamily="ui-monospace, monospace"

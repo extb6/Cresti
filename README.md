@@ -6,7 +6,7 @@
 ![Recoverly landing page](docs/landing.png)
 
 
-A modern **Next.js 15 (App Router) + TypeScript + Neon Postgres** crypto trading exchange built under the **Recoverly** brand (`recoverly.live`) with a deep emerald-to-navy gradient dark theme, 3D glossy wordmark and app icon. Built to run on **GitHub** and deploy on **Vercel** as a single full-stack app.
+A modern **Next.js 15 (App Router) + TypeScript + Neon Postgres** crypto trading exchange built under the **Recoverly** brand (`recoverly.live`) with a deep emerald-to-teal gradient dark theme, 3D glossy wordmark and app icon. Built to run on **GitHub** and deploy on **Vercel** as a single full-stack app.
 
 ## Recoverly highlights
 - **Five dedicated trading desks** — `/app/trade/futures`, `/margin`, `/forex`, `/bonds`, `/etf`, plus the full multi-market terminal at `/app/trade`.

@@ -60,7 +60,7 @@ export default async function AdminWithdrawalsPage() {
 
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-5">
         <StatTile label="Pending payouts" value={stats.pending} icon={Clock} accent="text-neon-amber" ring="border-neon-amber/25 bg-neon-amber/10" />
-        <StatTile label="Pending value" value={money(Number(stats.pending_amount))} icon={Wallet} accent="text-neon-pink" ring="border-neon-pink/25 bg-neon-pink/10" />
+        <StatTile label="Pending value" value={money(Number(stats.pending_amount))} icon={Wallet} accent="text-down" ring="border-down/25 bg-down/10" />
         <StatTile label="Completed payouts" value={stats.completed} icon={Check} accent="text-neon-lime" ring="border-neon-lime/25 bg-neon-lime/10" />
         <StatTile label="Total paid" value={money(Number(stats.completed_amount))} icon={ArrowUpRight} accent="text-brand-bright" />
         <StatTile label="Fees collected" value={money(Number(stats.fees))} icon={Wallet} accent="text-neon-cyan" ring="border-neon-cyan/25 bg-neon-cyan/10" />
@@ -76,7 +76,7 @@ export default async function AdminWithdrawalsPage() {
         ) : (
           <div className="grid gap-3 lg:grid-cols-2">
             {pending.map((w) => (
-              <div key={w.id} className="rounded-2xl border border-neon-pink/20 bg-neon-pink/[0.04] p-4">
+              <div key={w.id} className="rounded-2xl border border-down/20 bg-down/[0.04] p-4">
                 <div className="flex flex-wrap items-start justify-between gap-2">
                   <div className="min-w-0">
                     <p className="font-mono text-[11px] text-slate-400">{w.ref} · {w.user_email}</p>

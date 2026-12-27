@@ -148,7 +148,7 @@ export function PriceChart({
   }
 
   const isUp = positive ?? data[data.length - 1].price >= data[0].price;
-  const color = isUp ? "#2DD4A7" : "#FF6B7A";
+  const color = isUp ? "#10d98c" : "#FF6B7A";
   const hovered = hoverIndex !== null ? chart.points[hoverIndex] : null;
 
   const handlePointerMove = (event: React.PointerEvent<SVGSVGElement>) => {
@@ -200,7 +200,7 @@ export function PriceChart({
                 x2={width - (showAxis ? 56 : 8)}
                 y1={tick.y}
                 y2={tick.y}
-                stroke="rgba(148,177,226,0.09)"
+                stroke="rgba(134,181,168,0.12)"
                 strokeWidth="1"
                 strokeDasharray="3 5"
               />
@@ -215,7 +215,7 @@ export function PriceChart({
                 y={tick.y + 4}
                 textAnchor="end"
                 fontSize="11"
-                fill="rgba(134,149,178,0.85)"
+                fill="rgba(143,176,164,0.85)"
                 fontFamily="var(--font-geist-mono), monospace"
               >
                 {tick.label}
@@ -242,7 +242,7 @@ export function PriceChart({
                 y={height - 8}
                 textAnchor={index === 0 ? "start" : index === chart.xTicks.length - 1 ? "end" : "middle"}
                 fontSize="11"
-                fill="rgba(134,149,178,0.8)"
+                fill="rgba(143,176,164,0.8)"
                 fontFamily="var(--font-geist-mono), monospace"
               >
                 {tick.label}
@@ -257,12 +257,12 @@ export function PriceChart({
               x2={hovered.x}
               y1={chart.padTop - 4}
               y2={height - (showAxis ? 26 : 6)}
-              stroke="rgba(210,225,255,0.35)"
+              stroke="rgba(214,235,228,0.35)"
               strokeWidth="1"
               strokeDasharray="4 4"
             />
             <circle cx={hovered.x} cy={hovered.y} r="8" fill={color} opacity="0.18" />
-            <circle cx={hovered.x} cy={hovered.y} r="4" fill="#070C15" stroke={color} strokeWidth="2.4" vectorEffect="non-scaling-stroke" />
+            <circle cx={hovered.x} cy={hovered.y} r="4" fill="#03110f" stroke={color} strokeWidth="2.4" vectorEffect="non-scaling-stroke" />
           </g>
         ) : null}
       </svg>

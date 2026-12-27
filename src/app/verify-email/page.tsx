@@ -16,7 +16,7 @@ export default async function VerifyEmailPage({ searchParams }: { searchParams: 
     : null;
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-[#05080f] px-4 py-16">
+    <div className="flex min-h-screen items-center justify-center bg-ink-950 px-4 py-16">
       <div className="w-full max-w-md rounded-3xl border border-white/10 bg-ink-850 p-8 text-center shadow-panel">
         <Logo
           href="/"

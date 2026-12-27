@@ -40,7 +40,7 @@ export function ProfitChart({ data }: { data: { label: string; value: number }[]
             <linearGradient id="profitLine" x1="0" y1="0" x2="1" y2="0">
               <stop offset="0%" stopColor="#34f0a8" />
               <stop offset="55%" stopColor="#22d3ee" />
-              <stop offset="100%" stopColor="#a3e635" />
+              <stop offset="100%" stopColor="#34f0a8" />
             </linearGradient>
           </defs>
           {[0.25, 0.5, 0.75].map((f) => (
@@ -56,7 +56,7 @@ export function ProfitChart({ data }: { data: { label: string; value: number }[]
             </>
           )}
           {!hasData && (
-            <text x={width / 2} y={height / 2} textAnchor="middle" fill="rgba(148,163,184,0.7)" fontSize="14">
+            <text x={width / 2} y={height / 2} textAnchor="middle" fill="rgba(143,176,164,0.7)" fontSize="14">
               Activate a bot to start earning daily profits
             </text>
           )}

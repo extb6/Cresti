@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { BadgeCheck, Gift, HandCoins, MessageCircle, ShieldCheck, Users, Wallet, Zap } from "lucide-react";
+import {BadgeCheck, Gift, HandCoins, MessageCircle, ShieldCheck, Users, Wallet} from "lucide-react";
 import { pageMetadata } from "@/lib/seo";
 import { NewFeaturePage, type NewFeatureContent } from "@/components/site/NewFeaturePage";
 
@@ -17,7 +17,7 @@ const content: NewFeatureContent = {
   tagline: "One shared wallet. Shared plans. Equal split.",
   description:
     "Combine two or more Recoverly accounts into a single joint account. Every member contributes from their own balance into the joint wallet, the group starts a plan together, earnings accumulate in the joint wallet, and everything is split equally back to each member's main balance.",
-  accent: "#5ba8ff",
+  accent: "#22d3ee",
   icon: Users,
   badge: "Team feature",
   stats: [

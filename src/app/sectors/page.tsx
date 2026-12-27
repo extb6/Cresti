@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { pageMetadata } from "@/lib/seo";
-import { ArrowRight, Lock, ShieldCheck } from "lucide-react";
+import {ArrowRight, Lock} from "lucide-react";
 import { Navbar } from "@/components/site/Navbar";
 import { Footer } from "@/components/site/Footer";
 import { SiteExtras } from "@/components/site/SiteExtras";

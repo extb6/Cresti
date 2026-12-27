@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowRight, Layers, Lock } from "lucide-react";
-import { sql } from "@/lib/db";
-import { getSectorSettings, getPlans, featureName, type Plan } from "@/lib/plans";
+
+import {getSectorSettings, getPlans, type Plan} from "@/lib/plans";
 import { LEVEL_OPTIONS, TRADE_SECTORS } from "@/lib/sectors";
 import { saveSectorAction } from "@/app/actions/site";
 import { AdminForm, CheckRow } from "@/components/admin/AdminForm";
@@ -22,7 +22,6 @@ export default async function AdminSectorsPage() {
     else plansBySlug.set(p.feature_slug, [p]);
   }
 
-  const totalPlans = plans.length;
 
   return (
     <div className="space-y-6">
@@ -45,7 +44,7 @@ export default async function AdminSectorsPage() {
                     <p className="font-mono text-[10px] uppercase tracking-wider text-slate-500">/sectors/{sector.slug}</p>
                   </div>
                 </div>
-                <Link href={`/sectors/${sector.slug}`} target="_blank" className="inline-flex shrink-0 items-center gap-1 text-[11px] font-semibold text-brand-bright hover:underline">
+                <Link href={`/sectors/${sector.slug}`} target="_blank" rel="noopener noreferrer" className="inline-flex shrink-0 items-center gap-1 text-[11px] font-semibold text-brand-bright hover:underline">
                   View page <ArrowRight className="h-3 w-3" />
                 </Link>
               </div>

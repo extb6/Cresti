@@ -45,13 +45,13 @@ export default async function TransactionsPage() {
                 {txs.map((t) => (
                   <tr key={t.id} className="border-b border-white/[0.04] last:border-0 hover:bg-white/[0.02]">
                     <td className="py-3">
-                      <span className={`flex h-8 w-8 items-center justify-center rounded-lg border ${t.type === "credit" ? "border-neon-lime/25 bg-neon-lime/10 text-neon-lime" : "border-neon-pink/25 bg-neon-pink/10 text-neon-pink"}`}>
+                      <span className={`flex h-8 w-8 items-center justify-center rounded-lg border ${t.type === "credit" ? "border-neon-lime/25 bg-neon-lime/10 text-neon-lime" : "border-down/25 bg-down/10 text-down"}`}>
                         {t.type === "credit" ? <ArrowDownToLine className="h-3.5 w-3.5" /> : <ArrowUpRight className="h-3.5 w-3.5" />}
                       </span>
                     </td>
                     <td className="py-3 text-slate-200">{t.description}</td>
                     <td className="py-3"><span className={`badge ${statusColor(t.status)}`}>{statusLabel(t.status)}</span></td>
-                    <td className={`py-3 text-right font-mono font-semibold ${t.type === "credit" ? "text-neon-lime" : "text-neon-pink"}`}>
+                    <td className={`py-3 text-right font-mono font-semibold ${t.type === "credit" ? "text-neon-lime" : "text-down"}`}>
                       {t.type === "credit" ? "+" : "-"}{money(t.amount)}
                     </td>
                   </tr>
@@ -64,7 +64,7 @@ export default async function TransactionsPage() {
 
         <div className="grid gap-4 sm:grid-cols-3">
           <StatTile label="Total credits" value={`+${money(credits)}`} icon={ArrowDownToLine} accent="text-neon-lime" ring="border-neon-lime/25 bg-neon-lime/10" sub="Money in" />
-          <StatTile label="Total debits" value={`-${money(debits)}`} icon={ArrowUpRight} accent="text-neon-pink" ring="border-neon-pink/25 bg-neon-pink/10" sub="Money out" />
+          <StatTile label="Total debits" value={`-${money(debits)}`} icon={ArrowUpRight} accent="text-down" ring="border-down/25 bg-down/10" sub="Money out" />
           <StatTile label="Entries" value={txs.length} icon={Receipt} accent="text-neon-cyan" ring="border-neon-cyan/25 bg-neon-cyan/10" sub="Last 100 records" />
         </div>
     </div>

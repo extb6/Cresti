@@ -64,7 +64,7 @@ export const FEATURES: Feature[] = [
     description:
       "Build a portfolio from individual companies or start with a diversified exchange-traded fund. Every position is priced from the same live feed, so your P&L, allocation and buying power always agree.",
     icon: Layers,
-    accent: "#5ba8ff",
+    accent: "#22d3ee",
     group: "Invest",
     badge: "Equities",
     stats: [
@@ -125,7 +125,7 @@ export const FEATURES: Feature[] = [
     description:
       "Crypto markets run around the clock, and so does your access to them. Take spot-style long or short positions on the most liquid digital assets with transparent margin, instant fills and no custody friction.",
     icon: Bitcoin,
-    accent: "#a855f7",
+    accent: "#2dd4bf",
     group: "Invest",
     badge: "Digital assets",
     stats: [
@@ -187,7 +187,7 @@ export const FEATURES: Feature[] = [
     description:
       "Fixed income gives your portfolio a yield engine. Access Treasury and corporate bond funds with published yields, duration and credit quality, and see how each rung of a ladder contributes to your annual income.",
     icon: Landmark,
-    accent: "#a3e635",
+    accent: "#34f0a8",
     group: "Income",
     badge: "Yield",
     stats: [
@@ -310,7 +310,7 @@ export const FEATURES: Feature[] = [
     description:
       "From AI hardware to consumer platforms and global banks, trade single-name equities with fractional sizing, transparent margin and instant settlement. Every ticket shows exactly what you control and what you risk.",
     icon: CandlestickChart,
-    accent: "#5ba8ff",
+    accent: "#22d3ee",
     group: "Invest",
     badge: "Single names",
     stats: [
@@ -372,7 +372,7 @@ export const FEATURES: Feature[] = [
     description:
       "Bonds are the income and ballast layer of a portfolio. Choose short, intermediate or long maturities, government or corporate credit, and see the trade-off between yield and interest-rate sensitivity in plain numbers.",
     icon: Banknote,
-    accent: "#a3e635",
+    accent: "#34f0a8",
     group: "Income",
     badge: "Credit",
     stats: [
@@ -494,7 +494,7 @@ export const FEATURES: Feature[] = [
     description:
       "Futures give you leveraged exposure to an index, commodity or rate instrument with a defined contract size. Control a large notional position with a fraction of the capital, and see exactly where your margin runs out.",
     icon: Timer,
-    accent: "#f472b6",
+    accent: "#5eead4",
     group: "Trade",
     badge: "Derivatives",
     stats: [
@@ -618,7 +618,7 @@ export const FEATURES: Feature[] = [
     description:
       "Foreign exchange is the largest market on earth, driven by interest rates, inflation and growth differentials. Trade major pairs with pip-level precision, see pip values and margin requirements up front, and size positions like a professional.",
     icon: Globe2,
-    accent: "#2dd4a7",
+    accent: "#10d98c",
     group: "Trade",
     badge: "Currencies",
     stats: [

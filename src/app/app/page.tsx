@@ -155,7 +155,7 @@ export default async function DashboardPage() {
       <BalanceCard balance={stats.balance} netFlow={netFlow} trend={balanceTrend} kycStatus={user.kyc_status} />
 
       <Panel title="Quick actions" subtitle="Everything you need in one tap." icon={Zap}>
-        <div className="grid grid-cols-4 gap-2.5 sm:grid-cols-6 lg:grid-cols-12">
+        <div className="grid grid-cols-4 gap-2.5 sm:grid-cols-6 lg:grid-cols-[repeat(auto-fit,minmax(96px,1fr))]">
           {QUICK_ACTIONS.filter((action) => action.href !== "/app/ambassador" || user.kyc_status === "verified").map((action) => (
             <Link key={action.href} href={action.href} className="quick-action group">
               <span className="quick-action-icon">
@@ -372,7 +372,7 @@ export default async function DashboardPage() {
                     className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border ${
                       t.type === "credit"
                         ? "border-neon-lime/25 bg-neon-lime/10 text-neon-lime"
-                        : "border-neon-pink/25 bg-neon-pink/10 text-neon-pink"
+                        : "border-down/25 bg-down/10 text-down"
                     }`}
                   >
                     {t.type === "credit" ? <ArrowDownToLine className="h-4 w-4" /> : <ArrowUpRight className="h-4 w-4" />}
@@ -382,7 +382,7 @@ export default async function DashboardPage() {
                     <p className="text-[11px] uppercase tracking-wider text-slate-500">{statusLabel(t.status)}</p>
                   </div>
                 </div>
-                <span className={`shrink-0 font-mono text-sm font-semibold ${t.type === "credit" ? "text-neon-lime" : "text-neon-pink"}`}>
+                <span className={`shrink-0 font-mono text-sm font-semibold ${t.type === "credit" ? "text-neon-lime" : "text-down"}`}>
                   {t.type === "credit" ? "+" : "-"}
                   {money(t.amount)}
                 </span>

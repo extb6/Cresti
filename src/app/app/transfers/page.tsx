@@ -64,7 +64,7 @@ export default async function TransfersPage() {
               {transfers.map((t) => (
                 <div key={t.id} className="flex items-center justify-between gap-3 py-3">
                   <p className="text-sm text-slate-200">{t.description}</p>
-                  <span className={`shrink-0 font-mono text-sm font-semibold ${t.type === "credit" ? "text-neon-lime" : "text-neon-pink"}`}>
+                  <span className={`shrink-0 font-mono text-sm font-semibold ${t.type === "credit" ? "text-neon-lime" : "text-down"}`}>
                     {t.type === "credit" ? "+" : "-"}{money(t.amount)}
                   </span>
                 </div>

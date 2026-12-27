@@ -1,4 +1,4 @@
-import { Mail, Send } from "lucide-react";
+import { Mail, Megaphone, Send } from "lucide-react";
 import { requireAdmin } from "@/lib/auth";
 import { sql } from "@/lib/db";
 import { getSettings } from "@/lib/settings";
@@ -6,6 +6,7 @@ import { EMAIL_EVENTS, type EmailEvent } from "@/lib/email-templates";
 import { EmailConfigForm } from "@/components/admin/EmailConfigForm";
 import { EmailTemplateGallery } from "@/components/admin/EmailTemplateGallery";
 import { CampaignRunForm } from "@/components/admin/CampaignRunForm";
+
 import { getCampaignFeatures } from "@/lib/campaign";
 
 export const metadata = { title: "Admin · Email Flow" };
@@ -39,11 +40,12 @@ export default async function AdminEmailsPage() {
         </div>
       )}
 
-      <div className="grid gap-4 sm:grid-cols-3">
+      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         {[
           { label: "Active provider", value: provider },
           { label: "Templates", value: `${Object.keys(EMAIL_EVENTS).length} events` },
           { label: "Recent log entries", value: `${logs.length} (${sent} delivered)` },
+          { label: "Weekly spotlight", value: `${campaignNext?.name ?? "—"} · last ${campaignLast}` },
         ].map((s) => (
           <div key={s.label} className="stat-tile neon-card p-5">
             <p className="text-[10px] uppercase tracking-widest text-slate-500">{s.label}</p>
@@ -61,14 +63,31 @@ export default async function AdminEmailsPage() {
             email_from_name: settings.email_from_name || "Recoverly",
             support_email: settings.support_email || "support@recoverly.live",
             email_enabled: settings.email_enabled || "true",
-            resend_api_key: settings.resend_api_key || "",
+            resend_api_key: settings.resend_api_key ? "configured" : "",
             smtp_host: settings.smtp_host || "",
             smtp_port: settings.smtp_port || "587",
             smtp_user: settings.smtp_user || "",
-            smtp_pass: settings.smtp_pass || "",
+            smtp_pass: settings.smtp_pass ? "configured" : "",
             smtp_secure: settings.smtp_secure || "false",
           }}
         />
+      </section>
+
+      <section className="neon-card">
+        <div className="flex flex-wrap items-start justify-between gap-3">
+          <div>
+            <h2 className="flex items-center gap-2 text-sm font-semibold text-white">
+              <Megaphone className="h-4 w-4 text-brand-bright" /> Weekly feature spotlight
+            </h2>
+            <p className="mt-1 text-xs text-slate-500">
+              Next up: <span className="font-semibold text-slate-300">{campaignNext?.name ?? "—"}</span> · last sent{" "}
+              <span className="font-mono text-slate-300">{campaignLast}</span>
+            </p>
+          </div>
+        </div>
+        <div className="mt-4">
+          <CampaignRunForm />
+        </div>
       </section>
 
       <section className="neon-card">

@@ -37,7 +37,7 @@ const SECTORS: Sector[] = [
     blurb: "Own fractions of the world's leading companies and diversified baskets with deep liquidity and tight spreads.",
     icon: LineChart,
     tags: ["US & global equities", "Index ETFs", "Fractional shares"],
-    accent: "from-sky-500/25 text-sky-400",
+    accent: "from-cyan-500/25 text-cyan-400",
   },
   {
     slug: "crypto-assets",
@@ -61,7 +61,7 @@ const SECTORS: Sector[] = [
     blurb: "Balance your portfolio with sovereign and corporate bonds designed for predictable, steady yield.",
     icon: Landmark,
     tags: ["Government bonds", "Corporate credit", "Yield strategies"],
-    accent: "from-violet-500/25 text-violet-400",
+    accent: "from-teal-500/25 text-teal-400",
   },
   {
     slug: "commodities",
@@ -69,7 +69,7 @@ const SECTORS: Sector[] = [
     blurb: "Hedge inflation and trade the physical economy through metals, energy and agricultural contracts.",
     icon: Wheat,
     tags: ["Gold & silver", "Energy", "Agriculture"],
-    accent: "from-orange-500/25 text-orange-400",
+    accent: "from-amber-500/25 text-amber-400",
   },
   {
     slug: "business-startups",
@@ -85,7 +85,7 @@ const SECTORS: Sector[] = [
     blurb: "Diversify into alternative assets including fine art, rare items and collectibles via fractional ownership.",
     icon: Palette,
     tags: ["Fine art", "Rare collectibles", "Fractional"],
-    accent: "from-pink-500/25 text-pink-400",
+    accent: "from-rose-500/25 text-rose-400",
   },
   {
     slug: "gaming-esports",
@@ -93,7 +93,7 @@ const SECTORS: Sector[] = [
     blurb: "Invest in the fastest-growing entertainment vertical, from studios and platforms to competitive teams.",
     icon: Gamepad2,
     tags: ["Studios", "Esports teams", "Digital items"],
-    accent: "from-indigo-500/25 text-indigo-400",
+    accent: "from-cyan-400/25 text-cyan-300",
   },
   {
     slug: "cash-savings",

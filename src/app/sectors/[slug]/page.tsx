@@ -3,7 +3,7 @@ import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 import { JsonLd } from "@/components/site/JsonLd";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { AlertTriangle, ArrowRight, Check, ChevronRight, Layers, Lock, Sparkles } from "lucide-react";
+import {AlertTriangle, ArrowRight, Check, ChevronRight, Lock, Sparkles} from "lucide-react";
 import { Navbar } from "@/components/site/Navbar";
 import { Footer } from "@/components/site/Footer";
 import { SiteExtras } from "@/components/site/SiteExtras";

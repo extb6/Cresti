@@ -110,35 +110,8 @@ async function loadReferralPromo(
   }
 }
 
-async function loadReferralProgress(
-  userId: number,
-  levels: EmailReferralLevel[],
-): Promise<EmailReferralPromo["progress"] | undefined> {
-  try {
-    const [countRes, earnRes] = await Promise.all([
-      sql<{ count: string }>("SELECT COUNT(*)::text AS count FROM users WHERE referred_by = $1", [userId]),
-      sql<{ total: string }>(
-        "SELECT COALESCE(SUM(amount), 0)::text AS total FROM bonus_rewards WHERE user_id = $1 AND category IN ('referral','level')",
-        [userId],
-      ),
-    ]);
-    const invites = Number(countRes.rows[0]?.count ?? 0);
-    const earned = Number(earnRes.rows[0]?.total ?? 0);
-    const next = levels.find((l) => l.minReferrals > invites);
-    return {
-      invites,
-      earned,
-      nextName: next?.name,
-      nextAt: next?.minReferrals,
-      nextBonus: next?.bonus,
-    };
-  } catch {
-    return undefined;
-  }
-}
-
 /** Four low-entry plans for the welcome email, each deep-linking to the plans page. */
-async function loadWelcomePlans(baseUrl: string): Promise<EmailPlanCard[]> {
+async function loadWelcomePlans(): Promise<EmailPlanCard[]> {
   try {
     const res = await sql<{
       id: number;
@@ -240,7 +213,7 @@ export async function sendEventEmail(input: SendEmailInput): Promise<string> {
       }
     }
     const isWelcome = input.event === "welcome";
-    const plans = isWelcome ? await loadWelcomePlans(baseUrl) : undefined;
+    const plans = isWelcome ? await loadWelcomePlans() : undefined;
     const renderInput = {
       ...input,
       baseUrl,

@@ -14,18 +14,6 @@ export type PlatformControls = {
   support_email: string;
 };
 
-const boolKeys = [
-  "maintenance_mode",
-  "signup_enabled",
-  "trading_enabled",
-  "deposits_enabled",
-  "withdrawals_enabled",
-  "bots_enabled",
-  "plans_enabled",
-  "transfers_enabled",
-  "referrals_enabled",
-] as const;
-
 export async function getControls(): Promise<PlatformControls> {
   const s = await getSettings();
   return {

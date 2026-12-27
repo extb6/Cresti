@@ -21,7 +21,7 @@ export function MaintenanceGate({
   if (pathname.startsWith("/admin") || pathname.startsWith("/login")) return null;
 
   return (
-    <div className="fixed inset-0 z-[195] flex items-center justify-center bg-[#05080f] px-4 text-center">
+    <div className="fixed inset-0 z-[195] flex items-center justify-center bg-ink-950 px-4 text-center">
       <div className="w-full max-w-lg">
         <img src={logo} alt={companyName} className="mx-auto h-16 w-auto object-contain" />
         <span className="mx-auto mt-8 flex h-16 w-16 items-center justify-center rounded-2xl border border-neon-amber/30 bg-neon-amber/10 text-neon-amber">

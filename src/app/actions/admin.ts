@@ -6,7 +6,6 @@ import { sql, withTransaction } from "@/lib/db";
 import { setSetting } from "@/lib/settings";
 import { notifyAdmins, notifyAllUsers, notifyUser } from "@/lib/notify";
 import { sendEventEmail } from "@/lib/email";
-import { applyBonusRules, syncReferralLevel } from "@/lib/bonuses";
 import { money } from "@/lib/format";
 import { paymentMethodLabel } from "@/lib/payment-methods";
 import { finalizeDeposit } from "@/lib/deposit-settle";

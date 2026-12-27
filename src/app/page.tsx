@@ -78,7 +78,7 @@ export default async function HomePage() {
       <HeroSlides primaryHref={primaryHref} content={content} />
       {ticker.length > 0 && <MarketTicker initial={ticker} />}
 
-      <IntroSection content={content} videoUrl={videoUrl} primaryHref={primaryHref} />
+      <IntroSection content={content} videoUrl={videoUrl} />
       <StepsSection />
       <AiSection />
       <BotsSection title={content.botsTitle} subtitle={content.botsSubtitle} loggedIn={loggedIn} />

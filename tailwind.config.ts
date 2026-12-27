@@ -5,6 +5,21 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
+        // Neutral scale re-tinted toward the emerald/teal family so text and
+        // borders sit naturally on the project's green surfaces.
+        slate: {
+          50: "#f4faf7",
+          100: "#e9f4ef",
+          200: "#d6e8e1",
+          300: "#b6d2c8",
+          400: "#8fb0a4",
+          500: "#678a7e",
+          600: "#4d6c61",
+          700: "#38544b",
+          800: "#223b34",
+          900: "#12261f",
+          950: "#06130f",
+        },
         ink: {
           950: "#03110f",
           900: "#051915",
@@ -31,11 +46,11 @@ const config: Config = {
           accent: "#22d3ee",
         },
         neon: {
-          // Secondary accent kept in the emerald → teal → cyan family of the brand.
+          // Secondary accents kept in the emerald → teal → cyan family of the brand.
           violet: "#2dd4bf",
           cyan: "#22d3ee",
           lime: "#34f0a8",
-          pink: "#f472b6",
+          pink: "#ff6b7a",
           amber: "#fbbf24",
           red: "#fb7185",
         },

@@ -11,7 +11,7 @@ import { Reveal } from "@/components/site/Reveal";
 import { Sparkline } from "@/components/Sparkline";
 import { FeatureDemo } from "@/components/features/FeatureDemo";
 import { getSessionUser } from "@/lib/auth";
-import { FEATURES, getFeature } from "@/lib/features";
+import {getFeature} from "@/lib/features";
 import { getInstrument } from "@/lib/instruments";
 import { getQuote, quotePrice } from "@/lib/market";
 

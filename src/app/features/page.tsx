@@ -19,9 +19,9 @@ export const metadata = pageMetadata({
 });
 
 const GROUP_COLORS: Record<string, string> = {
-  Invest: "#5ba8ff",
-  Income: "#a3e635",
-  Trade: "#f472b6",
+  Invest: "#22d3ee",
+  Income: "#34f0a8",
+  Trade: "#5eead4",
 };
 
 export default async function FeaturesPage() {
@@ -137,7 +137,7 @@ export default async function FeaturesPage() {
                   href: "/features/kyc-verification",
                   name: "KYC Verification",
                   icon: BadgeCheck,
-                  accent: "#a3e635",
+                  accent: "#34f0a8",
                   body: "Verify your identity once to unlock gated features, receive a verification reward and access the ambassador programme.",
                 },
                 {

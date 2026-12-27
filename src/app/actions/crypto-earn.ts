@@ -26,6 +26,7 @@ type PlanRow = {
 export async function activateStakingAction(_prev: ActionState, formData: FormData): Promise<ActionState> {
   const user = await requireUser();
   const controls = await getControls();
+  if (controls.maintenance_mode) return { error: "The platform is under maintenance. Please try again later." };
   const settings = await getSettings();
   if (settings.staking_enabled === "false") return { error: "Staking is temporarily unavailable." };
   const msg = await kycBlockMessage(user, "staking");

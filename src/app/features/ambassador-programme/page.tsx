@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { BadgeCheck, Crown, Gift, Handshake, Share2, Sparkles, Star, TrendingUp, Users } from "lucide-react";
+import {BadgeCheck, Crown, Gift, Share2, Sparkles, Star, TrendingUp} from "lucide-react";
 import { pageMetadata } from "@/lib/seo";
 import { NewFeaturePage, type NewFeatureContent } from "@/components/site/NewFeaturePage";
 
