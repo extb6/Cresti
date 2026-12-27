@@ -7,6 +7,8 @@ import type { User } from "./types";
 
 const COOKIE_NAME = "rc_session";
 const MAX_AGE = 60 * 60 * 24 * 7;
+const CHALLENGE_COOKIE = "rc_2fa";
+const CHALLENGE_MAX_AGE = 60 * 10;
 
 function secretKey(): Uint8Array {
   const secret = process.env.JWT_SECRET || "recoverly-dev-secret-change-me";
@@ -42,6 +44,52 @@ export async function destroySession(): Promise<void> {
   store.delete(COOKIE_NAME);
 }
 
+/** Short-lived signed cookie issued after a correct password when 2FA is enabled. */
+export async function createTwoFactorChallenge(input: { id: number; email: string; next?: string }): Promise<void> {
+  const token = await new SignJWT({
+    uid: input.id,
+    email: input.email,
+    purpose: "2fa",
+    next: input.next || "",
+  })
+    .setProtectedHeader({ alg: "HS256" })
+    .setIssuedAt()
+    .setExpirationTime(`${CHALLENGE_MAX_AGE}s`)
+    .sign(secretKey());
+  const store = await cookies();
+  store.set(CHALLENGE_COOKIE, token, {
+    httpOnly: true,
+    sameSite: "lax",
+    secure: process.env.NODE_ENV === "production",
+    path: "/",
+    maxAge: CHALLENGE_MAX_AGE,
+  });
+}
+
+export async function getTwoFactorChallenge(): Promise<{ uid: number; email: string; next: string } | null> {
+  const store = await cookies();
+  const token = store.get(CHALLENGE_COOKIE)?.value;
+  if (!token) return null;
+  try {
+    const { payload } = await jwtVerify(token, secretKey());
+    if (payload.purpose !== "2fa") return null;
+    const uid = Number(payload.uid);
+    if (!Number.isFinite(uid)) return null;
+    return {
+      uid,
+      email: typeof payload.email === "string" ? payload.email : "",
+      next: typeof payload.next === "string" ? payload.next : "",
+    };
+  } catch {
+    return null;
+  }
+}
+
+export async function clearTwoFactorChallenge(): Promise<void> {
+  const store = await cookies();
+  store.delete(CHALLENGE_COOKIE);
+}
+
 export async function getSessionUser(): Promise<User | null> {
   const store = await cookies();
   const token = store.get(COOKIE_NAME)?.value;
@@ -53,7 +101,7 @@ export async function getSessionUser(): Promise<User | null> {
     const res = await sql(
       `SELECT id, name, username, email, role, balance::float8 AS balance,
               bonus_balance::float8 AS bonus_balance, referral_level, referral_code,
-              referred_by, kyc_status, status, created_at, avatar_url
+              referred_by, kyc_status, status, created_at, avatar_url, two_factor_enabled
        FROM users WHERE id = $1`,
       [uid],
     );

@@ -23,6 +23,7 @@ export type User = {
   ambassador_since?: string | null;
   trading_blocked?: boolean | null;
   avatar_url?: string | null;
+  two_factor_enabled?: boolean | null;
 };
 
 export type Bot = {

@@ -4,6 +4,7 @@ import { getSettings } from "@/lib/settings";
 import { getUserPrefs } from "@/lib/prefs";
 import { SettingsPanel, type KycSubmissionRow } from "@/components/app/SettingsPanel";
 import { getSavedWallets } from "@/app/actions/wallets";
+import { getTwoFactorState } from "@/lib/two-factor";
 
 export const metadata = { title: "Settings" };
 export const dynamic = "force-dynamic";
@@ -14,7 +15,8 @@ export default async function SettingsPage({
   searchParams: Promise<{ tab?: string }>;
 }) {
   const user = await requireUser();
-  const [{ tab }, prefs, subsRes, settings, wallets] = await Promise.all([
+  const [twoFactor, { tab }, prefs, subsRes, settings, wallets] = await Promise.all([
+    getTwoFactorState(user.id),
     searchParams,
     getUserPrefs(user.id),
     sql<KycSubmissionRow>(
@@ -32,6 +34,11 @@ export default async function SettingsPage({
       submissions={subsRes.rows}
       kycInstructions={settings.kyc_instructions || ""}
       wallets={wallets}
+      twoFactor={{
+        enabled: twoFactor.enabled,
+        confirmedAt: twoFactor.confirmedAt,
+        recoveryCodesRemaining: twoFactor.recoveryCodesRemaining,
+      }}
       user={{
         name: user.name,
         username: user.username,

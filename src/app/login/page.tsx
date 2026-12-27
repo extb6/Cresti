@@ -3,7 +3,7 @@ import { privatePageMetadata } from "@/lib/seo";
 import { redirect } from "next/navigation";
 import { ArrowLeft, Bot, ShieldCheck, Sparkles } from "lucide-react";
 import { LoginForm } from "@/components/auth/LoginForm";
-import { getSessionUser } from "@/lib/auth";
+import { getSessionUser, getTwoFactorChallenge } from "@/lib/auth";
 import { Logo } from "@/components/site/Logo";
 
 export const metadata = privatePageMetadata("Sign In", "Sign in to your Recoverly account.");
@@ -12,6 +12,8 @@ export const dynamic = "force-dynamic";
 export default async function LoginPage({ searchParams }: { searchParams: Promise<{ next?: string }> }) {
   const user = await getSessionUser().catch(() => null);
   if (user) redirect(user.role === "admin" ? "/admin" : "/app");
+  const challenge = await getTwoFactorChallenge();
+  if (challenge) redirect("/login/2fa");
   const { next } = await searchParams;
 
   return (

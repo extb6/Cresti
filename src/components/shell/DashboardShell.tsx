@@ -13,13 +13,15 @@ import {
   ChevronRight,
   CircleDollarSign,
   ExternalLink,
+  Gift,
   LayoutDashboard,
   LifeBuoy,
+  LockKeyhole,
   LogOut,
   Megaphone,
   Menu,
-  Share2,
   ShieldCheck,
+  Sparkles,
   UserRound,
   Wallet,
   X,
@@ -96,6 +98,7 @@ export function DashboardShell({
   avatar = "",
   nav: navProp,
   mobileNav: mobileNavProp,
+  referral = null,
 }: {
   mode: "user" | "admin";
   name: string;
@@ -113,6 +116,11 @@ export function DashboardShell({
   avatar?: string | null;
   nav?: MenuNode[];
   mobileNav?: MenuNode[];
+  referral?: {
+    pct: string;
+    bonusPool: number;
+    nextBonus: { name: string; amount: number; minReferrals: number; remaining: number; level: number } | null;
+  } | null;
 }) {
   const pathname = usePathname();
   const searchParams = useSearchParams();
@@ -313,6 +321,7 @@ export function DashboardShell({
     { href: homeHref, label: isAdminMode ? "Admin overview" : "Dashboard", icon: LayoutDashboard },
     { href: "/app/settings?tab=profile", label: "Profile & settings", icon: UserRound },
     { href: "/app/settings?tab=security", label: "Security", icon: ShieldCheck },
+    { href: "/app/settings?tab=two-factor", label: "Two-step authentication", icon: LockKeyhole },
     ...(isAdminMode ? [{ href: "/app/notifications", label: "Notifications", icon: Bell }] : []),
     { href: "/app/help", label: "Help & support", icon: LifeBuoy },
   ];
@@ -591,19 +600,75 @@ export function DashboardShell({
               <div className="relative border-t border-white/[0.07] p-3">
                 <Link
                   href="/app/referrals"
-                  className="group block overflow-hidden rounded-2xl border border-neon-lime/25 bg-gradient-to-br from-neon-lime/[0.14] via-ink-900/80 to-ink-900/80 p-3.5 transition hover:border-neon-lime/50"
+                  className="referral-card group relative block overflow-hidden rounded-2xl border border-neon-lime/25 bg-gradient-to-br from-neon-lime/[0.16] via-ink-900/80 to-ink-900/80 p-3.5 transition duration-300 hover:border-neon-lime/60 hover:shadow-[0_0_36px_-14px_rgba(52,240,168,0.55)]"
                 >
-                  <div className="flex items-center gap-2">
-                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-neon-lime/30 bg-neon-lime/10 text-neon-lime">
-                      <Share2 className="h-4 w-4" />
+                  <span aria-hidden className="pointer-events-none absolute -right-8 -top-10 h-28 w-28 rounded-full bg-neon-lime/20 blur-2xl transition duration-500 group-hover:bg-neon-lime/30" />
+                  <span aria-hidden className="pointer-events-none absolute -bottom-10 -left-8 h-24 w-24 rounded-full bg-neon-amber/10 blur-2xl" />
+
+                  <div className="relative flex items-start gap-3">
+                    <span className="relative flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-neon-lime/35 bg-neon-lime/10 text-neon-lime shadow-[0_0_22px_-8px_rgba(52,240,168,0.8)]">
+                      <span aria-hidden className="gift-ring absolute inset-0 rounded-2xl border border-neon-lime/50" />
+                      <Gift className="gift-bounce h-5 w-5" strokeWidth={2.2} />
+                      <Sparkles className="gift-sparkle absolute -right-1.5 -top-1.5 h-3.5 w-3.5 text-neon-amber" />
                     </span>
-                    <div className="min-w-0">
-                      <p className="text-[13px] font-semibold text-white">Referral programme</p>
-                      <p className="text-[11px] text-slate-400">Invite friends &amp; earn commissions</p>
+                    <div className="min-w-0 flex-1">
+                      <div className="flex items-center justify-between gap-2">
+                        <p className="text-[13px] font-semibold text-white">Referral programme</p>
+                        <span className="shrink-0 rounded-full border border-neon-lime/30 bg-neon-lime/10 px-1.5 py-0.5 font-mono text-[8.5px] font-bold uppercase tracking-wider text-neon-lime">
+                          Bonus
+                        </span>
+                      </div>
+                      <p className="mt-0.5 text-[11px] leading-relaxed text-slate-400">
+                        Earn <span className="font-semibold text-neon-lime">{referral?.pct || "5"}%</span> when your invitee makes their first deposit.
+                      </p>
                     </div>
                   </div>
-                  <span className="mt-3 flex w-full items-center justify-center gap-1.5 rounded-xl bg-neon-lime/15 px-3 py-2 text-[12px] font-semibold text-neon-lime transition group-hover:bg-neon-lime/25">
-                    Invite &amp; earn <ArrowRight className="h-3.5 w-3.5" />
+
+                  {(referral?.bonusPool ?? 0) > 0 && (
+                    <div className="relative mt-3 space-y-1.5 rounded-xl border border-white/10 bg-black/30 px-3 py-2.5">
+                      <p className="flex items-center justify-between gap-2 text-[10.5px]">
+                        <span className="text-slate-400">Level bonuses</span>
+                        <span className="font-mono font-semibold text-neon-amber">up to {money(referral?.bonusPool ?? 0)}</span>
+                      </p>
+                      {referral?.nextBonus ? (
+                        <>
+                          <p className="flex items-center justify-between gap-2 text-[10.5px]">
+                            <span className="truncate text-slate-400">Next · {referral.nextBonus.name}</span>
+                            <span className="shrink-0 font-mono font-semibold text-neon-lime">+{money(referral.nextBonus.amount)}</span>
+                          </p>
+                          <div className="flex items-center gap-1.5 pt-0.5">
+                            <div className="h-1 flex-1 overflow-hidden rounded-full bg-white/10">
+                              <div
+                                className="h-full rounded-full bg-gradient-to-r from-neon-lime to-neon-cyan"
+                                style={{
+                                  width: `${Math.min(
+                                    100,
+                                    Math.round(
+                                      ((Math.max(0, referral.nextBonus.minReferrals - referral.nextBonus.remaining) || 0) /
+                                        Math.max(1, referral.nextBonus.minReferrals)) *
+                                        100,
+                                    ),
+                                  )}%`,
+                                }}
+                              />
+                            </div>
+                            <span className="shrink-0 font-mono text-[9px] text-slate-500">
+                              {referral.nextBonus.remaining > 0
+                                ? `${referral.nextBonus.remaining} invite${referral.nextBonus.remaining === 1 ? "" : "s"} to go`
+                                : "Ready to claim"}
+                            </span>
+                          </div>
+                        </>
+                      ) : (
+                        <p className="flex items-center gap-1.5 text-[10.5px] text-neon-lime">
+                          <Check className="h-3 w-3" /> All level bonuses unlocked
+                        </p>
+                      )}
+                    </div>
+                  )}
+
+                  <span className="relative mt-3 flex w-full items-center justify-center gap-1.5 rounded-xl bg-neon-lime/15 px-3 py-2 text-[12px] font-semibold text-neon-lime transition group-hover:bg-neon-lime/25">
+                    Invite &amp; earn <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
                   </span>
                 </Link>
               </div>

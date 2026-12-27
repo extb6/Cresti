@@ -14,6 +14,7 @@ import {
   CreditCard,
   Crown,
   KeyRound,
+  LockKeyhole,
   Monitor,
   Palette,
   Save,
@@ -27,12 +28,14 @@ import { KycForm, PasswordForm, ProfileForm, ResendVerificationButton } from "@/
 import { ThemeSwitcher } from "@/components/site/ThemeSwitcher";
 import { AvatarUpload } from "@/components/app/AvatarUpload";
 import { WalletManager } from "@/components/app/WalletManager";
+import { TwoFactorPanel } from "@/components/app/TwoFactorPanel";
 import type { SavedWallet } from "@/app/actions/wallets";
 import type { UserPrefs } from "@/lib/prefs";
 
 const TABS = [
   { id: "profile", label: "Profile", icon: UserRound },
   { id: "security", label: "Security", icon: ShieldCheck },
+  { id: "two-factor", label: "Two-step authentication", icon: LockKeyhole },
   { id: "notifications", label: "Notifications", icon: Bell },
   { id: "preferences", label: "Trading preferences", icon: SlidersHorizontal },
   { id: "appearance", label: "Appearance", icon: Palette },
@@ -122,6 +125,7 @@ export function SettingsPanel({
   submissions = [],
   kycInstructions = "",
   wallets = [],
+  twoFactor = { enabled: false, confirmedAt: null, recoveryCodesRemaining: 0 },
 }: {
   tab: string;
   prefs: UserPrefs;
@@ -129,6 +133,7 @@ export function SettingsPanel({
   submissions?: KycSubmissionRow[];
   kycInstructions?: string;
   wallets?: SavedWallet[];
+  twoFactor?: { enabled: boolean; confirmedAt: string | null; recoveryCodesRemaining: number };
 }) {
   const active = TABS.some((t) => t.id === tab) ? tab : "profile";
   const activeTab = TABS.find((t) => t.id === active) ?? TABS[0];
@@ -295,11 +300,53 @@ export function SettingsPanel({
             <h2 className="text-sm font-semibold text-white">Security checklist</h2>
             <ul className="mt-4 space-y-3 text-xs text-slate-400">
               <li className="flex items-start gap-2"><ShieldCheck className="mt-0.5 h-4 w-4 text-neon-lime" /> Sessions are protected with signed HTTP-only cookies and expire after 7 days.</li>
+              <li className="flex items-start gap-2">
+                <ShieldCheck className={`mt-0.5 h-4 w-4 ${twoFactor.enabled ? "text-neon-lime" : "text-neon-amber"}`} />
+                Two-step authentication: <span className="uppercase text-slate-200">{twoFactor.enabled ? "enabled" : "not enabled"}</span>.
+              </li>
               <li className="flex items-start gap-2"><ShieldCheck className={`mt-0.5 h-4 w-4 ${user.kyc_status === "verified" ? "text-neon-lime" : "text-neon-amber"}`} /> Identity verification: <span className="uppercase text-slate-200">{kycLabel(user.kyc_status)}</span>.</li>
               <li className="flex items-start gap-2"><ShieldCheck className="mt-0.5 h-4 w-4 text-neon-lime" /> Every password change and account suspension triggers a notification.</li>
             </ul>
           </section>
+          <section className="neon-card lg:col-span-2">
+            <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+              <div className="flex items-start gap-3">
+                <span className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border ${
+                  twoFactor.enabled
+                    ? "border-neon-lime/30 bg-neon-lime/10 text-neon-lime"
+                    : "border-brand/30 bg-brand/10 text-brand-bright"
+                }`}>
+                  <LockKeyhole className="h-5 w-5" />
+                </span>
+                <div>
+                  <h2 className="flex flex-wrap items-center gap-2 text-sm font-semibold text-white">
+                    Two-step authentication
+                    <span className={`badge ${twoFactor.enabled ? "border-neon-lime/30 bg-neon-lime/10 text-neon-lime" : "border-white/10 bg-white/5 text-slate-400"}`}>
+                      {twoFactor.enabled ? "Enabled" : "Not enabled"}
+                    </span>
+                  </h2>
+                  <p className="mt-1 max-w-xl text-xs leading-relaxed text-slate-500">
+                    Require a 6-digit code from an authenticator app after your password, so nobody can sign in with
+                    your password alone.
+                  </p>
+                </div>
+              </div>
+              <Link href="/app/settings?tab=two-factor" className="btn-primary shrink-0 px-4 py-2 text-xs">
+                {twoFactor.enabled ? "Manage two-step authentication" : "Set up two-step authentication"}
+                <ArrowRight className="h-3.5 w-3.5" />
+              </Link>
+            </div>
+          </section>
         </div>
+      )}
+
+      {active === "two-factor" && (
+        <TwoFactorPanel
+          enabled={twoFactor.enabled}
+          confirmedAt={twoFactor.confirmedAt}
+          recoveryCodesRemaining={twoFactor.recoveryCodesRemaining}
+          email={user.email}
+        />
       )}
 
       {active === "notifications" && (

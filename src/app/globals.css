@@ -525,6 +525,81 @@ body {
   animation: pulseDot 1.8s ease-in-out infinite;
 }
 
+/* ---------- Referral programme card — animated gift icon ---------- */
+@keyframes giftBounce {
+  0%,
+  58%,
+  100% {
+    transform: translateY(0) rotate(0deg) scale(1);
+  }
+  8% {
+    transform: translateY(-4px) rotate(-12deg) scale(1.1);
+  }
+  18% {
+    transform: translateY(0) rotate(9deg) scale(1.05);
+  }
+  28% {
+    transform: translateY(-3px) rotate(-7deg) scale(1.08);
+  }
+  38% {
+    transform: translateY(0) rotate(5deg) scale(1.03);
+  }
+  48% {
+    transform: translateY(-1px) rotate(0deg) scale(1);
+  }
+}
+@keyframes giftRingPulse {
+  0% {
+    opacity: 0.7;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.55);
+  }
+}
+@keyframes giftSparkle {
+  0%,
+  100% {
+    opacity: 0.25;
+    transform: scale(0.65) rotate(0deg);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.2) rotate(20deg);
+  }
+}
+.gift-bounce {
+  animation: giftBounce 2.8s cubic-bezier(0.36, 0.07, 0.19, 0.97) infinite;
+  transform-origin: 50% 65%;
+}
+.gift-ring {
+  animation: giftRingPulse 2.2s ease-out infinite;
+}
+.gift-sparkle {
+  animation: giftSparkle 1.7s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .gift-bounce,
+  .gift-ring,
+  .gift-sparkle {
+    animation: none;
+  }
+  .gift-ring {
+    opacity: 0;
+  }
+}
+html.light .referral-card {
+  background: linear-gradient(135deg, rgba(52, 240, 168, 0.2), #ffffff 52%, rgba(34, 211, 238, 0.12)) !important;
+  border-color: rgba(16, 185, 129, 0.38) !important;
+}
+html.light .referral-card .text-neon-lime {
+  color: #047857 !important;
+}
+html.light .referral-card .text-neon-amber {
+  color: #b45309 !important;
+}
+
 @keyframes balanceDot {
   0%,
   100% {
