@@ -27,6 +27,12 @@ export function MobileTabBar({ items }: { items: MenuNode[] }) {
     };
   }, []);
 
+  // Flag the body while the bottom tab bar is on screen so floating widgets can sit above it.
+  useEffect(() => {
+    document.body.classList.add("dash-mobile-nav");
+    return () => document.body.classList.remove("dash-mobile-nav");
+  }, []);
+
   function tap(id: string) {
     setPressed(id);
     if (timer.current) clearTimeout(timer.current);

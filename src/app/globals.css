@@ -1234,3 +1234,17 @@ html.light .home-card:hover {
     transform: none;
   }
 }
+
+/* Floating chat launchers: keep clear of the dashboard's bottom tab bar on small screens. */
+.chat-launcher {
+  bottom: 1.25rem;
+  right: 1.25rem;
+}
+@media (max-width: 1023px) {
+  body.dash-mobile-nav .chat-launcher {
+    bottom: calc(max(12px, env(safe-area-inset-bottom)) + 88px);
+  }
+  body.dash-mobile-nav #recoverly-chat-frame[style*="height: 88px"] {
+    bottom: calc(max(12px, env(safe-area-inset-bottom)) + 88px) !important;
+  }
+}

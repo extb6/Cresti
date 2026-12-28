@@ -155,7 +155,7 @@ export function LiveChatLoader({ config }: { config: LiveChatConfig }) {
           /* ignore */
         }
       }}
-      className="fixed bottom-5 right-5 z-[70] flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-br from-vx-primary to-vx-accent text-ink-950 shadow-[0_14px_40px_-10px_rgba(16,217,140,0.85)] ring-4 ring-ink-950/40 transition hover:scale-105 hover:shadow-[0_18px_50px_-10px_rgba(16,217,140,0.95)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-vx-accent"
+      className="chat-launcher fixed z-[70] flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-br from-vx-primary to-vx-accent text-ink-950 shadow-[0_14px_40px_-10px_rgba(16,217,140,0.85)] ring-4 ring-ink-950/40 transition hover:scale-105 hover:shadow-[0_18px_50px_-10px_rgba(16,217,140,0.95)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-vx-accent"
     >
       <MessageCircle className="h-6 w-6" strokeWidth={2.2} />
     </button>
